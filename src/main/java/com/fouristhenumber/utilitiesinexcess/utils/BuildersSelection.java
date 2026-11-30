@@ -8,6 +8,7 @@ import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
@@ -133,6 +134,19 @@ public class BuildersSelection {
         if (block == null) {
             return null;
         }
-        return block.getPickBlock(movingObjectPosition, world, blockPos.x, blockPos.y, blockPos.z, player);
+        // TODO: This calls Block#getItem, which is client-only for some reason???
+        // return block.getPickBlock(movingObjectPosition, world, blockPos.x, blockPos.y, blockPos.z, player);
+        return getPickBlock(block, world, blockPos.x, blockPos.y, blockPos.z);
+    }
+
+    private static ItemStack getPickBlock(Block block, World world, int x, int y, int z) {
+        Item item = Item.getItemFromBlock(block);
+        if (item == null) {
+            return null;
+        }
+        if (item instanceof ItemBlock && !block.isFlowerPot()) {
+            block = Block.getBlockFromItem(item);
+        }
+        return new ItemStack(item, 1, block.getDamageValue(world, x, y, z));
     }
 }
