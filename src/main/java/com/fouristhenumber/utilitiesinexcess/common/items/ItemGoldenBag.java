@@ -36,9 +36,6 @@ import cpw.mods.fml.common.Optional;
 public class ItemGoldenBag extends Item
     implements IGuiHolder<PlayerInventoryGuiData>, ActivatableFromInventoryServerSide {
 
-    private ItemStackHandler inventoryHandler;
-    private InvWrapper playerInventory;
-
     public ItemGoldenBag() {
         setUnlocalizedName("golden_bag");
         setTextureName("utilitiesinexcess:golden_bag");
@@ -66,7 +63,7 @@ public class ItemGoldenBag extends Item
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean p_77624_4_) {
         String nohotbarneededKeybind = KeybindUtils
-            .getKeyDisplayNameWithMouse(KeyboardEventHandler.INSTANCE.keyBinding.getKeyCode());
+            .getKeyDisplayNameWithMouse(KeyboardEventHandler.INSTANCE.keyBinding);
         tooltip.add(
             StatCollector.translateToLocalFormatted("uie.desc.item.golden_bag.nohotbarneeded", nohotbarneededKeybind));
     }
@@ -79,7 +76,7 @@ public class ItemGoldenBag extends Item
         final EntityPlayer player = data.getPlayer();
 
         int inventorySize = 54;
-        this.inventoryHandler = new ItemStackHandler(inventorySize) {
+        ItemStackHandler inventoryHandler = new ItemStackHandler(inventorySize) {
 
             @Override
             protected void onContentsChanged(int slot) {
@@ -88,12 +85,11 @@ public class ItemGoldenBag extends Item
             }
         };
 
-        this.playerInventory = new InvWrapper(player.inventory) {
+        InvWrapper playerInventory = new InvWrapper(player.inventory) {
 
             @Override
             public ItemStack extractItem(int slot, int amount, boolean simulate) {
-                if (getStackInSlot(slot) != null && getStackInSlot(slot).getItem() != null
-                    && getStackInSlot(slot).getItem() instanceof ItemGoldenBag) {
+                if (slot == data.getSlotIndex()) {
                     return null;
                 }
 
@@ -118,9 +114,9 @@ public class ItemGoldenBag extends Item
                     IKey.lang("item.golden_bag.name")
                         .asWidget()
                         .left(0))
-                .child(buildBagSlotGroup().marginTop(3))
-                .child(buildPlayerInventorySlotGroup().marginTop(12))
-                .child(buildPlayerHotbarSlotGroup().marginTop(4)));
+                .child(buildBagSlotGroup(inventoryHandler).marginTop(3))
+                .child(buildPlayerInventorySlotGroup(playerInventory).marginTop(12))
+                .child(buildPlayerHotbarSlotGroup(playerInventory).marginTop(4)));
         return panel;
     }
 
@@ -129,7 +125,7 @@ public class ItemGoldenBag extends Item
         return new ModularScreen(UtilitiesInExcess.MODID, mainPanel);
     }
 
-    private SlotGroupWidget buildBagSlotGroup() {
+    private static SlotGroupWidget buildBagSlotGroup(ItemStackHandler inventoryHandler) {
         return SlotGroupWidget.builder()
             .row("IIIIIIIII")
             .row("IIIIIIIII")
@@ -146,7 +142,7 @@ public class ItemGoldenBag extends Item
             .build();
     }
 
-    private SlotGroupWidget buildPlayerInventorySlotGroup() {
+    private static SlotGroupWidget buildPlayerInventorySlotGroup(InvWrapper playerInventory) {
         return SlotGroupWidget.builder()
             .row("PPPPPPPPP")
             .row("PPPPPPPPP")
@@ -155,7 +151,7 @@ public class ItemGoldenBag extends Item
             .build();
     }
 
-    private SlotGroupWidget buildPlayerHotbarSlotGroup() {
+    private static SlotGroupWidget buildPlayerHotbarSlotGroup(InvWrapper playerInventory) {
         return SlotGroupWidget.builder()
             .row("HHHHHHHHH")
             .key('H', i -> new ItemSlot().slot(new ModularSlot(playerInventory, i).slotGroup("player_inventory")))

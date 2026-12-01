@@ -107,7 +107,7 @@ public class ItemHeavenlyRing extends Item implements IBauble, ITranslucentItem,
                 EnumChatFormatting.AQUA.toString() + RING_COUNT + EnumChatFormatting.GRAY));
         if (Mods.NoHotbarNeeded.isLoaded()) {
             String nohotbarneededKeybind = KeybindUtils
-                .getKeyDisplayNameWithMouse(KeyboardEventHandler.INSTANCE.keyBinding.getKeyCode());
+                .getKeyDisplayNameWithMouse(KeyboardEventHandler.INSTANCE.keyBinding);
             tooltip.add(
                 StatCollector
                     .translateToLocalFormatted("uie.desc.item.heavenly_ring.nohotbarneeded", nohotbarneededKeybind));
@@ -222,11 +222,8 @@ public class ItemHeavenlyRing extends Item implements IBauble, ITranslucentItem,
 
         @SubscribeEvent(priority = EventPriority.HIGHEST)
         public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-            if (event.side != Side.SERVER) return;
+            if (event.side != Side.SERVER || event.phase != TickEvent.Phase.END) return;
 
-            if (event.phase != TickEvent.Phase.END) {
-                return;
-            }
             EntityPlayer player = event.player;
 
             boolean hasRing = false;

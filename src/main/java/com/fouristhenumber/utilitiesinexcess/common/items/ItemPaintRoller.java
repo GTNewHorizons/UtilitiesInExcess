@@ -234,13 +234,11 @@ public class ItemPaintRoller extends Item
     public ModularPanel buildUI(PlayerInventoryGuiData data, PanelSyncManager syncManager, UISettings settings) {
         ItemStack stack = data.getUsedItemStack();
 
-        PaintRollerColorPickerDialog colorPickerDialog = new PaintRollerColorPickerDialog(
+        return new PaintRollerColorPickerDialog(
             (newColor, paintStripper) -> PacketHandler.INSTANCE
                 .sendToServer(new PaintRollerColorSelect(data.getSlotIndex(), newColor & 0xFFFFFF, paintStripper)),
             getColorFromStack(stack),
             getPaintStripperFromStack(stack));
-
-        return colorPickerDialog;
     }
 
     @Override
@@ -273,7 +271,7 @@ public class ItemPaintRoller extends Item
             tooltip.add(StatCollector.translateToLocalFormatted("uie.desc.item.paint_roller.3", middleClickName));
             if (Mods.NoHotbarNeeded.isLoaded()) {
                 String nohotbarneededKeybind = KeybindUtils
-                    .getKeyDisplayNameWithMouse(KeyboardEventHandler.INSTANCE.keyBinding.getKeyCode());
+                    .getKeyDisplayNameWithMouse(KeyboardEventHandler.INSTANCE.keyBinding);
                 tooltip.add(
                     StatCollector
                         .translateToLocalFormatted("uie.desc.item.paint_roller.nohotbarneeded", nohotbarneededKeybind));
