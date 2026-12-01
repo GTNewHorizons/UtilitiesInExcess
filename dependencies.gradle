@@ -54,6 +54,7 @@ dependencies {
     compileOnly("com.github.slprime:ChromaticTooltips:1.0.29-GTNH:dev") {transitive = false}
     compileOnly("com.falsepattern:endlessids-mc1.7.10:1.7.4:dev") {transitive = false}
     compileOnly("com.github.GTNewHorizons:Controlling:2.1.9:dev") {transitive = false}
+    compileOnly("net.xonich.mc:NoHotbarNeeded:0.0.6:dev") {transitive = false}
 
     devOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.8.110-GTNH:dev")
     devOnlyNonPublishable("com.github.GTNewHorizons:Baubles-Expanded:2.2.21-GTNH:dev")

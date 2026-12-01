@@ -23,7 +23,8 @@ public enum Mods {
     EndlessIDs("endlessids"),
     Angelica("angelica"),
     ChromaticTooltips("chromatictooltips"),
-    Controlling("controlling")
+    Controlling("controlling"),
+    NoHotbarNeeded("nohotbarneeded")
     ;
     // spotless:on
 
