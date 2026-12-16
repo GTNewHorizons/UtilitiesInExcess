@@ -142,6 +142,38 @@ uie.nei.infopage.filing_cabinet.4=Filing Cabinet Capacity Upgrades will add addi
 uie.nei.infopage.colored_blocks.dyeable=Dyed blocks can be dyed any color you want using a paint roller. Now with a new and improved tile entity-free recipe!
 uie.nei.infopage.paint_roller=This super advanced paint roller can be used to dye any Utilities in Excess dyed block any color you want. Now with a new and improved tile entity-free recipe!
 
+### Nodes
+uie.nei.infopage.transfer_node_item.1=Item Transfer Nodes collect items from an attached inventory and insert them to a transfer network, pushing them to connected inventories when one is found. They can move up to 2 items per second by default.
+uie.nei.infopage.transfer_node_fluid.1=Fluid Transfer Nodes collect fluid from an attached fluid tank and insert it into a transfer network, pushing it to connected fluid tanks when one is found. They can move up to 400mB per second by default.
+uie.nei.infopage.retrieval_node_item.1=Item Retrieval Nodes collect items from endpoints on a transfer network and insert them to an attached inventory. They can move up to 2 items per second by default.
+uie.nei.infopage.retrieval_node_fluid.1=Fluid Retrieval Nodes collect fluid from endpoints on a transfer network and insert them to an attached fluid tank. They can move up to 400mB per second by default.
+uie.nei.infopage.transfer_node_energy.1=Energy Transfer nodes transmit energy to energy receievers on the transfer network. It stores up to 10,000 RF and moves up to 10,000 RF/t.
+uie.nei.infopage.transfer_node_hyper_energy.1=An upgraded Energy Transfer Node that stores 1,000,000 RF and moves up to 25,000 RF/t.
+
+### Pipes
+uie.nei.infopage.transfer_pipe.1=Transfer Pipes make up a transfer network by connecting to transfer/retrieval nodes, item inventories, fluid tanks, and energy handlers. They do not move anything by themselves and require nodes to be useful.
+uie.nei.infopage.crossover_pipe.1=Crossover Pipes let two pipe lines cross without joining. A Crossover Pipe only connects when there is something on both opposite sides.
+uie.nei.infopage.filter_pipe.1=Filter Pipes control which way items can go, allowing items to pass in each direction depending on filters set in the GUI. Slots accept items, Item Filters and Advanced Item Filters.
+uie.nei.infopage.sorting_pipe.1=Sorting Pipes only let items be inserted into inventories that are empty or already hold that exact item.
+uie.nei.infopage.mod_sorting_pipe.1=Mod Sorting Pipes work like Sorting Pipes, but accept any item from the same mod as something already in the inventory (or anything if it is empty).
+uie.nei.infopage.rationing_pipe.1=Rationing Pipes allow items to be inserted to an inventory until it holds 64 of the item being inserted, counting all slots.
+uie.nei.infopage.hyper_rationing_pipe.1=Hyper-Rationing Pipes work like Rationing Pipes, but only keep a single item of each type in the inventory. Handy for keeping one of everything stocked.
+uie.nei.infopage.energy_pipe.1=Energy Pipes only allow energy to pass through, blocking transfer of items and fluids.
+uie.nei.infopage.energy_extraction_pipe.1=Energy Extraction Pipes turn nearby power sources into sources for an Energy Transfer Node. A generator or battery touching one is drawn from to nodes on the network.
+
+### Upgrades
+uie.nei.infopage.upgrade_speed.1=Each Speed Upgrade adds 1 action per second to a node, making them perform faster. Stack several in one slot to stack the bonus.
+uie.nei.infopage.upgrade_stack.1=Item nodes can carry and move a full stack per action instead of a single item. Fluid nodes pull a full buffer (8000 mB) per action instead of 200 mB.
+uie.nei.infopage.upgrade_filter.1=Right-click to open the filter's 9 ghost slots. A node with this installed only picks up items that match. Craft it with a redstone torch to invert it, with wool to ignore NBT, or with a stick to ignore metadata. Filters can be nested.
+uie.nei.infopage.upgrade_adv_filter.1=Filters items by property instead of by item: ores, ingots, food, enchanted, durability thresholds, stack size, and many more. Right-click to cycle modes, sneak right-click to go back. Can be inverted like a normal filter and placed inside an Item Filter.
+uie.nei.infopage.upgrade_world_interaction.1=Lets a Fluid Transfer Node collect water from an infinite water source in front of it.
+uie.nei.infopage.upgrade_search_depth.1=Makes a node's searcher explore one branch of the network all the way to its end before trying the next. By default, searchers wander randomly.
+uie.nei.infopage.upgrade_search_breadth.1=Makes a node's searcher explore the network layer by layer, checking everything nearby before going further. By default, searchers wander randomly.
+uie.nei.infopage.upgrade_search_round_robin.1=Makes a node move its searcher on after every action, spreading work across every destination instead of filling one at a time.
+uie.nei.infopage.upgrade_creative.1=A node with this upgrade transfers infinite copies of whatever it moves.
+uie.nei.infopage.upgrade_ender_transmitter.1=Right-click to set a frequency. An Energy Transfer Node with this installed also sends power wirelessly to every Ender Receiver on the same frequency, across dimensions. Each transmitter adds 250 RF/t of throughput per receiver, and 10% of the energy is lost.
+uie.nei.infopage.upgrade_ender_receiver.1=Right-click to set a frequency. An Energy Transfer Node with this installed receives power wirelessly from Ender Transmitters on the same frequency. Wired connections are served before wireless ones.
+
 #### Blocks
 ue_wall.name=%s Wall
 ue_fence.name=%s Fence
