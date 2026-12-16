@@ -30,6 +30,7 @@ import com.fouristhenumber.utilitiesinexcess.compat.exu.PosteaTransforms;
 import com.fouristhenumber.utilitiesinexcess.compat.tinkers.TinkersCompat;
 import com.fouristhenumber.utilitiesinexcess.config.OtherConfig;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.ColoredBlocksConfig;
+import com.fouristhenumber.utilitiesinexcess.config.transfer.TransferConfig;
 import com.fouristhenumber.utilitiesinexcess.network.PacketHandler;
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.WirelessNetworkManager;
 import com.fouristhenumber.utilitiesinexcess.utils.ColoredSlots;
@@ -82,50 +83,50 @@ public class CommonProxy {
         ColoredSlots.init();
         PartGuiHandler.init();
 
-        BlockPropertyRegistry.registerProperty(
-            Arrays.asList(
-                ModBlocks.TRANSFER_NODE.get(),
-                ModBlocks.TRANSFER_PIPE.get(),
-                ModBlocks.TRANSFER_NODE_ENERGY.get(),
-                ModBlocks.RETRIEVAL_NODE.get()),
-            DirectionalConnectionProperty.DOWN);
-        BlockPropertyRegistry.registerProperty(
-            Arrays.asList(
-                ModBlocks.TRANSFER_NODE.get(),
-                ModBlocks.TRANSFER_PIPE.get(),
-                ModBlocks.TRANSFER_NODE_ENERGY.get(),
-                ModBlocks.RETRIEVAL_NODE.get()),
-            DirectionalConnectionProperty.UP);
-        BlockPropertyRegistry.registerProperty(
-            Arrays.asList(
-                ModBlocks.TRANSFER_NODE.get(),
-                ModBlocks.TRANSFER_PIPE.get(),
-                ModBlocks.TRANSFER_NODE_ENERGY.get(),
-                ModBlocks.RETRIEVAL_NODE.get()),
-            DirectionalConnectionProperty.NORTH);
-        BlockPropertyRegistry.registerProperty(
-            Arrays.asList(
-                ModBlocks.TRANSFER_NODE.get(),
-                ModBlocks.TRANSFER_PIPE.get(),
-                ModBlocks.TRANSFER_NODE_ENERGY.get(),
-                ModBlocks.RETRIEVAL_NODE.get()),
-            DirectionalConnectionProperty.SOUTH);
-        BlockPropertyRegistry.registerProperty(
-            Arrays.asList(
-                ModBlocks.TRANSFER_NODE.get(),
-                ModBlocks.TRANSFER_PIPE.get(),
-                ModBlocks.TRANSFER_NODE_ENERGY.get(),
-                ModBlocks.RETRIEVAL_NODE.get()),
-            DirectionalConnectionProperty.WEST);
-        BlockPropertyRegistry.registerProperty(
-            Arrays.asList(
-                ModBlocks.TRANSFER_NODE.get(),
-                ModBlocks.TRANSFER_PIPE.get(),
-                ModBlocks.TRANSFER_NODE_ENERGY.get(),
-                ModBlocks.RETRIEVAL_NODE.get()),
-            DirectionalConnectionProperty.EAST);
+        if (TransferConfig.INSTANCE.EnableTransferSystem) {
+            BlockPropertyRegistry.registerProperty(
+                Arrays.asList(
+                    ModBlocks.TRANSFER_NODE.get(),
+                    ModBlocks.TRANSFER_PIPE.get(),
+                    ModBlocks.TRANSFER_NODE_ENERGY.get(),
+                    ModBlocks.RETRIEVAL_NODE.get()),
+                DirectionalConnectionProperty.DOWN);
+            BlockPropertyRegistry.registerProperty(
+                Arrays.asList(
+                    ModBlocks.TRANSFER_NODE.get(),
+                    ModBlocks.TRANSFER_PIPE.get(),
+                    ModBlocks.TRANSFER_NODE_ENERGY.get(),
+                    ModBlocks.RETRIEVAL_NODE.get()),
+                DirectionalConnectionProperty.UP);
+            BlockPropertyRegistry.registerProperty(
+                Arrays.asList(
+                    ModBlocks.TRANSFER_NODE.get(),
+                    ModBlocks.TRANSFER_PIPE.get(),
+                    ModBlocks.TRANSFER_NODE_ENERGY.get(),
+                    ModBlocks.RETRIEVAL_NODE.get()),
+                DirectionalConnectionProperty.NORTH);
+            BlockPropertyRegistry.registerProperty(
+                Arrays.asList(
+                    ModBlocks.TRANSFER_NODE.get(),
+                    ModBlocks.TRANSFER_PIPE.get(),
+                    ModBlocks.TRANSFER_NODE_ENERGY.get(),
+                    ModBlocks.RETRIEVAL_NODE.get()),
+                DirectionalConnectionProperty.SOUTH);
+            BlockPropertyRegistry.registerProperty(
+                Arrays.asList(
+                    ModBlocks.TRANSFER_NODE.get(),
+                    ModBlocks.TRANSFER_PIPE.get(),
+                    ModBlocks.TRANSFER_NODE_ENERGY.get(),
+                    ModBlocks.RETRIEVAL_NODE.get()),
+                DirectionalConnectionProperty.WEST);
+            BlockPropertyRegistry.registerProperty(
+                Arrays.asList(
+                    ModBlocks.TRANSFER_NODE.get(),
+                    ModBlocks.TRANSFER_PIPE.get(),
+                    ModBlocks.TRANSFER_NODE_ENERGY.get(),
+                    ModBlocks.RETRIEVAL_NODE.get()),
+                DirectionalConnectionProperty.EAST);
 
-        if (ModBlocks.TRANSFER_PIPE.isEnabled()) {
             for (BlockProperty<Boolean> connection : Arrays.asList(
                 DirectionalConnectionProperty.DOWN,
                 DirectionalConnectionProperty.UP,
@@ -135,6 +136,7 @@ public class CommonProxy {
                 DirectionalConnectionProperty.EAST)) {
                 BlockPropertyRegistry.registerBlockItemProperty(ModBlocks.TRANSFER_PIPE.get(), connection, true);
             }
+
         }
 
         GameRegistry.registerWorldGenerator(new WorldGenEnderLotus(), 10);
