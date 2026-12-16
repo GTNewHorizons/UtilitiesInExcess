@@ -38,6 +38,7 @@ import com.fouristhenumber.utilitiesinexcess.utils.PinkFuelHelper;
 import com.fouristhenumber.utilitiesinexcess.utils.SoundVolumeChecks;
 import com.fouristhenumber.utilitiesinexcess.utils.TEChunkLoadingCallback;
 import com.gtnewhorizon.gtnhlib.api.gui.WorldConversionWarningManager;
+import com.gtnewhorizon.gtnhlib.blockstate.core.BlockProperty;
 import com.gtnewhorizon.gtnhlib.blockstate.registry.BlockPropertyRegistry;
 import com.gtnewhorizon.gtnhlib.datastructs.space.ArrayProximityCheck4D;
 import com.gtnewhorizon.gtnhlib.datastructs.space.VolumeShape;
@@ -60,10 +61,6 @@ public class CommonProxy {
 
     public static int lapisAetheriusRenderID;
     public static int blackoutCurtainsRenderID;
-    public static int spikeRenderID;
-    public static int transferPipeRenderID;
-    public static int energyNodeRenderID;
-    public static int flatNodeRenderID;
     public SoundVolumeChecks soundVolumeChecks;
     public ArrayProximityCheck4D mobSpawnBlockChecks = new ArrayProximityCheck4D(VolumeShape.CUBE);
 
@@ -127,6 +124,18 @@ public class CommonProxy {
                 ModBlocks.TRANSFER_NODE_ENERGY.get(),
                 ModBlocks.RETRIEVAL_NODE.get()),
             DirectionalConnectionProperty.EAST);
+
+        if (ModBlocks.TRANSFER_PIPE.isEnabled()) {
+            for (BlockProperty<Boolean> connection : Arrays.asList(
+                DirectionalConnectionProperty.DOWN,
+                DirectionalConnectionProperty.UP,
+                DirectionalConnectionProperty.NORTH,
+                DirectionalConnectionProperty.SOUTH,
+                DirectionalConnectionProperty.WEST,
+                DirectionalConnectionProperty.EAST)) {
+                BlockPropertyRegistry.registerBlockItemProperty(ModBlocks.TRANSFER_PIPE.get(), connection, true);
+            }
+        }
 
         GameRegistry.registerWorldGenerator(new WorldGenEnderLotus(), 10);
 
