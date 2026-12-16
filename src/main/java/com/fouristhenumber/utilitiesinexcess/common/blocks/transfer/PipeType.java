@@ -117,8 +117,36 @@ public enum PipeType {
             return new RationedInserter(1);
         }
     },
-    ENERGY("energy_pipe"),
-    ENERGYEXTRACTION("energy_extraction_pipe");
+    ENERGY("energy_pipe") {
+
+        @Override
+        public int validWalkDirections(IBlockAccess world, int x, int y, int z, ForgeDirection fromDirection,
+            IWalkingComponent walkingComponent) {
+
+            Object walkingObject = walkingComponent.getWalkingObject();
+            // Integer is payload for energy transfer only
+            if (!(walkingObject instanceof Integer)) {
+                return 0;
+            }
+
+            return super.validWalkDirections(world, x, y, z, fromDirection, walkingComponent);
+        }
+    },
+    ENERGYEXTRACTION("energy_extraction_pipe") {
+
+        @Override
+        public int validWalkDirections(IBlockAccess world, int x, int y, int z, ForgeDirection fromDirection,
+            IWalkingComponent walkingComponent) {
+
+            Object walkingObject = walkingComponent.getWalkingObject();
+            // Integer is payload for energy transfer only
+            if (!(walkingObject instanceof Integer)) {
+                return 0;
+            }
+
+            return super.validWalkDirections(world, x, y, z, fromDirection, walkingComponent);
+        }
+    };
 
     private final String name;
     private final String[] textureNames;
