@@ -5,6 +5,7 @@ import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.fouristhenumber.utilitiesinexcess.common.IUIERegistered;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemAnalyzer;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemBedrockiumIngot;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemBuildersWand;
@@ -99,6 +100,10 @@ public enum ModItems {
             if (item.isEnabled()) {
                 item.theItem.setCreativeTab(UtilitiesInExcess.uieTab);
                 GameRegistry.registerItem(item.get(), item.name);
+
+                if (item.theItem instanceof IUIERegistered iUIERegistered) {
+                    iUIERegistered.setWasRegistered(true);
+                }
             }
         }
     }
@@ -113,6 +118,10 @@ public enum ModItems {
         theItem = item;
         this.name = name;
         this.oreDictNames = oreDictNames;
+
+        if (theItem instanceof IUIERegistered iUIERegistered) {
+            iUIERegistered.setRegistryName(name);
+        }
     }
 
     public boolean isEnabled() {

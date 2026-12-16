@@ -21,7 +21,10 @@ public enum Mods {
     GregTech("gregtech_nh"),
     SimpleSkinBackport("simpleskinbackport"),
     EndlessIDs("endlessids"),
-    Controlling("controlling")
+    Angelica("angelica"),
+    ChromaticTooltips("chromatictooltips"),
+    Controlling("controlling"),
+    NoHotbarNeeded("nohotbarneeded")
     ;
     // spotless:on
 
