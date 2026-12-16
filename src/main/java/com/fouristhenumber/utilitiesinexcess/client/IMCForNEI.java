@@ -289,6 +289,35 @@ public class IMCForNEI {
                 }
             }
         }
+
+        sendInfoPage("<utilitiesinexcess:transfer_node:0>", "uie.nei.infopage.transfer_node_item.1");
+        sendInfoPage("<utilitiesinexcess:transfer_node:1>", "uie.nei.infopage.transfer_node_fluid.1");
+        sendInfoPage("<utilitiesinexcess:transfer_node_energy:0>", "uie.nei.infopage.transfer_node_energy.1");
+        sendInfoPage("<utilitiesinexcess:transfer_node_energy:1>", "uie.nei.infopage.transfer_node_hyper_energy.1");
+        sendInfoPage("<utilitiesinexcess:retrieval_node:0>", "uie.nei.infopage.retrieval_node_item.1");
+        sendInfoPage("<utilitiesinexcess:retrieval_node:1>", "uie.nei.infopage.retrieval_node_fluid.1");
+
+        sendInfoPage("<utilitiesinexcess:transfer_pipe:0>", "uie.nei.infopage.transfer_pipe.1");
+        sendInfoPage("<utilitiesinexcess:transfer_pipe:1>", "uie.nei.infopage.crossover_pipe.1");
+        sendInfoPage("<utilitiesinexcess:transfer_pipe:2>", "uie.nei.infopage.filter_pipe.1");
+        sendInfoPage("<utilitiesinexcess:transfer_pipe:3>", "uie.nei.infopage.sorting_pipe.1");
+        sendInfoPage("<utilitiesinexcess:transfer_pipe:4>", "uie.nei.infopage.mod_sorting_pipe.1");
+        sendInfoPage("<utilitiesinexcess:transfer_pipe:5>", "uie.nei.infopage.rationing_pipe.1");
+        sendInfoPage("<utilitiesinexcess:transfer_pipe:6>", "uie.nei.infopage.hyper_rationing_pipe.1");
+        sendInfoPage("<utilitiesinexcess:transfer_pipe:7>", "uie.nei.infopage.energy_pipe.1");
+        sendInfoPage("<utilitiesinexcess:transfer_pipe:8>", "uie.nei.infopage.energy_extraction_pipe.1");
+
+        sendInfoPage("<utilitiesinexcess:upgrade:0>", "uie.nei.infopage.upgrade_speed.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:1>", "uie.nei.infopage.upgrade_filter.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:3>", "uie.nei.infopage.upgrade_stack.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:4>", "uie.nei.infopage.upgrade_creative.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:5>", "uie.nei.infopage.upgrade_ender_transmitter.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:6>", "uie.nei.infopage.upgrade_ender_receiver.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:7>", "uie.nei.infopage.upgrade_search_depth.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:8>", "uie.nei.infopage.upgrade_search_breadth.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:9>", "uie.nei.infopage.upgrade_search_round_robin.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:10>", "uie.nei.infopage.upgrade_adv_filter.1");
     }
 
     private static void sendInfoPage(String filter, String page) {

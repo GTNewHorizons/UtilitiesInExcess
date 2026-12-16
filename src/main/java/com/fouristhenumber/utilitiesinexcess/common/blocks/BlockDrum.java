@@ -31,6 +31,9 @@ import com.fouristhenumber.utilitiesinexcess.utils.FluidColorCache;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 import com.gtnewhorizon.gtnhlib.client.model.color.IBlockColor;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockDrum extends BlockContainer implements IBlockColor {
 
     final int capacity;
@@ -247,6 +250,7 @@ public class BlockDrum extends BlockContainer implements IBlockColor {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return ModelISBRH.JSON_ISBRH_ID;
     }
