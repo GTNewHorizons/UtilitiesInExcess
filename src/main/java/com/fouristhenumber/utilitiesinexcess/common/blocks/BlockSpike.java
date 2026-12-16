@@ -168,6 +168,7 @@ public class BlockSpike extends Block implements IWailaDataProvider {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return ModelISBRH.JSON_ISBRH_ID;
     }

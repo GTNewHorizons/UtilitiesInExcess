@@ -13,6 +13,9 @@ import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityEnder
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockConvergenceCrystal extends Block {
 
     public BlockConvergenceCrystal() {
@@ -38,6 +41,7 @@ public class BlockConvergenceCrystal extends Block {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return ModelISBRH.JSON_ISBRH_ID;
     }
