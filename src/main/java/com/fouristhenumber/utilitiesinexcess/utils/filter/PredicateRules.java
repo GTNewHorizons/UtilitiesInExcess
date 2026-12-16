@@ -15,6 +15,10 @@ public class PredicateRules {
         return whiteListPredicates.isEmpty() && blackListPredicates.isEmpty();
     }
 
+    public boolean hasWhiteLists() {
+        return !whiteListPredicates.isEmpty();
+    }
+
     // All whitelists must match to pass
     public boolean matchesWhiteLists(ItemStack stack) {
         for (Predicate<ItemStack> whiteListPredicate : whiteListPredicates) {

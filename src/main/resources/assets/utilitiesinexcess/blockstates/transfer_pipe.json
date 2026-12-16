@@ -189,7 +189,7 @@
         ]
       },
       "apply": {
-        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge"
+        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge_north"
       }
     },
     {
@@ -200,7 +200,7 @@
         ]
       },
       "apply": {
-        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge",
+        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge_south",
         "y": 180
       }
     },
@@ -212,7 +212,7 @@
         ]
       },
       "apply": {
-        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge",
+        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge_east",
         "y": 90
       }
     },
@@ -224,7 +224,7 @@
         ]
       },
       "apply": {
-        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge",
+        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge_west",
         "y": 270
       }
     },
@@ -236,7 +236,7 @@
         ]
       },
       "apply": {
-        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge",
+        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge_up",
         "x": 270
       }
     },
@@ -248,7 +248,7 @@
         ]
       },
       "apply": {
-        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge",
+        "model": "utilitiesinexcess:blocks/transfer/filter_pipe_edge_down",
         "x": 90
       }
     },

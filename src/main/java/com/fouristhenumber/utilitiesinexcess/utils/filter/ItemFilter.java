@@ -32,7 +32,7 @@ public class ItemFilter {
 
         // An item without specific rules can still match predicates.
         if (rules == null) {
-            if (predicateRules.matchesWhiteLists(stack)) {
+            if (predicateRules.hasWhiteLists() && predicateRules.matchesWhiteLists(stack)) {
                 return true;
             }
 
