@@ -14,6 +14,9 @@ import com.cleanroommc.modularui.factory.GuiFactories;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.generators.TileEntityBaseGenerator;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public abstract class BlockBaseGenerator extends BlockContainer {
 
     public int multiplier;
@@ -63,6 +66,7 @@ public abstract class BlockBaseGenerator extends BlockContainer {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return ModelISBRH.JSON_ISBRH_ID;
     }

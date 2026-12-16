@@ -220,6 +220,7 @@ public class BlockPipe extends BlockTransferBase {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return ModelISBRH.JSON_ISBRH_ID;
     }

@@ -20,6 +20,9 @@ import net.minecraftforge.common.util.ForgeDirection;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityVoidMarker;
 import com.fouristhenumber.utilitiesinexcess.utils.DirectionUtil;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockVoidMarker extends BlockContainer {
 
     public BlockVoidMarker() {
@@ -119,6 +122,7 @@ public class BlockVoidMarker extends BlockContainer {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return JSON_ISBRH_ID;
     }

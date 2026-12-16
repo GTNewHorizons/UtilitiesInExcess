@@ -19,6 +19,9 @@ import net.minecraft.world.World;
 import com.fouristhenumber.utilitiesinexcess.client.particle.GammaRayEmitter;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityVoidQuarry;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockVoidQuarry extends BlockContainer {
 
     public BlockVoidQuarry() {
@@ -34,6 +37,7 @@ public class BlockVoidQuarry extends BlockContainer {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return JSON_ISBRH_ID;
     }
