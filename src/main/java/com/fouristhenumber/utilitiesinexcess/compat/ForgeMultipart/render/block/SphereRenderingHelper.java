@@ -543,28 +543,6 @@ public class SphereRenderingHelper {
         tess.addVertexWithUV(vert3.x, vert3.y, vert3.z, u4, v4);
     }
 
-    public static void renderSphericFaceVanilla(Tessellator tess, Vector3 vert0, Vector3 vert1, Vector3 vert2,
-        double u1, double v1, double u2, double v2, double u3, double v3, int brightness, int color) {
-        tess.setBrightness(brightness);
-
-        Vector3 n = vert0.copy()
-            .normalize();
-        float shade = (float) (0.6 + 0.4 * Math.max(0, n.y));
-
-        float cr = ((color >> 16) & 0xFF) / 255f;
-        float cg = ((color >> 8) & 0xFF) / 255f;
-        float cb = (color & 0xFF) / 255f;
-
-        tess.setColorOpaque_F(cr * shade, cg * shade, cb * shade);
-        tess.setNormal((float) n.x, (float) n.y, (float) n.z);
-
-        // Triangle emitted as a degenerate quad so callers can stay in quads mode (required by Angelica)
-        tess.addVertexWithUV(vert0.x, vert0.y, vert0.z, u1, v1);
-        tess.addVertexWithUV(vert1.x, vert1.y, vert1.z, u2, v2);
-        tess.addVertexWithUV(vert2.x, vert2.y, vert2.z, u3, v3);
-        tess.addVertexWithUV(vert2.x, vert2.y, vert2.z, u3, v3);
-    }
-
     public static int WrapNumber(int min, int max, int in) {
         if (in > max) {
             return in - max + min - 1;
