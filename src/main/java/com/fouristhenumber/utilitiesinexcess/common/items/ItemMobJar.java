@@ -2,7 +2,6 @@ package com.fouristhenumber.utilitiesinexcess.common.items;
 
 import java.util.List;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
@@ -71,7 +70,7 @@ public class ItemMobJar extends Item {
                 .getCompoundTag("MobData");
             Entity entity = EntityList.createEntityFromNBT(mobData, world);
             if (entity != null) {
-                MovingObjectPosition mop = Minecraft.getMinecraft().objectMouseOver;
+                MovingObjectPosition mop = getMovingObjectPositionFromPlayer(world, player, false);
 
                 if (mop != null && mop.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
                     ForgeDirection dir = ForgeDirection.getOrientation(mop.sideHit);

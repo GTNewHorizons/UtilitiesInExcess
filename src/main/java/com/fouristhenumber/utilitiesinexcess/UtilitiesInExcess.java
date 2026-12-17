@@ -15,13 +15,14 @@ import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.event.FMLServerStoppingEvent;
 
 @Mod(
     modid = UtilitiesInExcess.MODID,
     version = Tags.VERSION,
     name = "UtilitiesInExcess",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib@[0.11.23,);after:ForgeMicroblock;after:Waila;after:NotEnoughItems@[2.8.108-GTNH,);after:angelica@[2.1.53,);")
+    dependencies = "required-after:gtnhlib@[0.11.23,);after:ForgeMicroblock;after:Waila;after:NotEnoughItems@[2.8.108-GTNH,);after:angelica@[2.1.53,);after:nohotbarneeded@[0.0.6,);")
 public class UtilitiesInExcess {
 
     public static final String MODID = "utilitiesinexcess";
@@ -59,6 +60,11 @@ public class UtilitiesInExcess {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
         proxy.serverStarting(event);
+    }
+
+    @Mod.EventHandler
+    public void serverStopping(FMLServerStoppingEvent event) {
+        proxy.serverStopping(event);
     }
 
     @Mod.EventHandler

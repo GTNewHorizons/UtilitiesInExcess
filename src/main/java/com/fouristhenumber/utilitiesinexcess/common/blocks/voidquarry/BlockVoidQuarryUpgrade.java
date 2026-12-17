@@ -57,6 +57,7 @@ public class BlockVoidQuarryUpgrade extends Block {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return JSON_ISBRH_ID;
     }

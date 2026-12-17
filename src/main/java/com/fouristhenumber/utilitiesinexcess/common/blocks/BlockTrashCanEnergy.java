@@ -8,6 +8,9 @@ import net.minecraft.world.World;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityTrashCanEnergy;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockTrashCanEnergy extends BlockContainer {
 
     public BlockTrashCanEnergy() {
@@ -24,6 +27,7 @@ public class BlockTrashCanEnergy extends BlockContainer {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return ModelISBRH.JSON_ISBRH_ID;
     }

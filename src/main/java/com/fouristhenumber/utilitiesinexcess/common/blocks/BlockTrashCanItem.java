@@ -10,6 +10,9 @@ import com.cleanroommc.modularui.factory.GuiFactories;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityTrashCanItem;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockTrashCanItem extends BlockContainer {
 
     public BlockTrashCanItem() {
@@ -36,6 +39,7 @@ public class BlockTrashCanItem extends BlockContainer {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderType() {
         return ModelISBRH.JSON_ISBRH_ID;
     }
