@@ -231,10 +231,14 @@ public class FluidTransferNodeLogic extends BaseFluidTransferNodeLogic {
 
     public void updateSourceTank() {
         ForgeDirection facing = ((IWalkingComponent) host).getFacing();
+
         TileEntity neighbor = host.getWorld()
             .getTileEntity(host.getX() + facing.offsetX, host.getY() + facing.offsetY, host.getZ() + facing.offsetZ);
-        if (neighbor instanceof IFluidHandler tank) {
+
+        if (neighbor instanceof IFluidHandler tank && !neighbor.isInvalid()) {
             connectedTank = tank;
+        } else {
+            connectedTank = null;
         }
     }
 

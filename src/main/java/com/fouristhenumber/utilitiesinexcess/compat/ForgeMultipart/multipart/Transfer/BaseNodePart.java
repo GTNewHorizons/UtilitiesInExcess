@@ -27,7 +27,6 @@ import com.fouristhenumber.utilitiesinexcess.transfer.sharedtransferlogic.Networ
 import codechicken.lib.raytracer.IndexedCuboid6;
 import codechicken.lib.vec.Cuboid6;
 import codechicken.multipart.TMultiPart;
-import scala.collection.Seq;
 
 public abstract class BaseNodePart extends LogicComponentBasePart implements IWalkingComponent {
 
@@ -146,11 +145,11 @@ public abstract class BaseNodePart extends LogicComponentBasePart implements IWa
     @Override
     public boolean activate(EntityPlayer player, MovingObjectPosition hit, ItemStack stack) {
         if (!world().isRemote) {
-            Seq<TMultiPart> parts = tile().partList();
+            List<TMultiPart> parts = tile().jPartList();
 
             int index = -1;
             for (int i = 0; i < parts.size(); i++) {
-                if (parts.apply(i) == this) {
+                if (parts.get(i) == this) {
                     index = i;
                     break;
                 }

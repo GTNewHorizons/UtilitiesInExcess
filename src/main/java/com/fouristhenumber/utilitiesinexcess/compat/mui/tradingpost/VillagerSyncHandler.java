@@ -249,25 +249,31 @@ public class VillagerSyncHandler extends SyncHandler {
             for (int i = 0; i < count; i++) {
                 merchant.useRecipe(recipe);
             }
-            merchant.setCustomer(null);
         } catch (Throwable e) {
             return false;
+        } finally {
+            merchant.setCustomer(null);
         }
 
         ItemStack resultStack = result.copy();
         resultStack.stackSize = result.stackSize * count;
-        if (!player.inventory.addItemStackToInventory(resultStack)) return false;
+
+        player.inventory.addItemStackToInventory(resultStack);
+
+        if (resultStack.stackSize > 0) {
+            player.dropPlayerItemWithRandomChoice(resultStack, false);
+        }
 
         // Remove cost from player inventory
         count1 = price1.stackSize * count;
         for (int i : price1slots) {
             ItemStack itemStack = player.inventory.mainInventory[i];
-            if (itemStack.stackSize <= count1) {
+            int taken = Math.min(itemStack.stackSize, count1);
+            itemStack.stackSize -= taken;
+            count1 -= taken;
+            if (itemStack.stackSize <= 0) {
                 player.inventory.mainInventory[i] = null;
-            } else {
-                itemStack.stackSize -= count1;
             }
-            count1 -= itemStack.stackSize;
 
             if (count1 <= 0) break;
         }
@@ -275,12 +281,12 @@ public class VillagerSyncHandler extends SyncHandler {
             count2 = price2.stackSize * count;
             for (int i : price2slots) {
                 ItemStack itemStack = player.inventory.mainInventory[i];
-                if (itemStack.stackSize <= count2) {
+                int taken = Math.min(itemStack.stackSize, count2);
+                itemStack.stackSize -= taken;
+                count2 -= taken;
+                if (itemStack.stackSize <= 0) {
                     player.inventory.mainInventory[i] = null;
-                } else {
-                    itemStack.stackSize -= count2;
                 }
-                count2 -= itemStack.stackSize;
 
                 if (count2 <= 0) break;
             }

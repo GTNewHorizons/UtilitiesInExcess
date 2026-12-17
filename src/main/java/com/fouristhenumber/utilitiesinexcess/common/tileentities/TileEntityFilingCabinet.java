@@ -100,6 +100,8 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
 
     private static final String NBT_CABINET_DATA = "CabinetData";
 
+    private boolean beingHarvested;
+
     protected TileEntityFilingCabinet(CabinetTier tier) {
         setTier(tier);
     }
@@ -321,6 +323,14 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
     @Override
     public boolean canExtractItem(int slot, ItemStack stack, int side) {
         return !isInsertSlot(slot) && this.inventory.getStackInSlot(slot) != null;
+    }
+
+    public boolean isBeingHarvested() {
+        return beingHarvested;
+    }
+
+    public void setBeingHarvested(boolean beingHarvested) {
+        this.beingHarvested = beingHarvested;
     }
 
     public static class CabinetInventory extends ItemStackHandler {

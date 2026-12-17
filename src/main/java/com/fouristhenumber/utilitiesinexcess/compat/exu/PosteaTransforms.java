@@ -71,7 +71,7 @@ public class PosteaTransforms {
             .addSimpleReplacement("ExtraUtilities:bedrockiumIngot", ModItems.BEDROCKIUM_INGOT.get(), true);
         ItemStackReplacementManager.addSimpleReplacement("ExtraUtilities:scanner", ModItems.BLOCK_ANALYZER.get(), true);
         ItemStackReplacementManager
-            .addSimpleReplacement("ExtraUtilities:unstableingot", 0, ModItems.INVERTED_INGOT.get(), 0, true);
+            .addSimpleReplacement("ExtraUtilities:unstableingot", 0, ModItems.INVERTED_INGOT.get(), 1, true);
         ItemStackReplacementManager
             .addSimpleReplacement("ExtraUtilities:unstableingot", 2, ModItems.INVERTED_INGOT.get(), 2, true);
         ItemStackReplacementManager
@@ -522,5 +522,7 @@ public class PosteaTransforms {
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:extractor_base_remote");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:pipes");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:pipes.1");
+        BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:datablock");
+        BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:mini-soul");
     }
 }

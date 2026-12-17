@@ -19,17 +19,18 @@ public enum Mixins implements IMixins {
         .setApplyIf(() -> CursedEarthConfig.INSTANCE.enableCursedEarth || CursedEarthConfig.INSTANCE.enableBlessedEarth)
         /*.addRequiredMod(TargetedMod.VANILLA)*/),
     GLOVE(new MixinBuilder("Implements the Glove's special right click")
-        .addCommonMixins("minecraft.MixinNetHandlerPlayServer_Glove", "minecraft.MixinItemRenderer_Glove", "minecraft.MixinPlayerControllerMP_Glove")
+        .addCommonMixins("minecraft.MixinNetHandlerPlayServer_Glove")
+        .addClientMixins("minecraft.MixinItemRenderer_Glove", "minecraft.MixinPlayerControllerMP_Glove")
         .setPhase(Phase.EARLY)
         .setApplyIf(() -> ItemConfig.enableGlove)
         /*.addRequiredMod(TargetedMod.VANILLA)*/),
     BAUBLE_RENDERS(new MixinBuilder("Renders equipped baubles on the player")
-        .addCommonMixins("minecraft.MixinModelBiped_Baubles", "minecraft.MixinModelRenderer_Baubles")
+        .addClientMixins("minecraft.MixinModelBiped_Baubles", "minecraft.MixinModelRenderer_Baubles")
         .setPhase(Phase.EARLY)
         .setApplyIf(() -> OtherConfig.enableBaubleRenders)
         /*.addRequiredMod(TargetedMod.VANILLA)*/),
     TRUE_TOUCHSCREEN_ARGB_SCREENSHOTS(new MixinBuilder("Rendering tweaks for true greenscreen (does nothing without true greenscreen in frame).")
-        .addCommonMixins(
+        .addClientMixins(
             "minecraft.MixinScreenShotHelper_TrueGreenscreen",
             "minecraft.MixinRenderGlobal_TrueGreenscreen",
             "minecraft.MixinGuiIngame_TrueGreenscreen")

@@ -45,7 +45,7 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:Angelica:2.1.53:dev") {transitive = false}
     compileOnly("com.github.GTNewHorizons:FindIt:1.4.3:dev") {transitive = false}
     compileOnly("com.github.GTNewHorizons:TinkersConstruct:1.14.93-GTNH:dev") {transitive = false}
-    implementation("com.github.GTNewHorizons:ForgeMultipart:1.7.18:dev") {transitive = false}
+    implementation("com.github.GTNewHorizons:ForgeMultipart:2.0.0:dev") {transitive = false}
     compileOnly("com.github.GTNewHorizons:Backhand:1.8.11:dev") {transitive = false}
     compileOnly("com.github.GTNewHorizons:waila:1.19.30:dev") {transitive = false}
     compileOnly("com.github.GTNewHorizons:Postea:1.2.5:dev") {transitive = false}
@@ -59,7 +59,7 @@ dependencies {
     devOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.8.110-GTNH:dev")
     configurations.all {
         resolutionStrategy {
-            force "com.github.GTNewHorizons:CodeChickenCore:1.4.19:dev"
+            force "com.github.GTNewHorizons:CodeChickenCore:1.4.22:dev"
         }
     }
     devOnlyNonPublishable("com.github.GTNewHorizons:Baubles-Expanded:2.2.21-GTNH:dev")
@@ -68,7 +68,7 @@ dependencies {
     implementation("com.github.GTNewHorizons:ServerUtilities:2.4.6:dev")
 
     // Deobf Extra Utilities, allows hodgepodge mixins to not crash. For testing feature parity and postea only.
-    runtimeOnlyNonPublishable("curse.maven:extrautilities-225561:2264384")
+    // runtimeOnlyNonPublishable("curse.maven:extrautilities-225561:2264384")
 
     // See oredictionary entries in NEI
     // runtimeOnlyNonPublishable("com.github.slprime:ChromaticTooltips:1.0.29-GTNH:dev")

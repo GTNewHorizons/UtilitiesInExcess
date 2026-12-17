@@ -61,7 +61,6 @@ public class BlockSpike extends Block implements IWailaDataProvider {
         setHarvestLevel(spikeType.material.getHarvestTool(0), spikeType.material.getHarvestLevel(0));
     }
 
-    private static final ThreadLocal<ItemStack> cachedDrop = new ThreadLocal<>();
     private final SpikeType spikeType;
 
     @Override
@@ -112,20 +111,35 @@ public class BlockSpike extends Block implements IWailaDataProvider {
         }
     }
 
-    // Cache the itemStack held by the TE before it's removed
     @Override
-    public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
+    public boolean removedByPlayer(World world, EntityPlayer player, int x, int y, int z, boolean willHarvest) {
+        if (willHarvest) {
+            return true;
+        }
+        return super.removedByPlayer(world, player, x, y, z, willHarvest);
+    }
+
+    @Override
+    public void harvestBlock(World world, EntityPlayer player, int x, int y, int z, int meta) {
+        super.harvestBlock(world, player, x, y, z, meta);
+        world.setBlockToAir(x, y, z);
+    }
+
+    @Override
+    public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int metadata, int fortune) {
+        ArrayList<ItemStack> drops = new ArrayList<>();
+        ItemStack drop = new ItemStack(this);
+
         TileEntity tile = world.getTileEntity(x, y, z);
         if (tile instanceof TileEntitySpike spike) {
-            ItemStack toDrop = spike.getFakeWeapon();
-            if (toDrop != null) {
-                cachedDrop.set(toDrop.copy());
-            } else {
-                cachedDrop.remove();
+            ItemStack stack = spike.getFakeWeapon();
+            if (stack != null) {
+                drop = stack.copy();
             }
         }
 
-        super.breakBlock(world, x, y, z, block, meta);
+        drops.add(drop);
+        return drops;
     }
 
     @Override
@@ -144,18 +158,6 @@ public class BlockSpike extends Block implements IWailaDataProvider {
         } else {
             return 0;
         }
-    }
-
-    // Drop the cached ItemStack
-    @Override
-    public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int metadata, int fortune) {
-        ArrayList<ItemStack> drops = new ArrayList<>();
-        ItemStack drop = cachedDrop.get();
-
-        drops.add(drop != null ? drop : new ItemStack(this));
-
-        cachedDrop.remove();
-        return drops;
     }
 
     public SpikeType getSpikeType() {
