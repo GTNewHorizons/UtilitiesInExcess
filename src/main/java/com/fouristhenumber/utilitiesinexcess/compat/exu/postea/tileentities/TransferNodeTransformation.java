@@ -1,6 +1,5 @@
 package com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities;
 
-import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
@@ -50,11 +49,9 @@ public class TransferNodeTransformation {
         NBTTagList upgradesList = new NBTTagList();
         for (int i = 0; i < 6; i++) {
             if (oldTag.hasKey("upgrade_" + i)) {
-                ItemStack stack = ItemStack.loadItemStackFromNBT(oldTag.getCompoundTag("upgrade_" + i));
-                NBTTagCompound nbttagcompound = new NBTTagCompound();
-                nbttagcompound.setByte("Slot", (byte) i);
-                stack.writeToNBT(nbttagcompound);
-                upgradesList.appendTag(nbttagcompound);
+                NBTTagCompound upgrade = oldTag.getCompoundTag("upgrade_" + i);
+                upgrade.setByte("Slot", (byte) i);
+                upgradesList.appendTag(upgrade);
             }
         }
         tag.setTag("Upgrades", upgradesList);
