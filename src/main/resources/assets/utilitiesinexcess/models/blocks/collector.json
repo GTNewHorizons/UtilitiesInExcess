@@ -3,7 +3,7 @@
 	"credit": "Made with Blockbench",
 	"textures": {
     "0": "utilitiesinexcess:blocks/models/collector",
-    "particle": "utilitiesinexcess:blocks/models/particle/collector"
+    "particle": "utilitiesinexcess:blocks/models/collector"
 	},
 	"elements": [
 		{
