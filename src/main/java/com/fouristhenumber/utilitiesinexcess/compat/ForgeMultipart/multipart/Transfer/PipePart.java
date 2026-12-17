@@ -34,7 +34,6 @@ import codechicken.lib.vec.Vector3;
 import codechicken.multipart.TMultiPart;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import scala.collection.Seq;
 
 public class PipePart extends LogicComponentBasePart {
 
@@ -207,11 +206,11 @@ public class PipePart extends LogicComponentBasePart {
     @Override
     public boolean activate(EntityPlayer player, MovingObjectPosition hit, ItemStack stack) {
         if (!world().isRemote && this.meta == PipeType.FILTER.getMeta()) {
-            Seq<TMultiPart> parts = tile().partList();
+            List<TMultiPart> parts = tile().jPartList();
 
             int index = -1;
             for (int i = 0; i < parts.size(); i++) {
-                if (parts.apply(i) == this) {
+                if (parts.get(i) == this) {
                     index = i;
                     break;
                 }
