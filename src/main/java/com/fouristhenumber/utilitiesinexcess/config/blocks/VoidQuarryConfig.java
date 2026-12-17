@@ -46,9 +46,15 @@ public class VoidQuarryConfig {
 
     @Config.Order(500)
     @Config.Comment("Base factor of RF that is used per operation. Is influenced by upgrades & block hardness.")
-    @Config.DefaultInt(100)
+    @Config.DefaultInt(1800)
     @Config.RangeInt(min = 100, max = 1_024_000)
     public int voidQuarryBaseRFCost;
+
+    @Config.Order(501)
+    @Config.Comment("Additional RF per unit of hardness")
+    @Config.DefaultInt(200)
+    @Config.RangeInt(min = 0, max = 1_024_000)
+    public int voidQuarryHardnessCost;
 
     @Config.Order(600)
     @Config.DefaultStringList({ "COBBLE", "DIRT", "GLASS", "SNOW", "STONE" })
@@ -58,91 +64,91 @@ public class VoidQuarryConfig {
     public String voidQuarryReplaceBlock;
 
     @Config.Order(700)
-    @Config.DefaultInt(2)
     @Config.Comment("The amount of blocks the quarry tries to mine per tick, without speed upgrades.")
-    @Config.RangeInt(min = 1, max = 1048)
     @Config.RequiresMcRestart
-    public int voidQuarryBaseSpeed;
+    @Config.DefaultDouble(0.333D)
+    @Config.RangeDouble(min = 0.01, max = 1048.0)
+    public double voidQuarryBaseSpeed;
 
     @Config.Order(800)
-    @Config.DefaultDouble(2D)
+    @Config.DefaultDouble(3D)
     @Config.Comment("The multiplier applied to the base mine speed.")
     @Config.RangeDouble(min = 1.0, max = 80.0)
     @Config.RequiresMcRestart
     public double voidQuarrySpeed1Multiplier;
 
     @Config.Order(900)
-    @Config.DefaultDouble(8D)
+    @Config.DefaultDouble(1D)
     @Config.Comment("The energy multiplier applied when the upgrade is active.")
     @Config.RangeDouble(min = 1.0, max = 80.0)
     @Config.RequiresMcRestart
     public double voidQuarrySpeed1EnergyMultiplier;
 
     @Config.Order(1000)
-    @Config.DefaultDouble(4D)
+    @Config.DefaultDouble(9D)
     @Config.Comment("The multiplier applied to the base speed mine speed.")
     @Config.RangeDouble(min = 1.0, max = 160.0)
     @Config.RequiresMcRestart
     public double voidQuarrySpeed2Multiplier;
 
     @Config.Order(1100)
-    @Config.DefaultDouble(16D)
+    @Config.DefaultDouble(1.5D)
     @Config.Comment("The energy multiplier applied when the upgrade is active.")
     @Config.RangeDouble(min = 1.0, max = 160.0)
     @Config.RequiresMcRestart
     public double voidQuarrySpeed2EnergyMultiplier;
 
     @Config.Order(1200)
-    @Config.DefaultDouble(7D)
+    @Config.DefaultDouble(27D)
     @Config.Comment("The multiplier applied to the base speed mine speed.")
     @Config.RangeDouble(min = 1.0, max = 320.0)
     @Config.RequiresMcRestart
     public double voidQuarrySpeed3Multiplier;
 
     @Config.Order(1300)
-    @Config.DefaultDouble(32D)
+    @Config.DefaultDouble(2D)
     @Config.Comment("The energy multiplier applied when the upgrade is active.")
     @Config.RangeDouble(min = 1.0, max = 320.0)
     @Config.RequiresMcRestart
     public double voidQuarrySpeed3EnergyMultiplier;
 
     @Config.Order(1400)
-    @Config.DefaultDouble(12D)
+    @Config.DefaultDouble(5D)
     @Config.Comment("The energy multiplier applied when the upgrade is active.")
     @Config.RangeDouble(min = 1.0, max = 128.0)
     @Config.RequiresMcRestart
     public double voidQuarryFortune1EnergyMultiplier;
 
     @Config.Order(1500)
-    @Config.DefaultDouble(40D)
+    @Config.DefaultDouble(20D)
     @Config.Comment("The energy multiplier applied when the upgrade is active.")
     @Config.RangeDouble(min = 1.0, max = 256.0)
     @Config.RequiresMcRestart
     public double voidQuarryFortune2EnergyMultiplier;
 
     @Config.Order(1600)
-    @Config.DefaultDouble(100D)
+    @Config.DefaultDouble(80D)
     @Config.Comment("The energy multiplier applied when the upgrade is active.")
     @Config.RangeDouble(min = 1.0, max = 512.0)
     @Config.RequiresMcRestart
     public double voidQuarryFortune3EnergyMultiplier;
 
     @Config.Order(1700)
-    @Config.DefaultDouble(1.2D)
+    @Config.DefaultDouble(1.0D)
     @Config.Comment("The energy multiplier applied when the upgrade is active.")
     @Config.RangeDouble(min = 1.0, max = 64.0)
     @Config.RequiresMcRestart
     public double voidQuarryWorldHoleEnergyMultiplier;
 
     @Config.Order(1800)
-    @Config.DefaultDouble(8D)
+    @Config.DefaultDouble(1.5D)
     @Config.Comment("The energy multiplier applied when the upgrade is active.")
     @Config.RangeDouble(min = 1.0, max = 128.0)
     @Config.RequiresMcRestart
     public double voidQuarrySilkTouchEnergyMultiplier;
 
     @Config.Order(1900)
-    @Config.DefaultDouble(3D)
+    @Config.DefaultDouble(1D)
     @Config.Comment("The energy multiplier applied when the upgrade is active.")
     @Config.RangeDouble(min = 1.0, max = 64.0)
     @Config.RequiresMcRestart

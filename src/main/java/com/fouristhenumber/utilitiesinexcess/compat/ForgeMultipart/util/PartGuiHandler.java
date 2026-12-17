@@ -45,8 +45,8 @@ public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
         TileEntity te = data.getTileEntity();
         if (te instanceof TileMultipart multipartTE) {
             IGuiHolder<PartGuiData> guiHolder = castGuiHolder(
-                multipartTE.partList()
-                    .apply(data.partIndex));
+                multipartTE.jPartList()
+                    .get(data.partIndex));
             if (guiHolder != null) {
                 return guiHolder;
             }
