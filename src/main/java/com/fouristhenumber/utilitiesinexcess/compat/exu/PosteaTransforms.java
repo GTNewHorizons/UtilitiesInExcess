@@ -476,5 +476,7 @@ public class PosteaTransforms {
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:enderQuarry");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:endMarker");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:enderQuarryUpgrade");
+        BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:datablock");
+        BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:mini-soul");
     }
 }
