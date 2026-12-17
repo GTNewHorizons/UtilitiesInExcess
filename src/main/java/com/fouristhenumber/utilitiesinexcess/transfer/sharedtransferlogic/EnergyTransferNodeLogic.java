@@ -1,7 +1,5 @@
 package com.fouristhenumber.utilitiesinexcess.transfer.sharedtransferlogic;
 
-import static com.fouristhenumber.utilitiesinexcess.common.blocks.transfer.IConnectable.getConnectables;
-
 import java.util.List;
 
 import net.minecraft.item.ItemStack;
@@ -27,9 +25,9 @@ import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.slot.ItemSlot;
 import com.cleanroommc.modularui.widgets.slot.ModularSlot;
 import com.cleanroommc.modularui.widgets.slot.SlotGroup;
-import com.fouristhenumber.utilitiesinexcess.common.blocks.transfer.IConnectable;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.IWirelessNode;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.TileEntityEnergyTransferNode;
+import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.WirelessNetworkManager;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.EnergyWalker;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.WalkerBase;
@@ -39,6 +37,8 @@ import com.gtnewhorizon.gtnhlib.util.CoordinatePacker;
 
 import codechicken.lib.data.MCDataInput;
 import codechicken.lib.data.MCDataOutput;
+import codechicken.multipart.TMultiPart;
+import codechicken.multipart.TileMultipart;
 import cofh.api.energy.IEnergyConnection;
 import cofh.api.energy.IEnergyHandler;
 import cofh.api.energy.IEnergyProvider;
@@ -293,11 +293,9 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
                     int x = CoordinatePacker.unpackX(coord);
                     int y = CoordinatePacker.unpackY(coord);
                     int z = CoordinatePacker.unpackZ(coord);
-                    List<IConnectable> connectables = getConnectables(world, x, y, z);
+                    IWirelessNode receivingNode = getWirelessNode(world, x, y, z);
 
-                    // again here we only have to check first becuase the energy nodes are the only possible
-                    // connectable in a block if there is on.
-                    if (!connectables.isEmpty() && connectables.getFirst() instanceof IWirelessNode receivingNode) {
+                    if (receivingNode != null) {
                         int maxSend = Math.min(remaining, power * WIRELESS_TRANSFER_SPEED);
                         int lossySend = (int) (maxSend * 0.9);
                         int accepted = receivingNode.receiveEnergy(ForgeDirection.UNKNOWN, lossySend, true);
@@ -326,6 +324,24 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
         if (changed) {
             host.markHostDirty();
         }
+    }
+
+    private static IWirelessNode getWirelessNode(World world, int x, int y, int z) {
+        TileEntity te = world.getTileEntity(x, y, z);
+
+        if (te instanceof IWirelessNode wirelessNode) {
+            return wirelessNode;
+        }
+
+        if (Mods.ForgeMicroBlock.isLoaded() && te instanceof TileMultipart multipart) {
+            for (TMultiPart part : multipart.jPartList()) {
+                if (part instanceof IWirelessNode wirelessNode) {
+                    return wirelessNode;
+                }
+            }
+        }
+
+        return null;
     }
 
     @Override
