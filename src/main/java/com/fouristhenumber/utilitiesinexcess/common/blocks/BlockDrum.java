@@ -143,9 +143,11 @@ public class BlockDrum extends BlockContainer implements IBlockColor {
 
             drum.drain(ForgeDirection.UP, accepted, true);
             if (!player.capabilities.isCreativeMode) {
-                heldItem.fill(heldItemStack, toTransfer, true);
+                heldItem.fill(stack, toTransfer, true);
+                if (heldItemStack.stackSize > 1) {
+                    giveResultStack(player, heldItemStack, stack);
+                }
             }
-
         }
         return true;
     }
