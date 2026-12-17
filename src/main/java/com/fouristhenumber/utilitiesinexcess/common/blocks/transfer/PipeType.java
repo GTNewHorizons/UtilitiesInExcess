@@ -184,9 +184,11 @@ public enum PipeType {
         return iicons[0];
     }
 
+    private static final PipeType[] VALUES = values();
+
     public static PipeType fromMeta(int meta) {
-        if (meta >= 0 && meta < PipeType.values().length) {
-            return PipeType.values()[meta];
+        if (meta >= 0 && meta < VALUES.length) {
+            return VALUES[meta];
         }
         return TRANSFER;
     }
