@@ -404,10 +404,10 @@ public class PosteaTransforms {
         BlockReplacementManager.addSimpleReplacement(
             "ExtraUtilities:generator.8",
             10,
-            ModBlocks.HIGH_TEMPERATURE_FURNACE_GENERATOR.get(),
+            ModBlocks.HIGH_TEMPERATURE_FURNACE_SUBSTATION.get(),
             0);
         BlockReplacementManager
-            .addSimpleReplacement("ExtraUtilities:generator.8", 11, ModBlocks.NETHER_STAR_GENERATOR.get(), 0);
+            .addSimpleReplacement("ExtraUtilities:generator.8", 11, ModBlocks.NETHER_STAR_SUBSTATION.get(), 0);
 
         BlockReplacementManager.addSimpleReplacement(
             "ExtraUtilities:generator.64",
@@ -435,10 +435,10 @@ public class PosteaTransforms {
         BlockReplacementManager.addSimpleReplacement(
             "ExtraUtilities:generator.64",
             10,
-            ModBlocks.HIGH_TEMPERATURE_FURNACE_GENERATOR.get(),
+            ModBlocks.HIGH_TEMPERATURE_FURNACE_SUBSTATION.get(),
             0);
         BlockReplacementManager
-            .addSimpleReplacement("ExtraUtilities:generator.64", 11, ModBlocks.NETHER_STAR_GENERATOR.get(), 0);
+            .addSimpleReplacement("ExtraUtilities:generator.64", 11, ModBlocks.NETHER_STAR_SUBSTATION.get(), 0);
     }
 
     private static void ignoreMissingMappings() {
