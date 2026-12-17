@@ -7,15 +7,19 @@ import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.DivisionSig
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.ForgeMicroblockItemTransformer;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.GoldenBagTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.GoldenLassoTransformation;
+import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.NodeUpgradeTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.CollectorTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.DrumTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.EnderQuarryTransform;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.FilingCabinetTransformation;
+import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.FilterPipeTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.FullChestTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.GeneratorTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.MiniChestTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.QEDTransformation;
+import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.RetrievalNodeTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.SpikeTransformation;
+import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.TransferNodeTransformation;
 import com.gtnewhorizons.postea.api.BlockReplacementManager;
 import com.gtnewhorizons.postea.api.ItemStackReplacementManager;
 import com.gtnewhorizons.postea.api.TileEntityReplacementManager;
@@ -92,15 +96,18 @@ public class PosteaTransforms {
             .addSimpleReplacement("ExtraUtilities:endConstructor", 2, ModBlocks.CONVERGENCE_CRYSTAL.getItem(), 0);
         ItemStackReplacementManager
             .addSimpleReplacement("ExtraUtilities:endConstructor", 3, ModBlocks.CONVERGENCE_CRYSTAL.getItem(), 0);
+
+        // Custom transformers
         ItemStackReplacementManager
             .addTransformationHandler("ExtraUtilities:microblocks", new ForgeMicroblockItemTransformer());
-        // Custom transformers
         ItemStackReplacementManager
             .addTransformationHandler("ExtraUtilities:divisionSigil", new DivisionSigilTransformation());
         ItemStackReplacementManager
             .addTransformationHandler("ExtraUtilities:golden_bag", new GoldenBagTransformation());
         ItemStackReplacementManager
             .addTransformationHandler("ExtraUtilities:golden_lasso", new GoldenLassoTransformation());
+        ItemStackReplacementManager
+            .addTransformationHandler("ExtraUtilities:nodeUpgrade", new NodeUpgradeTransformation());
     }
 
     private static void transformBlocks() {
@@ -165,6 +172,28 @@ public class PosteaTransforms {
         BlockReplacementManager.addSimpleReplacement("ExtraUtilities:endMarker", ModBlocks.VOID_MARKER.get());
         BlockReplacementManager.addSimpleReplacement("ExtraUtilities:enderQuarry", ModBlocks.VOID_QUARRY.get());
         BlockReplacementManager.addSimpleReplacement("ExtraUtilities:filing", ModBlocks.FILING_CABINET.get());
+
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base", 0, ModBlocks.TRANSFER_NODE.get(), 0);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base", 6, ModBlocks.TRANSFER_NODE.get(), 1);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base", 12, ModBlocks.TRANSFER_NODE_ENERGY.get(), 0);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base", 13, ModBlocks.TRANSFER_NODE_ENERGY.get(), 1);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base_remote", 0, ModBlocks.RETRIEVAL_NODE.get(), 0);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base_remote", 6, ModBlocks.RETRIEVAL_NODE.get(), 1);
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:pipes", 0, ModBlocks.TRANSFER_PIPE.get(), 0);
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:pipes", 8, ModBlocks.TRANSFER_PIPE.get(), 3);
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:pipes", 9, ModBlocks.TRANSFER_PIPE.get(), 2);
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:pipes", 10, ModBlocks.TRANSFER_PIPE.get(), 5);
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:pipes", 11, ModBlocks.TRANSFER_PIPE.get(), 7);
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:pipes", 12, ModBlocks.TRANSFER_PIPE.get(), 1);
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:pipes", 13, ModBlocks.TRANSFER_PIPE.get(), 4);
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:pipes", 14, ModBlocks.TRANSFER_PIPE.get(), 8);
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:pipes.1", 0, ModBlocks.TRANSFER_PIPE.get(), 6);
     }
 
     private static void transformTileEntities() {
@@ -182,6 +211,18 @@ public class PosteaTransforms {
 
         TileEntityReplacementManager
             .tileEntityTransformer("TileEntityFilingCabinet", FilingCabinetTransformation::transform);
+
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityTransferNodeInventory", TransferNodeTransformation::transform);
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityTransferNodeLiquid", TransferNodeTransformation::transform);
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityTransferNodeEnergy", TransferNodeTransformation::transform);
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityRetrievalNodeInventory", RetrievalNodeTransformation::transform);
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityRetrievalNodeLiquid", RetrievalNodeTransformation::transform);
+        TileEntityReplacementManager.tileEntityTransformer("TileEntityFilterPipe", FilterPipeTransformation::transform);
     }
 
     private static void enderQuarryUpgrades() {
@@ -424,6 +465,7 @@ public class PosteaTransforms {
         ItemStackReplacementManager.ignoreMissingMapping("ExtraUtilities:watering_can");
         ItemStackReplacementManager.ignoreMissingMapping("ExtraUtilities:microblocks");
         ItemStackReplacementManager.ignoreMissingMapping("ExtraUtilities:paintbrush");
+        ItemStackReplacementManager.ignoreMissingMapping("ExtraUtilities:nodeUpgrade");
         // Blocks
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:angelBlock");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:block_bedrockium");
@@ -476,6 +518,10 @@ public class PosteaTransforms {
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:enderQuarry");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:endMarker");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:enderQuarryUpgrade");
+        BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:extractor_base");
+        BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:extractor_base_remote");
+        BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:pipes");
+        BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:pipes.1");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:datablock");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:mini-soul");
     }

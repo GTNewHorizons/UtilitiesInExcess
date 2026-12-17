@@ -22,18 +22,18 @@ public enum AdvancedFilterMode {
             return true;
         }
     },
-    ITEMS("Items.exe", "Filters Items") {
-
-        @Override
-        public boolean matches(ItemStack stack) {
-            return !(stack.getItem() instanceof ItemBlock);
-        }
-    },
     BLOCKS("Blocks.exe", "Filters Blocks") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack.getItem() instanceof ItemBlock;
+        }
+    },
+    ITEMS("Items.exe", "Filters Items") {
+
+        @Override
+        public boolean matches(ItemStack stack) {
+            return !(stack.getItem() instanceof ItemBlock);
         }
     },
     HASSUBTYPES("HasSubTypes.exe", "Filters items that have subtypes e.g. wool, or have Meta Items") {
@@ -83,6 +83,13 @@ public enum AdvancedFilterMode {
             return OreDictionaryUtils.IsDictUnder(stack, "nugget");
         }
     },
+    OREDICTBLOCK("OreDictBlock.exe", "Filters items that are ore dictionaried to resource Blocks") {
+
+        @Override
+        public boolean matches(ItemStack stack) {
+            return OreDictionaryUtils.IsDictUnder(stack, "block");
+        }
+    },
     OREDICTGEM("OreDictGem.exe", "Filters items that are ore dictionaried to Gem") {
 
         @Override
@@ -95,13 +102,6 @@ public enum AdvancedFilterMode {
         @Override
         public boolean matches(ItemStack stack) {
             return OreDictionaryUtils.IsDictUnder(stack, "dust");
-        }
-    },
-    OREDICTBLOCK("OreDictBlock.exe", "Filters items that are ore dictionaried to resource Blocks") {
-
-        @Override
-        public boolean matches(ItemStack stack) {
-            return OreDictionaryUtils.IsDictUnder(stack, "block");
         }
     },
     ENERGYITEM("EnergyItem.exe", "Filters items that can contain RF energy") {
