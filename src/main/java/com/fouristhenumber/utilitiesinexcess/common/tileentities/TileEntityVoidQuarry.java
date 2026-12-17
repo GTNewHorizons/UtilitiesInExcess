@@ -759,10 +759,8 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     }
 
     private boolean tryConsumeEnergy(float hardness, boolean simulate) {
-        // Get base cost multiplier from upgrades, add a multiplier based on hardness (that roughly scales 0 - 10 to 1.0
-        // - 1.66)
-        double costMultiplier = upgradeManager.totalCostMultiplier + (1.0 + 0.8 * (hardness / (hardness + 2)));
-        int cost = (int) (VoidQuarryConfig.INSTANCE.voidQuarryBaseRFCost * costMultiplier);
+        int cost = (int) ((VoidQuarryConfig.INSTANCE.voidQuarryBaseRFCost
+            + VoidQuarryConfig.INSTANCE.voidQuarryHardnessCost * hardness) * upgradeManager.totalCostMultiplier);
         if (energyStorage.extractEnergy(cost, true) >= cost) {
             if (!simulate) {
                 energyStorage.extractEnergy(cost, false);
