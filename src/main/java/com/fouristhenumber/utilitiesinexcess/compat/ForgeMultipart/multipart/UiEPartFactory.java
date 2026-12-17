@@ -120,12 +120,7 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
     // Called on the server
     @Override
     public TMultiPart createPart(String name, NBTTagCompound nbt) {
-        String actualName = translateName(name);
-
-        return createUEMultiPart(
-            nbt.getInteger("side"),
-            MicroMaterialRegistry.materialID(nbt.getString("material")),
-            actualName);
+        return createFromNBT(nbt, translateName(name));
     }
 
     // Called on the client
@@ -133,6 +128,18 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
     public TMultiPart createPart(String name, MCDataInput packet) {
         String actualName = translateName(name);
         return createUEMultiPart(packet, actualName);
+    }
+
+    // Called on the client for off-world previews (Schematica, GuideNH)
+    @Override
+    public TMultiPart createPartForClientPreview(String name, NBTTagCompound nbt) {
+        return createFromNBT(nbt, translateName(name));
+    }
+
+    // Transfer parts have no material
+    private static UiEMultipart createFromNBT(NBTTagCompound nbt, String name) {
+        int material = nbt.hasKey("mat") ? MicroMaterialRegistry.materialID(nbt.getString("mat")) : 0;
+        return createUEMultiPart(nbt.getInteger("side"), material, name);
     }
 
     @Override

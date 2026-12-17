@@ -73,9 +73,10 @@ import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
 
 public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver, IFluidHandler {
 
-    public static final int BASE_STEPS_PER_TICK = VoidQuarryConfig.INSTANCE.voidQuarryBaseSpeed;
-    public static final int ITEM_BUFFER_CAPACITY = BASE_STEPS_PER_TICK * 5; // Emptied every 2 ticks + some margin for
-                                                                            // more than one item per block
+    public static final double BASE_STEPS_PER_TICK = VoidQuarryConfig.INSTANCE.voidQuarryBaseSpeed;
+    // Emptied every 2 ticks + some margin for more/less than one item per block
+    public static final int ITEM_BUFFER_CAPACITY = Math.max(5, (int) Math.ceil(BASE_STEPS_PER_TICK * 5));
+
     // Headroom kept above each fluid tank's soft cap so a single block we already broke can always be stored without
     // loss. One vanilla fluid block is 1000 mB and fortune does not apply to fluids, so one block of overshoot fits.
     public static final int FLUID_OVERFLOW_BUFFER = 1000;
@@ -93,6 +94,7 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     private int chunkX;
     private int chunkZ;
     private long brokenBlocksTotal;
+    private double stepAccumulator = 0;
     private long estimatedTotalBlocks;
     private int estimatedSecondsLeft = -1;
     private boolean sidesValidated = false;
@@ -759,10 +761,8 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     }
 
     private boolean tryConsumeEnergy(float hardness, boolean simulate) {
-        // Get base cost multiplier from upgrades, add a multiplier based on hardness (that roughly scales 0 - 10 to 1.0
-        // - 1.66)
-        double costMultiplier = upgradeManager.totalCostMultiplier + (1.0 + 0.8 * (hardness / (hardness + 2)));
-        int cost = (int) (VoidQuarryConfig.INSTANCE.voidQuarryBaseRFCost * costMultiplier);
+        int cost = (int) ((VoidQuarryConfig.INSTANCE.voidQuarryBaseRFCost
+            + VoidQuarryConfig.INSTANCE.voidQuarryHardnessCost * hardness) * upgradeManager.totalCostMultiplier);
         if (energyStorage.extractEnergy(cost, true) >= cost) {
             if (!simulate) {
                 energyStorage.extractEnergy(cost, false);
@@ -1310,8 +1310,12 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
             }
 
         if (state == QuarryWorkState.RUNNING) {
-            int stepsPerTick = (int) (BASE_STEPS_PER_TICK * (isCreativeBoosted ? 8 : 1)
-                * upgradeManager.getValue(VoidQuarryUpgradeManager.TieredVoidQuarryUpgrade.SPEED, 1.0));
+
+            stepAccumulator += BASE_STEPS_PER_TICK * (isCreativeBoosted ? 8 : 1)
+                * upgradeManager.getValue(VoidQuarryUpgradeManager.TieredVoidQuarryUpgrade.SPEED, 1.0);
+            int stepsPerTick = (int) stepAccumulator;
+            stepAccumulator -= stepsPerTick;
+
             while (blocksVisitedThisTick < stepsPerTick && stepPos()) {
                 BlockHarvestResult harvestResult = tryHarvestCurrentBlock();
                 // Count the block even if we have to pause right after
