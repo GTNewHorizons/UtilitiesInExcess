@@ -23,7 +23,7 @@ public class FluidTransferNodeLogic extends BaseFluidTransferNodeLogic {
 
     // Upgrades
     private boolean isCreative = false;
-    private boolean isWorldInteraction = false;
+    private int worldInteraction = 0;
 
     IFluidHandler connectedTank;
 
@@ -45,7 +45,7 @@ public class FluidTransferNodeLogic extends BaseFluidTransferNodeLogic {
 
         int actionsThisTick = actionsThisTick();
         for (int i = 0; i < actionsThisTick; i++) {
-            if (isWorldInteraction) {
+            if (worldInteraction != 0) {
                 importFluidsFromWorld();
             } else {
                 updateSourceTank();
@@ -160,7 +160,7 @@ public class FluidTransferNodeLogic extends BaseFluidTransferNodeLogic {
             return;
         }
 
-        int fillAmount = Math.min(spaceRemaining, 1000);
+        int fillAmount = Math.min(spaceRemaining, 1000 + ((worldInteraction - 1) * 500));
         buffer.fill(new FluidStack(fluid, fillAmount), true);
         host.markHostDirty();
     }
@@ -246,7 +246,7 @@ public class FluidTransferNodeLogic extends BaseFluidTransferNodeLogic {
         this.walker.setStepper(new RandomStepper());
         this.isCreative = false;
         this.maxDrainAmount = DEFAULT_MAX_DRAIN_AMOUNT;
-        this.isWorldInteraction = false;
+        this.worldInteraction = 0;
     }
 
     @Override
@@ -271,7 +271,7 @@ public class FluidTransferNodeLogic extends BaseFluidTransferNodeLogic {
 
     @Override
     public void applyWorldInteractionUpgrade(ItemStack stack) {
-        this.isWorldInteraction = true;
+        this.worldInteraction += stack.stackSize;
     }
 
     public String getInventoryName() {
