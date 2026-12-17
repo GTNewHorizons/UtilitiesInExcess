@@ -107,7 +107,8 @@ public class PipePart extends LogicComponentBasePart {
     @Override
     public int validWalkDirections(IBlockAccess world, int x, int y, int z, ForgeDirection fromDirection,
         IWalkingComponent walkingComponent) {
-        int mask = PipeType.values()[meta].validWalkDirections(world, x, y, z, fromDirection, walkingComponent);
+        int mask = PipeType.fromMeta(meta)
+            .validWalkDirections(world, x, y, z, fromDirection, walkingComponent);
         for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
             int bit = 1 << dir.ordinal();
             if ((mask & bit) == 0) {
@@ -133,12 +134,14 @@ public class PipePart extends LogicComponentBasePart {
 
     @Override
     public boolean getConnection(IBlockAccess world, int x, int y, int z, ForgeDirection dir) {
-        return PipeType.values()[meta].getConnection(world, x, y, z, dir) && !doPartsOccludeDirection(dir);
+        return PipeType.fromMeta(meta)
+            .getConnection(world, x, y, z, dir) && !doPartsOccludeDirection(dir);
     }
 
     @Override
     public boolean canConnectInDirection(IBlockAccess world, int x, int y, int z, ForgeDirection direction) {
-        if (!PipeType.values()[meta].acceptsConnectionFrom(world, x, y, z, direction)) {
+        if (!PipeType.fromMeta(meta)
+            .acceptsConnectionFrom(world, x, y, z, direction)) {
             return false;
         }
         return !doPartsOccludeDirection(direction);
@@ -146,7 +149,8 @@ public class PipePart extends LogicComponentBasePart {
 
     @Override
     public BaseInserter getInserter(IBlockAccess world, int x, int y, int z) {
-        return PipeType.values()[meta].getInserter();
+        return PipeType.fromMeta(meta)
+            .getInserter();
     }
 
     @Override

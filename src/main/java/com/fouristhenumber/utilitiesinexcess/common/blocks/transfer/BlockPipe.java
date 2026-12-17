@@ -228,28 +228,32 @@ public class BlockPipe extends BlockTransferBase {
     @Override
     public int validWalkDirections(IBlockAccess world, int x, int y, int z, ForgeDirection fromDirection,
         IWalkingComponent walkingComponent) {
-        return PipeType.values()[world.getBlockMetadata(x, y, z)]
+        return PipeType.fromMeta(world.getBlockMetadata(x, y, z))
             .validWalkDirections(world, x, y, z, fromDirection, walkingComponent);
     }
 
     @Override
     public int getConnectionMask(IBlockAccess world, int x, int y, int z) {
-        return PipeType.values()[world.getBlockMetadata(x, y, z)].getConnectionMask(world, x, y, z);
+        return PipeType.fromMeta(world.getBlockMetadata(x, y, z))
+            .getConnectionMask(world, x, y, z);
     }
 
     @Override
     public boolean getConnection(IBlockAccess world, int x, int y, int z, ForgeDirection dir) {
-        return PipeType.values()[world.getBlockMetadata(x, y, z)].getConnection(world, x, y, z, dir);
+        return PipeType.fromMeta(world.getBlockMetadata(x, y, z))
+            .getConnection(world, x, y, z, dir);
     }
 
     @Override
     public boolean canConnectInDirection(IBlockAccess world, int x, int y, int z, ForgeDirection direction) {
-        return PipeType.values()[world.getBlockMetadata(x, y, z)].acceptsConnectionFrom(world, x, y, z, direction);
+        return PipeType.fromMeta(world.getBlockMetadata(x, y, z))
+            .acceptsConnectionFrom(world, x, y, z, direction);
     }
 
     @Override
     public BaseInserter getInserter(IBlockAccess world, int x, int y, int z) {
-        return PipeType.values()[world.getBlockMetadata(x, y, z)].getInserter();
+        return PipeType.fromMeta(world.getBlockMetadata(x, y, z))
+            .getInserter();
     }
 
 }
