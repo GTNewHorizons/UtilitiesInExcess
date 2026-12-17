@@ -85,6 +85,7 @@ public class PosteaTransforms {
         ItemStackReplacementManager
             .addSimpleReplacement("ExtraUtilities:plant/ender_lilly", ModItems.ENDER_LOTUS_SEED.get(), true);
         ItemStackReplacementManager.addSimpleReplacement("ExtraUtilities:lawSword", ModItems.CHUNCHUNMARU.get(), true);
+        ItemStackReplacementManager.addSimpleReplacement("ExtraUtilities:nodeUpgrade", ModItems.UPGRADE.get(), true);
         ItemStackReplacementManager.addSimpleReplacement("ExtraUtilities:drum", 0, ModBlocks.DRUM.getItem(), 0);
         ItemStackReplacementManager
             .addSimpleReplacement("ExtraUtilities:drum", 1, ModBlocks.BEDROCKIUM_DRUM.getItem(), 0);
@@ -94,9 +95,10 @@ public class PosteaTransforms {
             .addSimpleReplacement("ExtraUtilities:endConstructor", 2, ModBlocks.CONVERGENCE_CRYSTAL.getItem(), 0);
         ItemStackReplacementManager
             .addSimpleReplacement("ExtraUtilities:endConstructor", 3, ModBlocks.CONVERGENCE_CRYSTAL.getItem(), 0);
+
+        // Custom transformers
         ItemStackReplacementManager
             .addTransformationHandler("ExtraUtilities:microblocks", new ForgeMicroblockItemTransformer());
-        // Custom transformers
         ItemStackReplacementManager
             .addTransformationHandler("ExtraUtilities:divisionSigil", new DivisionSigilTransformation());
         ItemStackReplacementManager
@@ -168,9 +170,18 @@ public class PosteaTransforms {
         BlockReplacementManager.addSimpleReplacement("ExtraUtilities:enderQuarry", ModBlocks.VOID_QUARRY.get());
         BlockReplacementManager.addSimpleReplacement("ExtraUtilities:filing", ModBlocks.FILING_CABINET.get());
 
-        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:extractor_base", ModBlocks.TRANSFER_NODE.get());
         BlockReplacementManager
-            .addSimpleReplacement("ExtraUtilities:extractor_base_remote", ModBlocks.RETRIEVAL_NODE.get());
+            .addSimpleReplacement("ExtraUtilities:extractor_base", 0, ModBlocks.TRANSFER_NODE.get(), 0);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base", 6, ModBlocks.TRANSFER_NODE.get(), 1);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base", 12, ModBlocks.TRANSFER_NODE_ENERGY.get(), 0);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base", 13, ModBlocks.TRANSFER_NODE_ENERGY.get(), 1);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base_remote", 0, ModBlocks.RETRIEVAL_NODE.get(), 0);
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base_remote", 6, ModBlocks.RETRIEVAL_NODE.get(), 1);
     }
 
     private static void transformTileEntities() {
