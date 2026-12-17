@@ -38,8 +38,6 @@ public class BlockDrum extends BlockContainer implements IBlockColor {
 
     final int capacity;
 
-    private static final ThreadLocal<ItemStack> cachedDrop = new ThreadLocal<>();
-
     public BlockDrum(int capacity, String blockname) {
         super(Material.iron);
         this.capacity = capacity;
@@ -223,19 +221,23 @@ public class BlockDrum extends BlockContainer implements IBlockColor {
     }
 
     @Override
-    public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int metadata, int fortune) {
-        ArrayList<ItemStack> drops = new ArrayList<>();
-        ItemStack drop = cachedDrop.get();
-
-        drops.add(drop != null ? drop : new ItemStack(this));
-
-        cachedDrop.remove();
-        return drops;
+    public boolean removedByPlayer(World world, EntityPlayer player, int x, int y, int z, boolean willHarvest) {
+        if (willHarvest) {
+            return true;
+        }
+        return super.removedByPlayer(world, player, x, y, z, willHarvest);
     }
 
     @Override
-    public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
-        ItemStack drop = new ItemStack(this, 1, meta);
+    public void harvestBlock(World world, EntityPlayer player, int x, int y, int z, int meta) {
+        super.harvestBlock(world, player, x, y, z, meta);
+        world.setBlockToAir(x, y, z);
+    }
+
+    @Override
+    public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int metadata, int fortune) {
+        ArrayList<ItemStack> drops = new ArrayList<>();
+        ItemStack drop = new ItemStack(this, 1, metadata);
 
         TileEntity tile = world.getTileEntity(x, y, z);
         if (tile instanceof TileEntityDrum drum) {
@@ -245,10 +247,10 @@ public class BlockDrum extends BlockContainer implements IBlockColor {
             } else {
                 ItemBlockDrum.clearFluid(drop);
             }
-            cachedDrop.set(drop);
         }
 
-        super.breakBlock(world, x, y, z, block, meta);
+        drops.add(drop);
+        return drops;
     }
 
     @Override
