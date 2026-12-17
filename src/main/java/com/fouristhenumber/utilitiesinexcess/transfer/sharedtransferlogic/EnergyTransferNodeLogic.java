@@ -297,7 +297,7 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
 
                     // again here we only have to check first becuase the energy nodes are the only possible
                     // connectable in a block if there is on.
-                    if (connectables.getFirst() instanceof IWirelessNode receivingNode) {
+                    if (!connectables.isEmpty() && connectables.getFirst() instanceof IWirelessNode receivingNode) {
                         int maxSend = Math.min(remaining, power * WIRELESS_TRANSFER_SPEED);
                         int lossySend = (int) (maxSend * 0.9);
                         int accepted = receivingNode.receiveEnergy(ForgeDirection.UNKNOWN, lossySend, true);

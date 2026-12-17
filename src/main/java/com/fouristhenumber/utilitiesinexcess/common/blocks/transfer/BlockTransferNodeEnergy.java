@@ -24,6 +24,7 @@ import com.cleanroommc.modularui.factory.GuiFactories;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.TileEntityEnergyTransferNode;
 import com.fouristhenumber.utilitiesinexcess.transfer.collision.PipeCollision;
 import com.fouristhenumber.utilitiesinexcess.transfer.sharedtransferlogic.IWalkingComponent;
+import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.WirelessNetworkManager;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.insertion.BaseInserter;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.insertion.DefaultInserter;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
@@ -255,5 +256,15 @@ public class BlockTransferNodeEnergy extends BlockTransferBase {
             }
         }
         return bb;
+    }
+
+    @Override
+    public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
+        if (!world.isRemote) {
+            WirelessNetworkManager.deregisterReceiver(world.provider.dimensionId, x, y, z);
+            WirelessNetworkManager.deregisterTransmitter(world.provider.dimensionId, x, y, z);
+        }
+
+        super.breakBlock(world, x, y, z, block, meta);
     }
 }
