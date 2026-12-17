@@ -79,7 +79,7 @@ public class VoidQuarryUpgradeManager {
         for (VoidQuarryUpgrade upgrade : VoidQuarryUpgrade.VALUES) {
             if (this.has(upgrade)) {
                 if (upgrade.isBoolean()) {
-                    total += upgrade.cost;
+                    total *= upgrade.cost;
                 } else {
                     // Tiered upgrade - only count the highest tier once
                     TieredVoidQuarryUpgrade tierGroup = upgrade.tierGroup;
@@ -88,7 +88,7 @@ public class VoidQuarryUpgradeManager {
                     }
                     countedTieredUpgrades.add(tierGroup);
 
-                    total += this.getActive(tierGroup).cost;
+                    total *= this.getActive(tierGroup).cost;
                 }
             }
         }
