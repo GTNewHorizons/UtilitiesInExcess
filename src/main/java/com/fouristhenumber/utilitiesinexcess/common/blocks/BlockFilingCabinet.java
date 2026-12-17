@@ -12,6 +12,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
@@ -33,6 +34,7 @@ import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityFilin
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.FilingCabinetsConfig.CabinetConfig;
 import com.fouristhenumber.utilitiesinexcess.render.ItemGridTooltip;
+import com.fouristhenumber.utilitiesinexcess.utils.UIEUtils;
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockPropertyTrait;
 import com.gtnewhorizon.gtnhlib.blockstate.properties.OrientationBlockProperty;
 import com.gtnewhorizon.gtnhlib.geometry.Orientation;
@@ -179,7 +181,13 @@ public class BlockFilingCabinet extends BlockContainer {
 
     @Override
     public void harvestBlock(World world, EntityPlayer player, int x, int y, int z, int meta) {
+        TileEntity te = world.getTileEntity(x, y, z);
+        if (te instanceof TileEntityFilingCabinet cab) {
+            cab.setBeingHarvested(true);
+        }
+
         super.harvestBlock(world, player, x, y, z, meta);
+
         world.setBlockToAir(x, y, z);
     }
 
@@ -188,11 +196,34 @@ public class BlockFilingCabinet extends BlockContainer {
         ArrayList<ItemStack> drops = new ArrayList<>();
         ItemStack stack = new ItemStack(this, 1, damageDropped(metadata));
         TileEntity te = world.getTileEntity(x, y, z);
-        if (te instanceof TileEntityFilingCabinet cab && cab.hasStoredData()) {
+        if (te instanceof TileEntityFilingCabinet cab && cab.isBeingHarvested() && cab.hasStoredData()) {
             cab.writeToItemStack(stack);
         }
         drops.add(stack);
         return drops;
+    }
+
+    @Override
+    public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
+        TileEntity te = world.getTileEntity(x, y, z);
+
+        if (!world.isRemote && te instanceof TileEntityFilingCabinet cab && !cab.isBeingHarvested()) {
+
+            UIEUtils.dropItemsFromIInventory(0, cab, world, x, y, z);
+
+            ItemStack upgrades = cab.upgradeInventory.getStackInSlot(0);
+            if (upgrades != null) {
+                EntityItem entityitem = new EntityItem(
+                    world,
+                    (float) x,
+                    (float) y,
+                    (float) z,
+                    new ItemStack(upgrades.getItem(), upgrades.stackSize, upgrades.getItemDamage()));
+                world.spawnEntityInWorld(entityitem);
+            }
+        }
+
+        super.breakBlock(world, x, y, z, block, meta);
     }
 
     @Override

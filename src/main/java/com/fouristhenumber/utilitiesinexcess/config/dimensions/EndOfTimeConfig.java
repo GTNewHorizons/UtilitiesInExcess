@@ -16,7 +16,7 @@ public class EndOfTimeConfig {
     public boolean enableEndOfTime;
 
     @Config.Order(100)
-    @Config.DefaultInt(11)
+    @Config.DefaultInt(-112)
     @Config.RequiresMcRestart
     public int endOfTimeDimensionId;
 

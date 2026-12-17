@@ -2112,7 +2112,9 @@ public class RecipeLoader {
                         TransferUpgrade.FILTER.getStack(1),
                         "Mode",
                         new NBTTagInt((byte) 1 << ItemUpgrade.FilterMode.FUZZYNBT.ordinal())).theStack,
-                    Arrays.asList(TransferUpgrade.FILTER.getStack(1).theStack, new ItemStack(Blocks.wool)),
+                    Arrays.asList(
+                        TransferUpgrade.FILTER.getStack(1).theStack,
+                        new ItemStack(Blocks.wool, 1, OreDictionary.WILDCARD_VALUE)),
                     0));
 
             GameRegistry.addRecipe(

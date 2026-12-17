@@ -33,6 +33,7 @@ import baubles.api.IBauble;
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -123,19 +124,17 @@ public class ItemHeavenlyRing extends Item implements IBauble, ITranslucentItem,
 
     @Optional.Method(modid = "Baubles")
     @Override
-    public void onWornTick(ItemStack itemstack, EntityLivingBase player) {
-
-    }
-
-    @Optional.Method(modid = "Baubles")
-    @Override
-    public void onEquipped(ItemStack itemstack, EntityLivingBase entity) {
-        if (!(entity instanceof EntityPlayer player)) return;
-        if (player instanceof FakePlayer) return;
+    public void onWornTick(ItemStack itemstack, EntityLivingBase entity) {
+        if (entity.worldObj.isRemote || !(entity instanceof EntityPlayer player)) return;
+        if (player instanceof FakePlayer || player.capabilities.allowFlying) return;
 
         player.capabilities.allowFlying = true;
         player.sendPlayerAbilities();
     }
+
+    @Optional.Method(modid = "Baubles")
+    @Override
+    public void onEquipped(ItemStack itemstack, EntityLivingBase entity) {}
 
     @Optional.Method(modid = "Baubles")
     @Override
@@ -253,6 +252,20 @@ public class ItemHeavenlyRing extends Item implements IBauble, ITranslucentItem,
 
                 player.sendPlayerAbilities();
             }
+        }
+    }
+
+    @EventBusSubscriber
+    public static class EventsBothModes {
+
+        @EventBusSubscriber.Condition
+        public static boolean shouldSubscribe() {
+            return ItemConfig.heavenlyRing.enable;
+        }
+
+        @SubscribeEvent
+        public static void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
+            event.player.sendPlayerAbilities();
         }
     }
 }

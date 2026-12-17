@@ -34,7 +34,6 @@ import codechicken.lib.vec.Vector3;
 import codechicken.multipart.TMultiPart;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import scala.collection.Seq;
 
 public class PipePart extends LogicComponentBasePart {
 
@@ -108,7 +107,8 @@ public class PipePart extends LogicComponentBasePart {
     @Override
     public int validWalkDirections(IBlockAccess world, int x, int y, int z, ForgeDirection fromDirection,
         IWalkingComponent walkingComponent) {
-        int mask = PipeType.values()[meta].validWalkDirections(world, x, y, z, fromDirection, walkingComponent);
+        int mask = PipeType.fromMeta(meta)
+            .validWalkDirections(world, x, y, z, fromDirection, walkingComponent);
         for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
             int bit = 1 << dir.ordinal();
             if ((mask & bit) == 0) {
@@ -134,12 +134,14 @@ public class PipePart extends LogicComponentBasePart {
 
     @Override
     public boolean getConnection(IBlockAccess world, int x, int y, int z, ForgeDirection dir) {
-        return PipeType.values()[meta].getConnection(world, x, y, z, dir) && !doPartsOccludeDirection(dir);
+        return PipeType.fromMeta(meta)
+            .getConnection(world, x, y, z, dir) && !doPartsOccludeDirection(dir);
     }
 
     @Override
     public boolean canConnectInDirection(IBlockAccess world, int x, int y, int z, ForgeDirection direction) {
-        if (!PipeType.values()[meta].acceptsConnectionFrom(world, x, y, z, direction)) {
+        if (!PipeType.fromMeta(meta)
+            .acceptsConnectionFrom(world, x, y, z, direction)) {
             return false;
         }
         return !doPartsOccludeDirection(direction);
@@ -147,7 +149,8 @@ public class PipePart extends LogicComponentBasePart {
 
     @Override
     public BaseInserter getInserter(IBlockAccess world, int x, int y, int z) {
-        return PipeType.values()[meta].getInserter();
+        return PipeType.fromMeta(meta)
+            .getInserter();
     }
 
     @Override
@@ -207,11 +210,11 @@ public class PipePart extends LogicComponentBasePart {
     @Override
     public boolean activate(EntityPlayer player, MovingObjectPosition hit, ItemStack stack) {
         if (!world().isRemote && this.meta == PipeType.FILTER.getMeta()) {
-            Seq<TMultiPart> parts = tile().partList();
+            List<TMultiPart> parts = tile().jPartList();
 
             int index = -1;
             for (int i = 0; i < parts.size(); i++) {
-                if (parts.apply(i) == this) {
+                if (parts.get(i) == this) {
                     index = i;
                     break;
                 }

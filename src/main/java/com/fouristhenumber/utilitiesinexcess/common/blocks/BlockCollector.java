@@ -14,8 +14,11 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityCollector;
+import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 
 import cpw.mods.fml.common.Optional;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import mcp.mobius.waila.api.IWailaConfigHandler;
 import mcp.mobius.waila.api.IWailaDataAccessor;
 import mcp.mobius.waila.api.IWailaDataProvider;
@@ -31,9 +34,19 @@ public class BlockCollector extends BlockContainer implements IWailaDataProvider
         setResistance(1.5F);
     }
 
-    // So you can open chests under it
+    @Override
+    @SideOnly(Side.CLIENT)
+    public int getRenderType() {
+        return ModelISBRH.JSON_ISBRH_ID;
+    }
+
     @Override
     public boolean renderAsNormalBlock() {
+        return false;
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
         return false;
     }
 
