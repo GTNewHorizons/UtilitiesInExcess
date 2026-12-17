@@ -30,18 +30,7 @@ public class BlockVoidQuarry extends BlockContainer {
         setBlockTextureName("utilitiesinexcess:void_quarry");
         setHardness(2f);
     }
-
-    @Override
-    public boolean isOpaqueCube() {
-        return false;
-    }
-
-    @Override
-    @SideOnly(Side.CLIENT)
-    public int getRenderType() {
-        return JSON_ISBRH_ID;
-    }
-
+    
     @Override
     public void onBlockPlacedBy(World worldIn, int x, int y, int z, EntityLivingBase placer, ItemStack itemIn) {
         super.onBlockPlacedBy(worldIn, x, y, z, placer, itemIn);
