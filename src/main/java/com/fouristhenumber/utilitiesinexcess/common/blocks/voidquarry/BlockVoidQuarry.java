@@ -1,12 +1,11 @@
 package com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry;
 
-import static com.gtnewhorizon.gtnhlib.client.model.ModelISBRH.JSON_ISBRH_ID;
-
 import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -14,7 +13,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
 
 import com.fouristhenumber.utilitiesinexcess.client.particle.GammaRayEmitter;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityVoidQuarry;
@@ -27,10 +28,34 @@ public class BlockVoidQuarry extends BlockContainer {
     public BlockVoidQuarry() {
         super(Material.iron);
         setBlockName("void_quarry");
-        setBlockTextureName("utilitiesinexcess:void_quarry");
+        setBlockTextureName("utilitiesinexcess:void_quarry_side");
         setHardness(2f);
     }
-    
+
+    IIcon sides;
+    IIcon top;
+    IIcon bottom;
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public void registerBlockIcons(IIconRegister reg) {
+        sides = reg.registerIcon("utilitiesinexcess:void_quarry_side");
+        top = reg.registerIcon("utilitiesinexcess:void_quarry_top");
+        bottom = reg.registerIcon("utilitiesinexcess:void_quarry_bottom");
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public IIcon getIcon(int s, int meta) {
+        if (s == ForgeDirection.UP.ordinal()) {
+            return top;
+        } else if (s == ForgeDirection.DOWN.ordinal()) {
+            return bottom;
+        } else {
+            return sides;
+        }
+    }
+
     @Override
     public void onBlockPlacedBy(World worldIn, int x, int y, int z, EntityLivingBase placer, ItemStack itemIn) {
         super.onBlockPlacedBy(worldIn, x, y, z, placer, itemIn);
