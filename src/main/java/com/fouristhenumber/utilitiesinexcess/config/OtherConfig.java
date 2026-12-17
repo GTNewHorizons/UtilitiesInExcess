@@ -9,7 +9,7 @@ import com.gtnewhorizon.gtnhlib.config.Config;
 public class OtherConfig {
 
     @Config.Order(0)
-    @Config.DefaultBoolean(true) // TODO Set default to false before release
+    @Config.DefaultBoolean(false)
     @Config.Name("World Conversion")
     @Config.Comment({ "Enable the Extra Utilities to Utilities In Excess world conversion system",
         "Requires the Postea mod (Except for ForgeMultipart materials conversion)" })

@@ -16,7 +16,7 @@ public class UnderWorldConfig {
     public boolean enableUnderWorld;
 
     @Config.Order(100)
-    @Config.DefaultInt(10)
+    @Config.DefaultInt(-100)
     @Config.RequiresMcRestart
     public int underWorldDimensionId;
 
