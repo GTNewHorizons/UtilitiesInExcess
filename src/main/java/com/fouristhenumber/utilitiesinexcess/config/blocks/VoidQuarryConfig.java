@@ -64,11 +64,11 @@ public class VoidQuarryConfig {
     public String voidQuarryReplaceBlock;
 
     @Config.Order(700)
-    @Config.DefaultInt(1)
     @Config.Comment("The amount of blocks the quarry tries to mine per tick, without speed upgrades.")
-    @Config.RangeInt(min = 1, max = 1048)
     @Config.RequiresMcRestart
-    public int voidQuarryBaseSpeed;
+    @Config.DefaultDouble(0.333D)
+    @Config.RangeDouble(min = 0.01, max = 1048.0)
+    public double voidQuarryBaseSpeed;
 
     @Config.Order(800)
     @Config.DefaultDouble(3D)
