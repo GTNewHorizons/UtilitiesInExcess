@@ -5,6 +5,7 @@ import com.fouristhenumber.utilitiesinexcess.network.client.FloatingBlockParticl
 import com.fouristhenumber.utilitiesinexcess.network.client.GammaRayParticlePacket;
 import com.fouristhenumber.utilitiesinexcess.network.client.PacketAggressiveMobSpawn;
 import com.fouristhenumber.utilitiesinexcess.network.client.PacketFMPPlaceBlock;
+import com.fouristhenumber.utilitiesinexcess.network.client.PacketNinaSelect;
 import com.fouristhenumber.utilitiesinexcess.network.client.PacketRainMuffledSync;
 import com.fouristhenumber.utilitiesinexcess.network.client.PacketSetFrequency;
 import com.fouristhenumber.utilitiesinexcess.network.client.PacketUnderworldAttack;
@@ -50,6 +51,7 @@ public class PacketHandler {
             Side.SERVER);
         INSTANCE.registerMessage(PacketFMPPlaceBlock.Handler.class, PacketFMPPlaceBlock.class, packetId++, Side.SERVER);
         INSTANCE.registerMessage(PacketSetFrequency.Handler.class, PacketSetFrequency.class, packetId++, Side.SERVER);
+        INSTANCE.registerMessage(PacketNinaSelect.Handler.class, PacketNinaSelect.class, packetId++, Side.SERVER);
 
     }
 }

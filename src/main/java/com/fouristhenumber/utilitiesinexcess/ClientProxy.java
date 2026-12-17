@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraftforge.client.MinecraftForgeClient;
 
+import com.fouristhenumber.utilitiesinexcess.client.NinaClientHandler;
 import com.fouristhenumber.utilitiesinexcess.client.UIERMRL;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockTrueGreenscreen;
 import com.fouristhenumber.utilitiesinexcess.common.renderers.ChunchunmaruRenderer;
@@ -25,6 +26,7 @@ import com.fouristhenumber.utilitiesinexcess.compat.waila.TTRenderColoredBlock;
 import com.fouristhenumber.utilitiesinexcess.compat.waila.TTRenderUIETimeLeftBar;
 import com.fouristhenumber.utilitiesinexcess.render.CollectorRangeBox;
 import com.fouristhenumber.utilitiesinexcess.render.ISBRHUnderworldPortal;
+import com.fouristhenumber.utilitiesinexcess.render.RenderNinaItem;
 import com.fouristhenumber.utilitiesinexcess.render.TESRTrueGreenscreen;
 import com.fouristhenumber.utilitiesinexcess.render.TESRUnderworldPortal;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
@@ -53,6 +55,11 @@ public class ClientProxy extends CommonProxy {
 
         if (ModItems.INVERTED_NUGGET.isEnabled()) {
             MinecraftForgeClient.registerItemRenderer(ModItems.INVERTED_INGOT.get(), new InvertedIngotRenderer());
+        }
+
+        if (ModItems.NINA.isEnabled()) {
+            MinecraftForgeClient.registerItemRenderer(ModItems.NINA.get(), new RenderNinaItem());
+            new NinaClientHandler().register();
         }
 
         if (Mods.ForgeMicroBlock.isLoaded()) {

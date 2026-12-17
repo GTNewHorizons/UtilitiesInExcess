@@ -14,6 +14,7 @@ import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagInt;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.ModItems;
@@ -520,6 +521,9 @@ public class RecipeLoader {
             Items.diamond,
             'b',
             Blocks.gold_block);
+
+        // N.I.N.A.: Mk I, then upgrades (see RecipeNinaUpgrade)
+        if (ModItems.NINA.isEnabled() && RecipeConfig.enableNinaRecipe) loadNinaRecipes();
 
         // Temporal Gate
         if (RecipeConfig.enableEndOfTimePortalRecipe) addShapedRecipe(
@@ -2185,6 +2189,38 @@ public class RecipeLoader {
 
     private static boolean addFurnaceRecipe(Object inputObject, Object outputObject, float exp) {
         return DisableableItemStack.addFurnaceRecipe(inputObject, outputObject, exp);
+    }
+
+    private static void loadNinaRecipes() {
+        GameRegistry.addRecipe(new ShapedOreRecipe(nina(0), "III", "ICI", "III", 'I', "ingotIron", 'C', Blocks.chest));
+        // Mk II adds voiding: Trash Can
+        Object trash = ModBlocks.TRASH_CAN_ITEM.isEnabled() ? ModBlocks.TRASH_CAN_ITEM.newItemStack(1, 0)
+            : new ItemStack(Items.ender_pearl);
+        addNinaUpgrade(1, "ingotIron", trash);
+        // Mk III adds space: Ender Chest
+        addNinaUpgrade(2, "gemDiamond", new ItemStack(Blocks.ender_chest));
+    }
+
+    private static ItemStack nina(int mark) {
+        return ModItems.NINA.newItemStack(1, mark);
+    }
+
+    /** Previous Mark in the middle, material around, part on top, redstone. */
+    private static void addNinaUpgrade(int mark, String material, Object part) {
+        GameRegistry.addRecipe(
+            new RecipeNinaUpgrade(
+                nina(mark),
+                "MXM",
+                "RNR",
+                "MRM",
+                'M',
+                material,
+                'X',
+                part,
+                'R',
+                "dustRedstone",
+                'N',
+                nina(mark - 1)));
     }
 
     private static void loadCompressedBlockRecipes() {
