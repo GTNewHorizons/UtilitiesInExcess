@@ -73,6 +73,7 @@ import com.fouristhenumber.utilitiesinexcess.common.items.ItemEnergyNode;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemPipe;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemRetrievalNode;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferNode;
+import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.CursedEarthConfig;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.EnderLotusConfig;
@@ -127,7 +128,7 @@ public enum ModBlocks {
     CURSED_EARTH(CursedEarthConfig.INSTANCE.enableCursedEarth, new BlockCursedEarth(false), BlockCursedEarth.ItemBlockCursedEarth.class, "cursed_earth"),
     BLESSED_EARTH(CursedEarthConfig.INSTANCE.enableBlessedEarth, new BlockCursedEarth(true), BlockCursedEarth.ItemBlockCursedEarth.class, "blessed_earth"),
     LAPIS_AETHERIUS(BlockConfig.enableLapisAetherius, new BlockLapisAetherius(), BlockLapisAetherius.ItemLapisAetherius.class, "lapis_aetherius"),
-    LAPIS_AETHERIUS_DYEABLE(BlockConfig.enableLapisAetherius, new BlockLapisAetheriusDyable(), BlockLapisAetheriusDyable.ItemLapisAetherius.class, "lapis_aetherius_dyeable"),
+    LAPIS_AETHERIUS_DYEABLE(BlockConfig.enableLapisAetherius && Mods.EndlessIDs.isLoaded(), new BlockLapisAetheriusDyable(), BlockLapisAetheriusDyable.ItemLapisAetherius.class, "lapis_aetherius_dyeable"),
     BEDROCKIUM_BLOCK(ItemConfig.enableBedrockium, new BlockBedrockium(), BlockBedrockium.ItemBlockBedrockium.class, "bedrockium_block"),
     INVERTED_BLOCK(InversionConfig.INSTANCE.enableInvertedIngot, new BlockInverted(), "inverted_block"),
     LOW_TEMPERATURE_FURNACE_GENERATOR(GeneratorConfig.enableLowTemperatureFurnaceGenerator, new BlockLowTemperatureFurnaceGenerator("low_temperature_furnace_generator", 1), "low_temperature_furnace_generator"),

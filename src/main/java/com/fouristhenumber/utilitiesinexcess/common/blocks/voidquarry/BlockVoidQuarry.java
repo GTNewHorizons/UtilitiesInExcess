@@ -157,8 +157,12 @@ public class BlockVoidQuarry extends BlockContainer {
 
     @Override
     public void randomDisplayTick(World worldIn, int x, int y, int z, Random random) {
-        TileEntityVoidQuarry.QuarryWorkState state = TileEntityVoidQuarry.QuarryWorkState.VALUES[worldIn
-            .getBlockMetadata(x, y, z)];
+        int meta = worldIn.getBlockMetadata(x, y, z);
+        if (meta < 0 || meta >= TileEntityVoidQuarry.QuarryWorkState.VALUES.length) {
+            return;
+        }
+
+        TileEntityVoidQuarry.QuarryWorkState state = TileEntityVoidQuarry.QuarryWorkState.VALUES[meta];
         int strength = switch (state) {
             case RUNNING -> 5;
             case THROTTLED_BY_ENERGY -> 2;

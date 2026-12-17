@@ -63,7 +63,7 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
         return registeredMarkers.computeIfAbsent(dim, k -> new ConcurrentHashMap<>());
     }
 
-    public @Nullable List<Vector2i> checkForBoundary(ForgeDirection starterFacing, EntityPlayer player) {
+    public @Nullable List<Vector2i> checkForBoundary(ForgeDirection starterFacing, @Nullable EntityPlayer player) {
         return switch (operationMode) {
             case DEFAULT -> boundaryFromThree(starterFacing);
             case SINGLE -> boundaryForSizedCuboid(starterFacing);
@@ -101,7 +101,7 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
             .collect(Collectors.toList());
     }
 
-    public List<Vector2i> boundaryForArbitraryLoop(EntityPlayer player) {
+    public List<Vector2i> boundaryForArbitraryLoop(@Nullable EntityPlayer player) {
         ArrayList<StackEntry> stack = new ArrayList<>();
         stack.add(new StackEntry(new LinkedHashMap<>(), this));
         StackEntry lastVisited;
@@ -175,7 +175,7 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
             return pointChain;
         }
 
-        player.addChatComponentMessage(
+        if (player != null) player.addChatComponentMessage(
             new ChatComponentText(
                 String.format(
                     StatCollector.translateToLocal("uie.gui.text.quarry.scanmessage.5"),
@@ -186,7 +186,7 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
         // Spawn particles to show where the chain broke
         for (Object obj : worldObj.playerEntities) {
             EntityPlayerMP playerMP = (EntityPlayerMP) obj;
-            double distance = player.getDistanceSq(xCoord, yCoord, zCoord);
+            double distance = playerMP.getDistanceSq(xCoord, yCoord, zCoord);
             if (distance < 1024) { // 32 block range
                 S2APacketParticles packet = new S2APacketParticles(
                     "flame",
