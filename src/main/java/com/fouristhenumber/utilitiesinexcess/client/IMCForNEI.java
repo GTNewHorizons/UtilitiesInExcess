@@ -310,6 +310,10 @@ public class IMCForNEI {
         sendInfoPage("<utilitiesinexcess:upgrade:0>", "uie.nei.infopage.upgrade_speed.1");
         sendInfoPage("<utilitiesinexcess:upgrade:1>", "uie.nei.infopage.upgrade_filter.1");
         sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.1");
+        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.2");
+        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.3");
+        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.4");
+        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.5");
         sendInfoPage("<utilitiesinexcess:upgrade:3>", "uie.nei.infopage.upgrade_stack.1");
         sendInfoPage("<utilitiesinexcess:upgrade:4>", "uie.nei.infopage.upgrade_creative.1");
         sendInfoPage("<utilitiesinexcess:upgrade:5>", "uie.nei.infopage.upgrade_ender_transmitter.1");
