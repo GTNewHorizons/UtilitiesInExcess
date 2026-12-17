@@ -15,7 +15,9 @@ import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.Full
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.GeneratorTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.MiniChestTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.QEDTransformation;
+import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.RetrievalNodeTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.SpikeTransformation;
+import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.TransferNodeTransformation;
 import com.gtnewhorizons.postea.api.BlockReplacementManager;
 import com.gtnewhorizons.postea.api.ItemStackReplacementManager;
 import com.gtnewhorizons.postea.api.TileEntityReplacementManager;
@@ -165,6 +167,10 @@ public class PosteaTransforms {
         BlockReplacementManager.addSimpleReplacement("ExtraUtilities:endMarker", ModBlocks.VOID_MARKER.get());
         BlockReplacementManager.addSimpleReplacement("ExtraUtilities:enderQuarry", ModBlocks.VOID_QUARRY.get());
         BlockReplacementManager.addSimpleReplacement("ExtraUtilities:filing", ModBlocks.FILING_CABINET.get());
+
+        BlockReplacementManager.addSimpleReplacement("ExtraUtilities:extractor_base", ModBlocks.TRANSFER_NODE.get());
+        BlockReplacementManager
+            .addSimpleReplacement("ExtraUtilities:extractor_base_remote", ModBlocks.RETRIEVAL_NODE.get());
     }
 
     private static void transformTileEntities() {
@@ -182,6 +188,17 @@ public class PosteaTransforms {
 
         TileEntityReplacementManager
             .tileEntityTransformer("TileEntityFilingCabinet", FilingCabinetTransformation::transform);
+
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityTransferNodeInventory", TransferNodeTransformation::transform);
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityTransferNodeLiquid", TransferNodeTransformation::transform);
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityTransferNodeEnergy", TransferNodeTransformation::transform);
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityRetrievalNodeInventory", RetrievalNodeTransformation::transform);
+        TileEntityReplacementManager
+            .tileEntityTransformer("TileEntityRetrievalNodeLiquid", RetrievalNodeTransformation::transform);
     }
 
     private static void enderQuarryUpgrades() {
