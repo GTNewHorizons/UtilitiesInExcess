@@ -298,7 +298,7 @@ public class ChunkProviderUnderWorld implements IChunkProvider {
         int mushrooms = getMushroom(chunkX, chunkZ);
 
         // Try to place mushrooms in this chunk
-        for (int placed = 0, tries = 0; placed <= mushrooms && tries < 10; tries++) {
+        for (int placed = 0, tries = 0; placed < mushrooms && tries < 10; tries++) {
             int x = blockX + this.rng.nextInt(16) + 8;
             int z = blockZ + this.rng.nextInt(16) + 8;
 

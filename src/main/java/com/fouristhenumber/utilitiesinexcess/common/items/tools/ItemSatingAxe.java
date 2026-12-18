@@ -71,7 +71,7 @@ public class ItemSatingAxe extends ItemAxe implements ITranslucentItem {
     @Override
     public boolean onBlockDestroyed(ItemStack stack, World world, Block block, int x, int y, int z,
         EntityLivingBase entity) {
-        return true;
+        return super.onBlockDestroyed(stack, world, block, x, y, z, entity);
     }
 
     @Override
@@ -86,11 +86,16 @@ public class ItemSatingAxe extends ItemAxe implements ITranslucentItem {
         if (!target.isEntityUndead()) {
 
             float amountToHeal = Math.min(SatingAxeConfig.INSTANCE.maxHeal, target.getMaxHealth() - target.getHealth());
-            if (amountToHeal == 0) if (SatingAxeConfig.INSTANCE.useHungerAlways) attacker.addExhaustion(3 * 4);
-            else {
-                if (SatingAxeConfig.INSTANCE.drainHp) if (attacker.getHealth() >= amountToHeal + 1)
-                    attacker.setHealth(attacker.getHealth() - amountToHeal);
-                else return true;
+            if (amountToHeal == 0) {
+                if (SatingAxeConfig.INSTANCE.useHungerAlways) attacker.addExhaustion(3 * 4);
+            } else {
+                if (SatingAxeConfig.INSTANCE.drainHp) {
+                    if (attacker.getHealth() >= amountToHeal + 1) {
+                        attacker.setHealth(attacker.getHealth() - amountToHeal);
+                    } else {
+                        return true;
+                    }
+                }
                 target.setHealth(target.getHealth() + (amountToHeal + 1));
                 attacker.addExhaustion(amountToHeal * 4);
             }

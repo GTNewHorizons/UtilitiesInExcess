@@ -125,7 +125,7 @@ public class TileEntitySmartPump extends LoadableTE implements IEnergyReceiver, 
             return;
         }
 
-        energyStorage.extractEnergy(BlockConfig.smartPump.smartPumpEnergyUsePerBlock, true);
+        energyStorage.extractEnergy(BlockConfig.smartPump.smartPumpEnergyUsePerBlock, false);
 
         if (tank.fill(fluid, false) >= fluid.amount) {
             tank.fill(fluid, true);

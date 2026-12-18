@@ -186,7 +186,10 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
         // Spawn particles to show where the chain broke
         for (Object obj : worldObj.playerEntities) {
             EntityPlayerMP playerMP = (EntityPlayerMP) obj;
-            double distance = playerMP.getDistanceSq(xCoord, yCoord, zCoord);
+            double distance = playerMP.getDistanceSq(
+                lastVisited.current.xCoord + 0.5,
+                lastVisited.current.yCoord + 3.25,
+                lastVisited.current.zCoord + 0.5);
             if (distance < 1024) { // 32 block range
                 S2APacketParticles packet = new S2APacketParticles(
                     "flame",
@@ -477,8 +480,15 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
         // Can't use getRegistryForDimension yet since worldobj is null
         registeredMarkers.computeIfAbsent(dim, k -> new ConcurrentHashMap<>())
             .put(new BlockPos(xCoord, yCoord, zCoord), this);
-        this.operationMode = MarkerOperationMode.valueOf(compound.getString("mode"));
+        try {
+            this.operationMode = MarkerOperationMode.valueOf(compound.getString("mode"));
+        } catch (IllegalArgumentException e) {
+            this.operationMode = MarkerOperationMode.DEFAULT;
+        }
         this.cuboidSize = compound.getInteger("cuboidSize");
+        if (this.cuboidSize <= 0) {
+            this.cuboidSize = 16;
+        }
     }
 
     @Override
