@@ -3,7 +3,6 @@ package com.fouristhenumber.utilitiesinexcess.common.items.tools;
 import java.util.List;
 import java.util.Random;
 
-import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityZombie;
@@ -66,12 +65,6 @@ public class ItemSatingAxe extends ItemAxe implements ITranslucentItem {
                 fs.addStats(SatingAxeConfig.INSTANCE.foodGain, SatingAxeConfig.INSTANCE.saturationGain);
             }
         }
-    }
-
-    @Override
-    public boolean onBlockDestroyed(ItemStack stack, World world, Block block, int x, int y, int z,
-        EntityLivingBase entity) {
-        return super.onBlockDestroyed(stack, world, block, x, y, z, entity);
     }
 
     @Override
