@@ -18,6 +18,7 @@ import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.transfer.BlockNodeBase;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.TileEntityNetworkComponentBase;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.TileEntityTransferNodeBase;
+import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.LegacyPartMigration;
 import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.util.PartGuiData;
 import com.fouristhenumber.utilitiesinexcess.transfer.sharedtransferlogic.NetworkLogic;
 
@@ -28,6 +29,12 @@ import cpw.mods.fml.relauncher.SideOnly;
 public abstract class LogicComponentBasePart extends NetworkComponentBasePart implements IGuiHolder<PartGuiData> {
 
     protected NetworkLogic logic;
+
+    private LegacyPartMigration.Plan legacyPlan;
+
+    public void setLegacyPlan(LegacyPartMigration.Plan plan) {
+        this.legacyPlan = plan;
+    }
 
     protected LogicComponentBasePart(int meta) {
         super(meta);
@@ -47,6 +54,10 @@ public abstract class LogicComponentBasePart extends NetworkComponentBasePart im
 
     @Override
     public void load(NBTTagCompound tag) {
+        if (legacyPlan != null) {
+            tag = LegacyPartMigration.toUiETag(legacyPlan, tag);
+            legacyPlan = null;
+        }
         super.load(tag);
         getLogic().readFromNBT(tag);
     }

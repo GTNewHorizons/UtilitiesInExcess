@@ -52,9 +52,12 @@ public class ItemUEMultiPartRenderer implements IItemRenderer {
         int materialId = MicroMaterialRegistry.materialID(
             item.getTagCompound()
                 .getString("mat"));
-        UiEMultipart part = UiEPartFactory
-            .createUEMultiPart(0, materialId, materialBasedPartNames[item.getItemDamage()]);
-        part.render(new Vector3(0, 0, 0), -1);
+
+        int damage = item.getItemDamage();
+        if (damage >= 0 && damage < materialBasedPartNames.length) {
+            UiEMultipart part = UiEPartFactory.createUEMultiPart(0, materialId, materialBasedPartNames[damage]);
+            if (part != null) part.render(new Vector3(0, 0, 0), -1);
+        }
 
         state.drawInstance();
         GL11.glPopMatrix();
