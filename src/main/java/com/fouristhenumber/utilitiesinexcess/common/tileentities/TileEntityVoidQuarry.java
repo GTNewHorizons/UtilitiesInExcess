@@ -1356,7 +1356,9 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
         state = QuarryWorkState.valueOf(nbt.getString("state"));
-        if (state != QuarryWorkState.FINISHED) {
+        workArea = null;
+        nextWorkAreas.clear();
+        if (state != QuarryWorkState.FINISHED && nbt.hasKey("area", Constants.NBT.TAG_COMPOUND)) {
             // Current work area
             workArea = Area2d.fromNBTTag(nbt);
             dx = nbt.getInteger("dx");
@@ -1374,12 +1376,13 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
             // Possible next work areas for complex markers
             NBTTagList possibleNextAreas = nbt.getTagList("nextAreas", Constants.NBT.TAG_COMPOUND);
             if (possibleNextAreas.tagCount() > 0) {
-                nextWorkAreas.clear();
                 for (int i = 0; i < possibleNextAreas.tagCount(); i++) {
                     NBTTagCompound tag = possibleNextAreas.getCompoundTagAt(i);
                     nextWorkAreas.add(Area2d.fromNBTTag(tag));
                 }
             }
+        } else if (state != QuarryWorkState.FINISHED) {
+            state = QuarryWorkState.STOPPED;
         }
         redstonePowered = nbt.getBoolean("redstonePowered");
         brokenBlocksTotal = nbt.getLong("brokenBlocks");
