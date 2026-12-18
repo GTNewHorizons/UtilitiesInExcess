@@ -95,7 +95,7 @@ public class PipeJacketPart extends UiEMultipart implements IMaterialPart, JPart
 
     @Override
     public int getSlotMask() {
-        return COVER_SLOT;
+        return 1 << COVER_SLOT;
     }
 
     @Override

@@ -36,7 +36,7 @@ public class UiEMultipartMaterialItem extends Item {
     public String getItemStackDisplayName(ItemStack stack) {
         MicroMaterialRegistry.IMicroMaterial material = getMaterial(stack);
         int damage = getDamage(stack);
-        if (material == null || damage > materialBasedPartNames.length) {
+        if (material == null || damage >= materialBasedPartNames.length) {
             return "Unnamed";
         }
         return StatCollector
@@ -59,7 +59,7 @@ public class UiEMultipartMaterialItem extends Item {
         float hitX, float hitY, float hitZ) {
         int materialID = getMaterialID(item);
         int damage = item.getItemDamage();
-        if (materialID < 0 || damage > materialBasedPartNames.length) {
+        if (materialID < 0 || damage >= materialBasedPartNames.length) {
             return false;
         }
 
