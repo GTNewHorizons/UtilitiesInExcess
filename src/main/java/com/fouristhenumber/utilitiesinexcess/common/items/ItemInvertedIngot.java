@@ -149,10 +149,9 @@ public class ItemInvertedIngot extends Item implements ITranslucentItem {
         icons[2] = reg.registerIcon("utilitiesinexcess:inverted_ingot_quasi_normalized");
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
     public IIcon getIconFromDamage(int meta) {
-        return icons[meta];
+        return icons[Math.max(0, Math.min(meta, icons.length - 1))];
     }
 
     @SideOnly(Side.CLIENT)
