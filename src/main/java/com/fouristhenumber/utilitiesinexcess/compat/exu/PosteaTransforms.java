@@ -2,6 +2,7 @@ package com.fouristhenumber.utilitiesinexcess.compat.exu;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.ModItems;
+import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.blocks.ColoredBlocksTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.DivisionSigilTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.FilingCabinetItemTransformation;
@@ -21,7 +22,9 @@ import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.QEDT
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.RetrievalNodeTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.SpikeTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities.TransferNodeTransformation;
+import com.fouristhenumber.utilitiesinexcess.config.OtherConfig;
 import com.gtnewhorizons.postea.api.BlockReplacementManager;
+import com.gtnewhorizons.postea.api.FluidStackReplacementManager;
 import com.gtnewhorizons.postea.api.ItemStackReplacementManager;
 import com.gtnewhorizons.postea.api.TileEntityReplacementManager;
 
@@ -31,6 +34,7 @@ public class PosteaTransforms {
         transformItems();
         transformBlocks();
         transformTileEntities();
+        transformFluids();
         ignoreMissingMappings();
     }
 
@@ -318,6 +322,13 @@ public class PosteaTransforms {
         simpleBlockMapping("ExtraUtilities:generator.64", 9, ModBlocks.PINK_POWERPLANT, 0);
         simpleBlockMapping("ExtraUtilities:generator.64", 10, ModBlocks.HIGH_TEMPERATURE_FURNACE_POWERPLANT, 0);
         simpleBlockMapping("ExtraUtilities:generator.64", 11, ModBlocks.NETHER_STAR_POWERPLANT, 0);
+    }
+
+    private static void transformFluids() {
+        if (Mods.Tinkers.isLoaded() && OtherConfig.enableTinkersIntegration) {
+            FluidStackReplacementManager.addSimpleReplacement("molten.bedrockiumingots", "bedrockium_uie.molten");
+            FluidStackReplacementManager.addSimpleReplacement("molten.unstableingots", "inverted.molten");
+        }
     }
 
     private static void ignoreMissingMappings() {

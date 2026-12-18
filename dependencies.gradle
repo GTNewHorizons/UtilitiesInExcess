@@ -48,7 +48,7 @@ dependencies {
     implementation("com.github.GTNewHorizons:ForgeMultipart:2.0.0:dev") {transitive = false}
     compileOnly("com.github.GTNewHorizons:Backhand:1.8.11:dev") {transitive = false}
     compileOnly("com.github.GTNewHorizons:waila:1.19.30:dev") {transitive = false}
-    compileOnly("com.github.GTNewHorizons:Postea:1.2.5:dev") {transitive = false}
+    implementation("com.github.GTNewHorizons:Postea:1.4.0:dev") {transitive = false}
     compileOnly("com.github.GTNewHorizons:SimpleSkinBackport:1.0.2-GTNH:dev") {transitive = false}
     compileOnly('com.falsepattern:endlessids-mc1.7.10:1.7.4:dev') {transitive = false}
     compileOnly("com.github.slprime:ChromaticTooltips:1.0.29-GTNH:dev") {transitive = false}
