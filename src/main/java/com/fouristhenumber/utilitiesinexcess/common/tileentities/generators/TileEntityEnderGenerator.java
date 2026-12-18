@@ -44,6 +44,7 @@ public class TileEntityEnderGenerator extends TileEntityBaseGeneratorWithItemFue
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
         if (stack == null) return false;
         Item item = stack.getItem();
-        return item == Items.ender_eye || item == Items.ender_pearl;
+        return item == Items.ender_eye || item == Items.ender_pearl
+            || (ModItems.ENDER_LOTUS_SEED.isEnabled() && item == ModItems.ENDER_LOTUS_SEED.get());
     }
 }

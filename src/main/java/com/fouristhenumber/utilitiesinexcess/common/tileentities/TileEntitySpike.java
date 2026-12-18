@@ -19,7 +19,7 @@ import com.mojang.authlib.GameProfile;
 public class TileEntitySpike extends TileEntity {
 
     private ItemStack fakeWeapon = null;
-    private SpikeType spikeType;
+    private SpikeType spikeType = SpikeType.WOOD;
 
     public TileEntitySpike() {}
 
@@ -73,6 +73,7 @@ public class TileEntitySpike extends TileEntity {
             fakeWeapon = ItemStack.loadItemStackFromNBT(tag.getCompoundTag("FakeWeapon"));
         }
 
+        spikeType = SpikeType.WOOD;
         if (tag.hasKey("SpikeType")) {
             try {
                 spikeType = SpikeType.valueOf(tag.getString("SpikeType"));

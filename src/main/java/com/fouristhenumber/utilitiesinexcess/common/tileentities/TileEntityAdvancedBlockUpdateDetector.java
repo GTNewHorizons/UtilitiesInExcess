@@ -111,7 +111,7 @@ public class TileEntityAdvancedBlockUpdateDetector extends TileEntity {
         super.readFromNBT(compound);
         byte scannedFaces = compound.getByte("faces");
         for (int i = 0; i < ForgeDirection.VALID_DIRECTIONS.length; i++) {
-            scanningOnFace[i] = (scannedFaces >> i) > 0;
+            scanningOnFace[i] = ((scannedFaces >> i) & 1) != 0;
         }
         isProvidingPower = compound.getBoolean("powered");
         pulseTimer = compound.getInteger("pulse");

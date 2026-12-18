@@ -5,11 +5,23 @@ import static com.fouristhenumber.utilitiesinexcess.transfer.upgrade.AdvancedFil
 
 import java.util.List;
 
+import net.minecraft.block.Block;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.ISidedInventory;
+import net.minecraft.inventory.InventoryCrafting;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import org.jetbrains.annotations.NotNull;
 
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemUpgrade;
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.AdvancedFilterMode;
@@ -21,6 +33,12 @@ import com.fouristhenumber.utilitiesinexcess.transfer.walk.stepper.RandomStepper
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.targeting.TargetResolver;
 import com.fouristhenumber.utilitiesinexcess.utils.ItemStackInventory;
 import com.fouristhenumber.utilitiesinexcess.utils.filter.ItemFilter;
+import com.gtnewhorizon.gtnhlib.item.ImmutableItemStack;
+import com.gtnewhorizon.gtnhlib.item.InsertionItemStack;
+import com.gtnewhorizon.gtnhlib.item.InventoryItemSink;
+import com.gtnewhorizon.gtnhlib.item.InventoryItemSource;
+import com.gtnewhorizon.gtnhlib.item.InventoryIterator;
+import com.gtnewhorizon.gtnhlib.util.ItemUtil;
 
 public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
 
@@ -28,6 +46,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
     private boolean isCreative = false;
     private ItemFilter logicalFilter;
     private boolean isRoundRobin = false;
+    private int worldInteraction = 0;
 
     public ItemTransferNodeLogic(IWalkingComponent host) {
         super(host);
@@ -48,8 +67,13 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
         int actionsThisTick = actionsThisTick();
         for (int i = 0; i < actionsThisTick; i++) {
             updateSourceInventory();
+
+            // None of the world interaction blocks are inventories, so we don't need to check for them if there is a
+            // connected inventory
             if (connectedInventory != null) {
                 importItems();
+            } else if (worldInteraction != 0) {
+                handleWorldInteraction();
             }
 
             if (buffer != null) {
@@ -124,6 +148,225 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
         }
     }
 
+    private void handleWorldInteraction() {
+        ForgeDirection fromDir = ((IWalkingComponent) host).getFacing();
+
+        int x = host.getX() + fromDir.offsetX;
+        int y = host.getY() + fromDir.offsetY;
+        int z = host.getZ() + fromDir.offsetZ;
+
+        World world = host.getWorld();
+        Block block = world.getBlock(x, y, z);
+
+        // Item vacuum
+        if (block == Blocks.air) {
+            if (buffer != null && buffer.stackSize >= buffer.getMaxStackSize()) {
+                return;
+            }
+
+            int interaction = Math.clamp(worldInteraction, 1, 13);
+            AxisAlignedBB aabb = getAxisAlignedBB(interaction, fromDir);
+
+            for (EntityItem item : world.getEntitiesWithinAABB(EntityItem.class, aabb)) {
+                if (item.isDead || !item.onGround || item.delayBeforeCanPickup > 0) {
+                    continue;
+                }
+
+                ItemStack stack = item.getEntityItem();
+                if (stack == null) {
+                    continue;
+                }
+
+                if (buffer == null) {
+                    if (isStackUpgrade) {
+                        buffer = stack.copy();
+                        stack.stackSize = 0;
+                    } else buffer = stack.splitStack(1);
+                } else {
+                    if (ItemUtil.areStacksEqual(buffer, stack)) {
+                        int canTake = isStackUpgrade
+                            ? Math.min(stack.stackSize, buffer.getMaxStackSize() - buffer.stackSize)
+                            : 1;
+                        stack.stackSize -= canTake;
+                        buffer.stackSize += canTake;
+                    }
+                }
+                if (stack.stackSize <= 0) item.setDead();
+            }
+        }
+        // Cobblestone generator
+        if (block == Blocks.cobblestone) {
+            boolean hasWater = false;
+            boolean hasLava = false;
+            for (ForgeDirection direction : ForgeDirection.VALID_DIRECTIONS) {
+                int nx = x + direction.offsetX;
+                int ny = y + direction.offsetY;
+                int nz = z + direction.offsetZ;
+
+                Block neighbor = world.getBlock(nx, ny, nz);
+                if (neighbor == Blocks.water || neighbor == Blocks.flowing_water) {
+                    hasWater = true;
+                }
+                if (neighbor == Blocks.lava || neighbor == Blocks.flowing_lava) {
+                    hasLava = true;
+                }
+                if (hasLava && hasWater) break;
+            }
+            if (hasLava && hasWater) {
+                if (buffer == null) buffer = new ItemStack(Blocks.cobblestone, Math.min(worldInteraction, 64));
+                else if (buffer.getItem() == Item.getItemFromBlock(Blocks.cobblestone)) {
+                    buffer.stackSize = Math.min(buffer.stackSize + worldInteraction, 64);
+                }
+            }
+        }
+        // Crafting
+        if (block == Blocks.crafting_table) {
+
+            int rightX = -fromDir.offsetZ;
+            int rightZ = fromDir.offsetX;
+
+            int centerX = x + fromDir.offsetX;
+            int centerY = y + fromDir.offsetY;
+            int centerZ = z + fromDir.offsetZ;
+
+            ForgeDirection inventorySide = fromDir.getOpposite();
+
+            ItemStack[] ingredients = new ItemStack[9];
+            InventoryIterator[] ingredientIterators = new InventoryIterator[9];
+            InventoryItemSink[] inventorySinks = new InventoryItemSink[9];
+
+            for (int row = 0; row < 3; row++) {
+                for (int col = 0; col < 3; col++) {
+
+                    int offsetX = (col - 1) * rightX;
+                    int offsetY = 1 - row;
+                    int offsetZ = (col - 1) * rightZ;
+
+                    int inventoryX = centerX + offsetX;
+                    int inventoryY = centerY + offsetY;
+                    int inventoryZ = centerZ + offsetZ;
+
+                    int craftingSlot = row * 3 + col;
+
+                    TileEntity tile = world.getTileEntity(inventoryX, inventoryY, inventoryZ);
+
+                    if (tile instanceof IInventory inventory) {
+                        inventorySinks[craftingSlot] = new InventoryItemSink(inventory, inventorySide);
+
+                        InventoryItemSource source = new InventoryItemSource(inventory, inventorySide);
+
+                        InventoryIterator iterator = source.sourceIterator();
+
+                        while (iterator.hasNext()) {
+                            ImmutableItemStack stack = iterator.next();
+
+                            if (stack != null && !stack.isEmpty()) {
+                                ingredients[craftingSlot] = stack.toStack(1);
+                                ingredientIterators[craftingSlot] = iterator;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            InventoryCrafting craftingInventory = new InventoryCrafting(DUMMY_CONTAINER, 3, 3);
+
+            for (int i = 0; i < 9; i++) {
+                craftingInventory.setInventorySlotContents(i, ingredients[i] == null ? null : ingredients[i].copy());
+            }
+
+            ItemStack result = CraftingManager.getInstance()
+                .findMatchingRecipe(craftingInventory, world);
+
+            if (result != null) {
+                if (buffer != null) {
+                    if (!ItemUtil.areStacksEqual(buffer, result)
+                        || buffer.stackSize + result.stackSize > buffer.getMaxStackSize()) {
+                        return;
+                    }
+                }
+
+                ItemStack[] consumed = new ItemStack[9];
+
+                for (int i = 0; i < 9; i++) {
+                    if (ingredientIterators[i] != null) {
+                        consumed[i] = ingredientIterators[i].extract(1, false);
+
+                        if (consumed[i] == null) {
+                            return;
+                        }
+                    }
+                }
+
+                if (buffer == null) {
+                    buffer = result.copy();
+                } else {
+                    buffer.stackSize += result.stackSize;
+                }
+
+                for (int i = 0; i < 9; i++) {
+                    if (consumed[i] == null) continue;
+
+                    ItemStack container = consumed[i].getItem()
+                        .getContainerItem(consumed[i]);
+
+                    if (container == null) continue;
+
+                    InventoryItemSink sink = inventorySinks[i];
+
+                    int rejected = sink == null ? container.stackSize : sink.store(new InsertionItemStack(container));
+
+                    if (rejected > 0) {
+                        ItemStack dropped = container.copy();
+                        dropped.stackSize = rejected;
+
+                        EntityItem entity = new EntityItem(world, x + 0.5, y + 1.0, z + 0.5, dropped);
+
+                        entity.motionX = 0;
+                        entity.motionY = 0;
+                        entity.motionZ = 0;
+
+                        world.spawnEntityInWorld(entity);
+                    }
+                }
+            }
+        }
+    }
+
+    private @NotNull AxisAlignedBB getAxisAlignedBB(int interaction, ForgeDirection fromDir) {
+        double size = 1.0D + (interaction - 1) * 0.5D;
+        double halfSize = size / 2.0D;
+
+        double minX = fromDir.offsetX > 0 ? host.getX() + 1.0D
+            : fromDir.offsetX < 0 ? host.getX() - size : host.getX() + 0.5D - halfSize;
+
+        double maxX = fromDir.offsetX > 0 ? host.getX() + 1.0D + size
+            : fromDir.offsetX < 0 ? host.getX() : host.getX() + 0.5D + halfSize;
+
+        double minY = fromDir.offsetY > 0 ? host.getY() + 1.0D
+            : fromDir.offsetY < 0 ? host.getY() - size : host.getY() + 0.5D - halfSize;
+
+        double maxY = fromDir.offsetY > 0 ? host.getY() + 1.0D + size
+            : fromDir.offsetY < 0 ? host.getY() : host.getY() + 0.5D + halfSize;
+
+        double minZ = fromDir.offsetZ > 0 ? host.getZ() + 1.0D
+            : fromDir.offsetZ < 0 ? host.getZ() - size : host.getZ() + 0.5D - halfSize;
+
+        double maxZ = fromDir.offsetZ > 0 ? host.getZ() + 1.0D + size
+            : fromDir.offsetZ < 0 ? host.getZ() : host.getZ() + 0.5D + halfSize;
+
+        return AxisAlignedBB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ);
+    }
+
+    private static final Container DUMMY_CONTAINER = new Container() {
+
+        @Override
+        public boolean canInteractWith(EntityPlayer player) {
+            return false;
+        }
+    };
+
     @Override
     public int getSizeInventory() {
         return 1;
@@ -184,7 +427,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
     }
 
     // ======================================= Upgrades =======================================
-    // Applicable upgrades: Creative, Speed, Stack , BFS, DFS, RoundRobin, Filter, Adv Filter
+    // Applicable upgrades: Creative, Speed, Stack , BFS, DFS, RoundRobin, Filter, Adv Filter, World Interaction
     @Override
     public void resetUpgrades() {
         super.resetUpgrades();
@@ -193,6 +436,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
         this.isStackUpgrade = false;
         this.logicalFilter = null;
         this.isRoundRobin = false;
+        this.worldInteraction = 0;
     }
 
     @Override
@@ -236,5 +480,10 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
         logicalFilter.addToPredicates(
             AdvancedFilterMode.values()[getAdvFilterMode(advFilter)]::matches,
             ItemUpgrade.FilterMode.isInverted(advFilter));
+    }
+
+    @Override
+    public void applyWorldInteractionUpgrade(ItemStack stack) {
+        this.worldInteraction += stack.stackSize;
     }
 }
