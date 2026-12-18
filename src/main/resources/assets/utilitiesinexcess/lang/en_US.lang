@@ -1,7 +1,7 @@
 ## Utilities In Excess - English (US) translation file
 
 #### Creative tab
-itemGroup.utilitiesinexcess=Utilities In Excess
+itemGroup.utilitiesinexcess=Utilities in Excess
 
 #### Common phrases
 uie.common.time.minutes_abbreviation=m
@@ -86,7 +86,7 @@ uie.nei.infopage.ender_locus.1=The Ender Locus is a simple machine that draws Fl
 uie.nei.infopage.ender_lotus_seed.1=This strange plant is native to The End and its seeds can occasionally be found in dungeons. It grows incredibly slowly (faster on endstone and even faster on endspark) but eventually produces ender pearls. 
 uie.nei.infopage.pacifists_bench.1=The Pacifist's Bench provides a solution for generating mob drops in peaceful mode. Simply place the bench next to a chest containing a sword and it slowly gathers mob drops. Enchantments are applied and the sword takes durability damage based on the number of hits it takes to kill each mob.
 uie.nei.infopage.pacifists_bench.2=The bench gathers mob drops dependent on where it is placed (for instance, you must place it in a Nether Fortress to gather Wither Skeleton drops).
-uie.nei.infopage.block_update_detector.1=This mechanism keeps tabs on neighboring blocks and emits a redstone pulse if any of them receives a block update.
+uie.nei.infopage.block_update_detector.1=This mechanism keeps tabs on neighboring blocks and emits a redstone pulse if any of them receive a block update.
 uie.nei.infopage.advanced.block_update_detector.1=Like the standard Block Update Detector, this block emits a redstone pulse on neighboring block updates. However, it also reacts to changes to tile-entity data or metadata even without a block update. Sneak right click any face of the ABUD to toggle scanning on that side.
 uie.nei.infopage.drum.1=Drums are simple fluid tanks that keep their contents when broken. 
 uie.nei.infopage.trash_can_item.1=A quick and easy way to destroy unwanted items! Where do they go? Nobody knows.
@@ -143,7 +143,7 @@ uie.nei.infopage.colored_blocks.dyeable=Dyeable blocks can be dyed any color you
 uie.nei.infopage.colored_blocks.ctm=This block supports connected textures! Click on it with an empty hand to allow it to connect regardless of color.
 uie.nei.infopage.colored_blocks.light=This block emits light! Click on it with an empty hand to toggle its light emission.
 uie.nei.infopage.colored_blocks.rotatable=This block can be (very slightly) rotated (once)! Click on it with an empty hand to rotate it 90 degrees.
-uie.nei.infopage.paint_roller=This super advanced paint roller can be used to dye any dyeable Utilities In Excess block any color you want. Now with a new and improved tile entity-free recipe!
+uie.nei.infopage.paint_roller=This super advanced paint roller can be used to dye any dyeable Utilities in Excess block any color you want. Now with a new and improved tile entity-free recipe!
 
 ### Nodes
 uie.nei.infopage.transfer_node_item.1=Item Transfer Nodes collect items from an attached inventory and insert them into a transfer network, pushing them to connected inventories when one is found. They can move up to 2 items per second by default.
@@ -796,10 +796,10 @@ uie.gui.tooltip.trading_post.search.sell_prefix=sell:
 #
 
 ## World conversion warning gui
-uie.world_conversion.warning_enabled.client=WARNING!!\n\nThe §aExtra Utilities§f mod has been replaced with §aUtilities In Excess§f.\nAfter pressing "Yes", every item in your world from Extra Utilities\nwill be replaced with its Utilities In Excess counterpart.\nWe recommend making a backup of this world before proceeding.
-uie.world_conversion.warning_enabled.server=WARNING!! The Extra Utilities mod has been replaced with Utilities In Excess. After typing "/fml confirm", every item in your world from Extra Utilities will be replaced with its Utilities In Excess counterpart. We recommend making a backup of this world before proceeding.
-uie.world_conversion.warning_disabled.client=WARNING!!\n\nThe §aExtra Utilities§f mod has been removed, but the §aUtilities In Excess\n§4§l§nWorld Conversion system is DISABLED!! §rIf you continue,\nevery item and block in your world from Extra Utilities will be §lpermanently deleted§r.\nYou can enable the Utilities In Excess world conversion system in the config\n(requires the §aPostea§r mod)
-uie.world_conversion.warning_disabled.server=WARNING!! The Extra Utilities mod has been removed, but the Utilities In Excess World Conversion system is DISABLED! If you continue, every item and block in your world from Extra Utilities will be PERMANENTLY DELETED. You can enable the Utilities In Excess world conversion system in the config (requires the Postea mod).
+uie.world_conversion.warning_enabled.client=WARNING!!\n\nThe §aExtra Utilities§f mod has been replaced with §aUtilities in Excess§f.\nAfter pressing "Yes", every item in your world from Extra Utilities\nwill be replaced with its Utilities in Excess counterpart.\nWe recommend making a backup of this world before proceeding.
+uie.world_conversion.warning_enabled.server=WARNING!! The Extra Utilities mod has been replaced with Utilities in Excess. After typing "/fml confirm", every item in your world from Extra Utilities will be replaced with its Utilities in Excess counterpart. We recommend making a backup of this world before proceeding.
+uie.world_conversion.warning_disabled.client=WARNING!!\n\nThe §aExtra Utilities§f mod has been removed, but the §aUtilities in Excess\n§4§l§nWorld Conversion system is DISABLED!! §rIf you continue,\nevery item and block in your world from Extra Utilities will be §lpermanently deleted§r.\nYou can enable the Utilities in Excess world conversion system in the config\n(requires the §aPostea§r mod)
+uie.world_conversion.warning_disabled.server=WARNING!! The Extra Utilities mod has been removed, but the Utilities in Excess World Conversion system is DISABLED! If you continue, every item and block in your world from Extra Utilities will be PERMANENTLY DELETED. You can enable the Utilities in Excess world conversion system in the config (requires the Postea mod).
 
 ### Chat 
 uie.chat.quarry.finished=Your Void Quarry at (%d %d %d) in DIM %d has finished.
@@ -871,7 +871,7 @@ death.attack.underworld-ghost=%1$s wasn't afraid of the dark.
 death.attack.inverted_ingot=%1$s's insides were inverted!
 
 ### Keys
-uie.key.categories.uie=Utilities In Excess
+uie.key.categories.uie=Utilities in Excess
 uie.key.glove=Activate Glove
 
 uie.key.rclick=Right-Click
