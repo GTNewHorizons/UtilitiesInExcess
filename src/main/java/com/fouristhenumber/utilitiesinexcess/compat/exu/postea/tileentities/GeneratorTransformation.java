@@ -1,6 +1,7 @@
 package com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities;
 
 import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.chunk.Chunk;
 
@@ -52,7 +53,9 @@ public class GeneratorTransformation {
         else if (blockId == generator1xId) mult = 1;
         else return null;
 
-        Block newBlock = getGeneratorFromMetaAndMult(meta, mult);
+        ModBlocks target = getGeneratorFromMetaAndMult(meta, mult);
+        if (!target.isEnabled()) return new BlockInfo(Blocks.air, 0);
+        Block newBlock = target.get();
 
         return new BlockInfo(newBlock, 0, (oldTag) -> {
             NBTTagCompound tag = PosteaUtilities.cleanseNBT(GENERATOR_TE_IDS[meta], oldTag);
@@ -84,67 +87,67 @@ public class GeneratorTransformation {
         });
     }
 
-    private static Block getGeneratorFromMetaAndMult(int meta, int mult) {
+    private static ModBlocks getGeneratorFromMetaAndMult(int meta, int mult) {
         return switch (meta) {
             case 0 -> switch (mult) {
-                    case 64 -> ModBlocks.LOW_TEMPERATURE_FURNACE_POWERPLANT.get();
-                    case 8 -> ModBlocks.LOW_TEMPERATURE_FURNACE_SUBSTATION.get();
-                    default -> ModBlocks.LOW_TEMPERATURE_FURNACE_GENERATOR.get();
+                    case 64 -> ModBlocks.LOW_TEMPERATURE_FURNACE_POWERPLANT;
+                    case 8 -> ModBlocks.LOW_TEMPERATURE_FURNACE_SUBSTATION;
+                    default -> ModBlocks.LOW_TEMPERATURE_FURNACE_GENERATOR;
                 };
             case 1 -> switch (mult) {
-                    case 64 -> ModBlocks.FURNACE_POWERPLANT.get();
-                    case 8 -> ModBlocks.FURNACE_SUBSTATION.get();
-                    default -> ModBlocks.FURNACE_GENERATOR.get();
+                    case 64 -> ModBlocks.FURNACE_POWERPLANT;
+                    case 8 -> ModBlocks.FURNACE_SUBSTATION;
+                    default -> ModBlocks.FURNACE_GENERATOR;
                 };
             case 2 -> switch (mult) {
-                    case 64 -> ModBlocks.LAVA_POWERPLANT.get();
-                    case 8 -> ModBlocks.LAVA_SUBSTATION.get();
-                    default -> ModBlocks.LAVA_GENERATOR.get();
+                    case 64 -> ModBlocks.LAVA_POWERPLANT;
+                    case 8 -> ModBlocks.LAVA_SUBSTATION;
+                    default -> ModBlocks.LAVA_GENERATOR;
                 };
             case 3 -> switch (mult) {
-                    case 64 -> ModBlocks.ENDER_POWERPLANT.get();
-                    case 8 -> ModBlocks.ENDER_SUBSTATION.get();
-                    default -> ModBlocks.ENDER_GENERATOR.get();
+                    case 64 -> ModBlocks.ENDER_POWERPLANT;
+                    case 8 -> ModBlocks.ENDER_SUBSTATION;
+                    default -> ModBlocks.ENDER_GENERATOR;
                 };
             case 4 -> switch (mult) {
-                    case 64 -> ModBlocks.REDSTONE_POWERPLANT.get();
-                    case 8 -> ModBlocks.REDSTONE_SUBSTATION.get();
-                    default -> ModBlocks.REDSTONE_GENERATOR.get();
+                    case 64 -> ModBlocks.REDSTONE_POWERPLANT;
+                    case 8 -> ModBlocks.REDSTONE_SUBSTATION;
+                    default -> ModBlocks.REDSTONE_GENERATOR;
                 };
             case 5 -> switch (mult) {
-                    case 64 -> ModBlocks.FOOD_POWERPLANT.get();
-                    case 8 -> ModBlocks.FOOD_SUBSTATION.get();
-                    default -> ModBlocks.FOOD_GENERATOR.get();
+                    case 64 -> ModBlocks.FOOD_POWERPLANT;
+                    case 8 -> ModBlocks.FOOD_SUBSTATION;
+                    default -> ModBlocks.FOOD_GENERATOR;
                 };
             case 6 -> switch (mult) {
-                    case 64 -> ModBlocks.POTION_POWERPLANT.get();
-                    case 8 -> ModBlocks.POTION_SUBSTATION.get();
-                    default -> ModBlocks.POTION_GENERATOR.get();
+                    case 64 -> ModBlocks.POTION_POWERPLANT;
+                    case 8 -> ModBlocks.POTION_SUBSTATION;
+                    default -> ModBlocks.POTION_GENERATOR;
                 };
             case 7 -> switch (mult) {
-                    case 64 -> ModBlocks.SOLAR_POWERPLANT.get();
-                    case 8 -> ModBlocks.SOLAR_SUBSTATION.get();
-                    default -> ModBlocks.SOLAR_GENERATOR.get();
+                    case 64 -> ModBlocks.SOLAR_POWERPLANT;
+                    case 8 -> ModBlocks.SOLAR_SUBSTATION;
+                    default -> ModBlocks.SOLAR_GENERATOR;
                 };
             case 8 -> switch (mult) {
-                    case 64 -> ModBlocks.TNT_POWERPLANT.get();
-                    case 8 -> ModBlocks.TNT_SUBSTATION.get();
-                    default -> ModBlocks.TNT_GENERATOR.get();
+                    case 64 -> ModBlocks.TNT_POWERPLANT;
+                    case 8 -> ModBlocks.TNT_SUBSTATION;
+                    default -> ModBlocks.TNT_GENERATOR;
                 };
             case 9 -> switch (mult) {
-                    case 64 -> ModBlocks.PINK_POWERPLANT.get();
-                    case 8 -> ModBlocks.PINK_SUBSTATION.get();
-                    default -> ModBlocks.PINK_GENERATOR.get();
+                    case 64 -> ModBlocks.PINK_POWERPLANT;
+                    case 8 -> ModBlocks.PINK_SUBSTATION;
+                    default -> ModBlocks.PINK_GENERATOR;
                 };
             case 10 -> switch (mult) {
-                    case 64 -> ModBlocks.HIGH_TEMPERATURE_FURNACE_POWERPLANT.get();
-                    case 8 -> ModBlocks.HIGH_TEMPERATURE_FURNACE_SUBSTATION.get();
-                    default -> ModBlocks.HIGH_TEMPERATURE_FURNACE_GENERATOR.get();
+                    case 64 -> ModBlocks.HIGH_TEMPERATURE_FURNACE_POWERPLANT;
+                    case 8 -> ModBlocks.HIGH_TEMPERATURE_FURNACE_SUBSTATION;
+                    default -> ModBlocks.HIGH_TEMPERATURE_FURNACE_GENERATOR;
                 };
             case 11 -> switch (mult) {
-                    case 64 -> ModBlocks.NETHER_STAR_POWERPLANT.get();
-                    case 8 -> ModBlocks.NETHER_STAR_SUBSTATION.get();
-                    default -> ModBlocks.NETHER_STAR_GENERATOR.get();
+                    case 64 -> ModBlocks.NETHER_STAR_POWERPLANT;
+                    case 8 -> ModBlocks.NETHER_STAR_SUBSTATION;
+                    default -> ModBlocks.NETHER_STAR_GENERATOR;
                 };
             default -> throw new IllegalStateException("No defined generator with EXU meta: " + meta);
         };

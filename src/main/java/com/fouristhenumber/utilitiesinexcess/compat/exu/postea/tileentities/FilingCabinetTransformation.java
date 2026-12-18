@@ -15,31 +15,45 @@ public class FilingCabinetTransformation {
 
     public static BlockInfo transform(NBTTagCompound tag, World world, Chunk chunk) {
         int meta = BlockAccessCompat.getBlockMetaAtTE(tag, chunk);
-
-        return new BlockInfo(ModBlocks.FILING_CABINET.get(), meta < 8 ? 0 : 1, (t) -> transformNBT(t, meta));
+        return new BlockInfo(ModBlocks.FILING_CABINET.get(), getTargetMeta(meta), (t) -> transformNBT(t, meta));
     }
 
     private static NBTTagCompound transformNBT(NBTTagCompound oldTag, int meta) {
         NBTTagCompound tag = TileEntityReplacementManager.createTETagAtSamePosition(
             meta < 8 ? "TileEntityFilingCabinetBasicUIE" : "TileEntityFilingCabinetAdvancedUIE",
             oldTag);
-        tag.setInteger("orientation", getOrientation(meta));
 
+        tag.setInteger("orientation", getOrientation(meta));
+        tag.setTag("Inventory", transformInventory(oldTag, meta));
+
+        return tag;
+    }
+
+    public static NBTTagCompound transformInventory(NBTTagCompound oldTag, int meta) {
         NBTTagCompound inventoryTag = new NBTTagCompound();
         NBTTagList inventoryList = new NBTTagList();
+
         int i = 0;
         while (oldTag.hasKey("item_" + i)) {
-            NBTTagCompound item = oldTag.getCompoundTag("item_" + i);
+            String itemKey = "item_" + i;
+            NBTTagCompound item = oldTag.getCompoundTag(itemKey);
+
             item.setInteger("Count", item.getInteger("Size"));
             item.setInteger("Slot", i);
+
             inventoryList.appendTag(item);
+            oldTag.removeTag(itemKey);
             i++;
         }
-        inventoryTag.setTag("Items", inventoryList);
-        inventoryTag.setInteger("Size", meta < 8 ? 256 : 512);
 
-        tag.setTag("Inventory", inventoryTag);
-        return tag;
+        inventoryTag.setTag("Items", inventoryList);
+        inventoryTag.setInteger("Size", getTargetMeta(meta) == 0 ? 256 : 512);
+
+        return inventoryTag;
+    }
+
+    public static int getTargetMeta(int meta) {
+        return meta < 8 ? 0 : 1;
     }
 
     private static int getOrientation(int meta) {
