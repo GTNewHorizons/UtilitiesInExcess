@@ -23,7 +23,7 @@ public class FMPRecipeLoader {
 
             // Fence
             addShapedRecipe(
-                withTag(FMPItems.UE_MULTI_PART.newItemStack(2, 0), tag),
+                withTag(FMPItems.UE_MULTI_PART.newItemStack(2, 1), tag),
                 "pPp",
                 "pPp",
                 " P ",
@@ -35,7 +35,7 @@ public class FMPRecipeLoader {
 
             // Wall
             addShapedRecipe(
-                withTag(FMPItems.UE_MULTI_PART.newItemStack(5, 1), tag),
+                withTag(FMPItems.UE_MULTI_PART.newItemStack(5, 2), tag),
                 " B ",
                 "SBS",
                 "SBS",
@@ -48,7 +48,7 @@ public class FMPRecipeLoader {
 
             // Sphere
             addShapedRecipe(
-                withTag(FMPItems.UE_MULTI_PART.newItemStack(1, 2), tag),
+                withTag(FMPItems.UE_MULTI_PART.newItemStack(1, 3), tag),
                 "CSC",
                 "SUS",
                 "CSC",

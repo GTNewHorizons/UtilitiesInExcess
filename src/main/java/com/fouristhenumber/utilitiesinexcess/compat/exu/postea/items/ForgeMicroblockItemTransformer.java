@@ -13,10 +13,7 @@ public class ForgeMicroblockItemTransformer implements IItemStackTransformationH
 
     @Override
     public boolean apply(String originalItemId, NBTTagCompound stack) {
-        // UiE's microblock metas are offset 1. The item/meta is always modified when this transformer runs. Therefore,
-        // we always return true.
         IDExtenderCompat.setItemStackID(stack, Item.getIdFromItem(FMPItems.UE_MULTI_PART.get()));
-        stack.setInteger("Damage", stack.getInteger("Damage") - 1);
 
         if (!stack.hasKey("tag")) return true;
         NBTTagCompound tag = stack.getCompoundTag("tag");

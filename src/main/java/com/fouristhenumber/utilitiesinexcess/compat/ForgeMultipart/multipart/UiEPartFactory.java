@@ -26,6 +26,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import com.fouristhenumber.utilitiesinexcess.common.items.BaseTransferItemBlock;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemPipe;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.TileEntityNetworkComponentBase;
+import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.LegacyPartMigration;
 import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart.Transfer.EnergyNodePart;
 import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart.Transfer.LogicComponentBasePart;
 import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart.Transfer.PipeJacketPart;
@@ -52,8 +53,8 @@ import cpw.mods.fml.relauncher.Side;
 
 public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPartRegistry.IPartConverter {
 
-    public static final String[] materialBasedPartNames = new String[] { FencePart.name, WallPart.name, SpherePart.name,
-        PipeJacketPart.name };
+    public static final String[] materialBasedPartNames = new String[] { PipeJacketPart.name, FencePart.name,
+        WallPart.name, SpherePart.name };
 
     public static final String[] transferPartNames = new String[] { ConversionRegistry.TransferNode.getName(),
         ConversionRegistry.RetrievalNode.getName(), ConversionRegistry.EnergyNode.getName(),
@@ -72,6 +73,7 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
         }
 
         if (!Mods.ExtraUtilities.isLoaded() && OtherConfig.enableWorldConversion) {
+            legacyAliases.put("extrautils:pipeJacket", PipeJacketPart.name);
             legacyAliases.put("extrautils:sphere", SpherePart.name);
             legacyAliases.put("extrautils:fence", FencePart.name);
             legacyAliases.put("extrautils:wall", WallPart.name);
@@ -80,6 +82,9 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
         Set<String> namesToRegister = new HashSet<>();
         namesToRegister.addAll(partMap.keySet());
         namesToRegister.addAll(legacyAliases.keySet());
+        if (!Mods.ExtraUtilities.isLoaded() && OtherConfig.enableWorldConversion) {
+            namesToRegister.addAll(LegacyPartMigration.legacyIds());
+        }
 
         MultiPartRegistry.registerParts(this, namesToRegister.toArray(new String[0]));
         MultiPartRegistry.registerConverter(this);
@@ -120,6 +125,14 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
     // Called on the server
     @Override
     public TMultiPart createPart(String name, NBTTagCompound nbt) {
+        LegacyPartMigration.Plan plan = LegacyPartMigration.plan(name, nbt);
+        if (plan != null) {
+            UiEMultipart part = createUEMultiPart(plan.uieMeta, 0, plan.uieName);
+            if (part instanceof LogicComponentBasePart logicPart) {
+                logicPart.setLegacyPlan(plan);
+            }
+            return part;
+        }
         return createFromNBT(nbt, translateName(name));
     }
 

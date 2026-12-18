@@ -65,7 +65,7 @@ public class UiEMultipartMaterialItem extends Item {
 
         MovingObjectPosition hit = RayTracer.retraceBlock(world, player, x, y, z);
         BlockCoord position;
-        if (damage == 3) // Pipe jackets are attempted to place in the block we're already clicking on.
+        if (damage == 0) // Pipe jackets are attempted to place in the block we're already clicking on.
         {
             position = new BlockCoord(x, y, z);
         } else {
