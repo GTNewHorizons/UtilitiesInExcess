@@ -3,7 +3,7 @@ package com.fouristhenumber.utilitiesinexcess.transfer.upgrade;
 import net.minecraft.item.ItemStack;
 
 import com.fouristhenumber.utilitiesinexcess.ModItems;
-import com.fouristhenumber.utilitiesinexcess.common.items.ItemUpgrade;
+import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.common.recipe.DisableableItemStack;
 
 public enum TransferUpgrade {
@@ -32,11 +32,11 @@ public enum TransferUpgrade {
     }
 
     public DisableableItemStack getStack(int amount) {
-        return new DisableableItemStack(ModItems.UPGRADE, amount, ordinal());
+        return new DisableableItemStack(ModItems.TRANSFER_UPGRADE, amount, ordinal());
     }
 
     public static boolean isUpgrade(ItemStack stack) {
-        return stack != null && stack.getItem() instanceof ItemUpgrade;
+        return stack != null && stack.getItem() instanceof ItemTransferUpgrade;
     }
 
     public static TransferUpgrade getUpgrade(ItemStack stack) {
@@ -48,8 +48,9 @@ public enum TransferUpgrade {
     }
 
     public static boolean isWirelessUpgrade(ItemStack stack) {
-        return stack.getItem() == ModItems.UPGRADE.get() && (stack.getItemDamage() == ENDER_TRANSMITTER.ordinal()
-            || stack.getItemDamage() == ENDER_RECEIVER.ordinal());
+        return stack.getItem() == ModItems.TRANSFER_UPGRADE.get()
+            && (stack.getItemDamage() == ENDER_TRANSMITTER.ordinal()
+                || stack.getItemDamage() == ENDER_RECEIVER.ordinal());
     }
 
     public void applyTo(IUpgradeable node, ItemStack stack) {

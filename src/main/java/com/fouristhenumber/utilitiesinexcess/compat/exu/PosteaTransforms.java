@@ -92,7 +92,7 @@ public class PosteaTransforms {
             ItemStackReplacementManager
                 .addTransformationHandler("ExtraUtilities:golden_lasso", new GoldenLassoTransformation());
         }
-        if (ModItems.UPGRADE.isEnabled()) {
+        if (ModItems.TRANSFER_UPGRADE.isEnabled()) {
             ItemStackReplacementManager
                 .addTransformationHandler("ExtraUtilities:nodeUpgrade", new NodeUpgradeTransformation());
         }

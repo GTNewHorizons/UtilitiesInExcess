@@ -21,7 +21,7 @@ import com.fouristhenumber.utilitiesinexcess.api.EnderLocusRegistry;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockColored;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockCompressed;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.transfer.PipeType;
-import com.fouristhenumber.utilitiesinexcess.common.items.ItemUpgrade;
+import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.config.RecipeConfig;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
 import com.fouristhenumber.utilitiesinexcess.config.transfer.TransferConfig;
@@ -2102,7 +2102,7 @@ public class RecipeLoader {
                     setNBTForItem(
                         TransferUpgrade.FILTER.getStack(1),
                         "Mode",
-                        new NBTTagInt((byte) 1 << ItemUpgrade.FilterMode.INVERTED.ordinal())).theStack,
+                        new NBTTagInt((byte) 1 << ItemTransferUpgrade.FilterMode.INVERTED.ordinal())).theStack,
                     Arrays.asList(TransferUpgrade.FILTER.getStack(1).theStack, new ItemStack(Blocks.redstone_torch)),
                     0));
 
@@ -2111,7 +2111,7 @@ public class RecipeLoader {
                     setNBTForItem(
                         TransferUpgrade.FILTER.getStack(1),
                         "Mode",
-                        new NBTTagInt((byte) 1 << ItemUpgrade.FilterMode.FUZZYNBT.ordinal())).theStack,
+                        new NBTTagInt((byte) 1 << ItemTransferUpgrade.FilterMode.FUZZYNBT.ordinal())).theStack,
                     Arrays.asList(
                         TransferUpgrade.FILTER.getStack(1).theStack,
                         new ItemStack(Blocks.wool, 1, OreDictionary.WILDCARD_VALUE)),
@@ -2122,7 +2122,7 @@ public class RecipeLoader {
                     setNBTForItem(
                         TransferUpgrade.FILTER.getStack(1),
                         "Mode",
-                        new NBTTagInt((byte) 1 << ItemUpgrade.FilterMode.FUZZYMETA.ordinal())).theStack,
+                        new NBTTagInt((byte) 1 << ItemTransferUpgrade.FilterMode.FUZZYMETA.ordinal())).theStack,
                     Arrays.asList(TransferUpgrade.FILTER.getStack(1).theStack, new ItemStack(Items.stick)),
                     0));
 
@@ -2131,7 +2131,7 @@ public class RecipeLoader {
                     setNBTForItem(
                         TransferUpgrade.ADV_FILTER.getStack(1),
                         "Mode",
-                        new NBTTagInt((byte) 1 << ItemUpgrade.FilterMode.INVERTED.ordinal())).theStack,
+                        new NBTTagInt((byte) 1 << ItemTransferUpgrade.FilterMode.INVERTED.ordinal())).theStack,
                     Arrays
                         .asList(TransferUpgrade.ADV_FILTER.getStack(1).theStack, new ItemStack(Blocks.redstone_torch)),
                     0));

@@ -12,7 +12,7 @@ public class NodeUpgradeTransformation implements IItemStackTransformationHandle
 
     @Override
     public boolean apply(String originalId, NBTTagCompound stack) {
-        IDExtenderCompat.setItemStackID(stack, Item.getIdFromItem(ModItems.UPGRADE.get()));
+        IDExtenderCompat.setItemStackID(stack, Item.getIdFromItem(ModItems.TRANSFER_UPGRADE.get()));
         int meta = stack.getInteger("Damage");
         // Ender transmitter/receiver
         if (meta == 5 || meta == 6) {
