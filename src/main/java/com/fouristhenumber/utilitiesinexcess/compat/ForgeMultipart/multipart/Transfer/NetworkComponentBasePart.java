@@ -146,11 +146,10 @@ public abstract class NetworkComponentBasePart extends UiEMultipart
     // Pipes are never allowed in the same space as other network component bases.
     @Override
     public boolean occlusionTest(TMultiPart part) {
-        if (this instanceof PipePart && part instanceof NetworkComponentBasePart) {
-            return false;
+        if (part instanceof PipeJacketPart) {
+            return super.occlusionTest(part);
         }
-
-        if (this instanceof NetworkComponentBasePart && part instanceof PipePart) {
+        if (this instanceof PipePart && part instanceof NetworkComponentBasePart) {
             return false;
         }
 

@@ -64,7 +64,7 @@ public class TileEntityConveyor extends TileEntity {
             if (worldObj
                 .getBlock(xCoord + facing.offsetX, yCoord + 1, zCoord + facing.offsetZ) instanceof BlockConveyor) {
                 if (entity instanceof EntityItem && entity.isCollidedHorizontally) {
-                    entity.moveEntity(facing.offsetX * SPEED, 1, facing.offsetY * SPEED);
+                    entity.moveEntity(facing.offsetX * SPEED, 1, facing.offsetZ * SPEED);
                 }
             }
         }

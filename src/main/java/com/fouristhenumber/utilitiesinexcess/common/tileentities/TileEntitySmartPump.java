@@ -106,11 +106,6 @@ public class TileEntitySmartPump extends LoadableTE implements IEnergyReceiver, 
         Block block = worldObj.getBlock(worldX, currentY, worldZ);
         FluidStack fluid = null;
 
-        if (getEnergyStored(ForgeDirection.UNKNOWN) < BlockConfig.smartPump.smartPumpEnergyUsePerBlock) {
-            stalled = true;
-            return;
-        }
-
         // Gotta hardcode the vanilla ones ugh
         if (block == Blocks.water) {
             fluid = new FluidStack(FluidRegistry.WATER, 1000);
@@ -125,9 +120,9 @@ public class TileEntitySmartPump extends LoadableTE implements IEnergyReceiver, 
             return;
         }
 
-        energyStorage.extractEnergy(BlockConfig.smartPump.smartPumpEnergyUsePerBlock, true);
-
-        if (tank.fill(fluid, false) >= fluid.amount) {
+        if (tank.fill(fluid, false) >= fluid.amount
+            && getEnergyStored(ForgeDirection.UNKNOWN) >= BlockConfig.smartPump.smartPumpEnergyUsePerBlock) {
+            energyStorage.extractEnergy(BlockConfig.smartPump.smartPumpEnergyUsePerBlock, false);
             tank.fill(fluid, true);
 
             worldObj.setBlock(worldX, currentY, worldZ, Blocks.stone, 1, 2);

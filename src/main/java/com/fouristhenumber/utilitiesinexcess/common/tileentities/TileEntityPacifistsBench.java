@@ -44,6 +44,7 @@ public class TileEntityPacifistsBench extends TileEntity {
 
         BiomeGenBase.SpawnListEntry entry = ((WorldServer) worldObj)
             .spawnRandomCreature(EnumCreatureType.monster, xCoord, yCoord, zCoord);
+        if (entry == null) return;
 
         EntityLiving entity;
         try {
@@ -93,21 +94,19 @@ public class TileEntityPacifistsBench extends TileEntity {
             TileEntity te = worldObj.getTileEntity(xCoord + dir.offsetX, yCoord + dir.offsetY, zCoord + dir.offsetZ);
             if (te instanceof IInventory inv) {
                 ItemStack sword = findWeapon(inv);
-                if (sword == null && te instanceof TileEntityChest chest) {
+                if (sword != null) return sword;
+                if (te instanceof TileEntityChest chest) {
                     if (!chest.adjacentChestChecked) chest.checkForAdjacentChests();
 
-                    if (chest.adjacentChestZNeg != null) {
-                        return findWeapon(chest.adjacentChestZNeg);
-                    } else if (chest.adjacentChestXPos != null) {
-                        return findWeapon(chest.adjacentChestXPos);
-                    } else if (chest.adjacentChestXNeg != null) {
-                        return findWeapon(chest.adjacentChestXNeg);
-                    } else if (chest.adjacentChestZPos != null) {
-                        return findWeapon(chest.adjacentChestZPos);
+                    TileEntityChest[] adjacentChests = { chest.adjacentChestZNeg, chest.adjacentChestXPos,
+                        chest.adjacentChestXNeg, chest.adjacentChestZPos };
+                    for (TileEntityChest adjacentChest : adjacentChests) {
+                        if (adjacentChest != null) {
+                            sword = findWeapon(adjacentChest);
+                            if (sword != null) return sword;
+                        }
                     }
-
                 }
-                return sword;
             }
         }
         return null;

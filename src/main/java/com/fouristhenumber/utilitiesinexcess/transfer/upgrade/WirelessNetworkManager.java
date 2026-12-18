@@ -95,11 +95,32 @@ public class WirelessNetworkManager {
     }
 
     public static void deregisterReceiver(String frequency, int dim, int x, int y, int z) {
+        long pos = CoordinatePacker.pack(x, y, z);
         Int2ObjectOpenHashMap<LongOpenHashSet> byDim = receivers.get(frequency);
         if (byDim != null) {
             LongOpenHashSet set = byDim.get(dim);
             if (set != null) {
-                set.remove(CoordinatePacker.pack(x, y, z));
+                set.remove(pos);
+                if (set.isEmpty()) {
+                    byDim.remove(dim);
+                }
+            }
+            if (byDim.isEmpty()) {
+                receivers.remove(frequency);
+            }
+        }
+
+        Long2ObjectMap<Set<String>> lookup = reverseReceiverMap.get(dim);
+        if (lookup != null) {
+            Set<String> frequencies = lookup.get(pos);
+            if (frequencies != null) {
+                frequencies.remove(frequency);
+                if (frequencies.isEmpty()) {
+                    lookup.remove(pos);
+                }
+            }
+            if (lookup.isEmpty()) {
+                reverseReceiverMap.remove(dim);
             }
         }
     }
