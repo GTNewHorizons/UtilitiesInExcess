@@ -121,10 +121,9 @@ public class ItemTransferUpgrade extends Item
         return "gui.title.filter.name";
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
     public IIcon getIconFromDamage(int meta) {
-        return ICONS[meta];
+        return ICONS[Math.max(0, Math.min(meta, ICONS.length - 1))];
     }
 
     @Override
