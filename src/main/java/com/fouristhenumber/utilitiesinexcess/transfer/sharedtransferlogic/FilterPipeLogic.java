@@ -1,7 +1,7 @@
 package com.fouristhenumber.utilitiesinexcess.transfer.sharedtransferlogic;
 
-import static com.fouristhenumber.utilitiesinexcess.common.items.ItemUpgrade.FilterMode.getModesFromStack;
-import static com.fouristhenumber.utilitiesinexcess.common.items.ItemUpgrade.FilterMode.isInverted;
+import static com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade.FilterMode.getModesFromStack;
+import static com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade.FilterMode.isInverted;
 import static com.fouristhenumber.utilitiesinexcess.transfer.upgrade.AdvancedFilterMode.getAdvFilterMode;
 import static com.fouristhenumber.utilitiesinexcess.utils.ColoredSlots.CYAN_SLOT;
 import static com.fouristhenumber.utilitiesinexcess.utils.ColoredSlots.GREEN_SLOT;
@@ -31,7 +31,7 @@ import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.slot.ModularSlot;
 import com.cleanroommc.modularui.widgets.slot.PhantomItemSlot;
-import com.fouristhenumber.utilitiesinexcess.common.items.ItemUpgrade;
+import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.ITransferNetworkComponent;
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.AdvancedFilterMode;
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.TransferUpgrade;
@@ -229,7 +229,7 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
             logicalFilter[i] = null;
             if (filters[i] != null) {
                 logicalFilter[i] = new ItemFilter();
-                if (filters[i].getItem() instanceof ItemUpgrade) {
+                if (filters[i].getItem() instanceof ItemTransferUpgrade) {
                     if (TransferUpgrade.getUpgrade(filters[i]) == TransferUpgrade.FILTER) // Case where it's a filter
                     {
                         parseFilterItem(logicalFilter[i], filters[i], 0);
@@ -239,7 +239,7 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
                     {
                         logicalFilter[i].addToPredicates(
                             AdvancedFilterMode.values()[getAdvFilterMode(filters[i])]::matches,
-                            ItemUpgrade.FilterMode.isInverted(filters[i]));
+                            ItemTransferUpgrade.FilterMode.isInverted(filters[i]));
                     }
                 } else {
                     logicalFilter[i].addToRuleList(filters[i], false, MatchMode.DEFAULT);
@@ -266,7 +266,7 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
             return;
         }
         for (ItemStack containedItem : containedItems) {
-            if (containedItem.getItem() instanceof ItemUpgrade) {
+            if (containedItem.getItem() instanceof ItemTransferUpgrade) {
                 if (TransferUpgrade.getUpgrade(containedItem) == TransferUpgrade.FILTER) {
                     parseFilterItem(logicalFilter, containedItem, childMode);
                 } else if (TransferUpgrade.getUpgrade(containedItem) == TransferUpgrade.ADV_FILTER) {

@@ -46,7 +46,8 @@ import com.fouristhenumber.utilitiesinexcess.utils.ItemStackInventoryContainer;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class ItemUpgrade extends Item implements IGuiHolder<PlayerInventoryGuiData>, ItemStackInventoryContainer {
+public class ItemTransferUpgrade extends Item
+    implements IGuiHolder<PlayerInventoryGuiData>, ItemStackInventoryContainer {
 
     public enum FilterMode {
 
@@ -111,8 +112,8 @@ public class ItemUpgrade extends Item implements IGuiHolder<PlayerInventoryGuiDa
 
     private static final IIcon[] ICONS = new IIcon[TransferUpgrade.VALUES.length];
 
-    public ItemUpgrade() {
-        setUnlocalizedName("upgrade");
+    public ItemTransferUpgrade() {
+        setUnlocalizedName("transfer_upgrade");
         setHasSubtypes(true);
     }
 
@@ -135,7 +136,8 @@ public class ItemUpgrade extends Item implements IGuiHolder<PlayerInventoryGuiDa
     @Override
     public void registerIcons(IIconRegister register) {
         for (TransferUpgrade upgrade : TransferUpgrade.VALUES) {
-            ICONS[upgrade.ordinal()] = register.registerIcon(UtilitiesInExcess.MODID + ":upgrade_" + upgrade.getName());
+            ICONS[upgrade.ordinal()] = register
+                .registerIcon(UtilitiesInExcess.MODID + ":transfer_upgrade_" + upgrade.getName());
         }
     }
 
@@ -326,7 +328,7 @@ public class ItemUpgrade extends Item implements IGuiHolder<PlayerInventoryGuiDa
                         NBTTagCompound itemTag = tagList.getCompoundTagAt(i);
                         ItemStack filteredStack = ItemStack.loadItemStackFromNBT(itemTag);
                         if (filteredStack != null) {
-                            if (filteredStack.getItem() instanceof ItemUpgrade) {
+                            if (filteredStack.getItem() instanceof ItemTransferUpgrade) {
                                 if (filteredStack.getItemDamage() == TransferUpgrade.FILTER.ordinal()) {
                                     list.add(indent + "  Item Filter");
                                     addInformationHelper(filteredStack, list, indent + "  ", false);

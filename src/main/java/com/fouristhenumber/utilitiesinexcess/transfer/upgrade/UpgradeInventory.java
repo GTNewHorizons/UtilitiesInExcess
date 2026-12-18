@@ -12,7 +12,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 
 import com.cleanroommc.modularui.widgets.slot.IOnSlotChanged;
-import com.fouristhenumber.utilitiesinexcess.common.items.ItemUpgrade;
+import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.utils.ItemStackInventory;
 
 import codechicken.lib.data.MCDataInput;
@@ -162,7 +162,7 @@ public class UpgradeInventory implements IOnSlotChanged, IInventory {
 
     @Override
     public boolean isItemValidForSlot(int index, ItemStack stack) {
-        return stack.getItem() instanceof ItemUpgrade;
+        return stack.getItem() instanceof ItemTransferUpgrade;
     }
 
     public void dropContents(World world, int x, int y, int z) {

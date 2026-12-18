@@ -13,7 +13,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.fouristhenumber.utilitiesinexcess.common.items.ItemUpgrade;
+import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.AdvancedFilterMode;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.ItemWalker;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.stepper.BFSStepper;
@@ -328,6 +328,6 @@ public class ItemRetrievalNodeLogic extends BaseItemTransferNodeLogic {
         }
         logicalFilter.addToPredicates(
             AdvancedFilterMode.values()[getAdvFilterMode(advFilter)]::matches,
-            ItemUpgrade.FilterMode.isInverted(advFilter));
+            ItemTransferUpgrade.FilterMode.isInverted(advFilter));
     }
 }

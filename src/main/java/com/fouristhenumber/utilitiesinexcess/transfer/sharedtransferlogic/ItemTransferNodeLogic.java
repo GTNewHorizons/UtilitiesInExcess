@@ -23,7 +23,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import org.jetbrains.annotations.NotNull;
 
-import com.fouristhenumber.utilitiesinexcess.common.items.ItemUpgrade;
+import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.AdvancedFilterMode;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.ItemWalker;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.insertion.BaseInserter;
@@ -479,7 +479,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
         }
         logicalFilter.addToPredicates(
             AdvancedFilterMode.values()[getAdvFilterMode(advFilter)]::matches,
-            ItemUpgrade.FilterMode.isInverted(advFilter));
+            ItemTransferUpgrade.FilterMode.isInverted(advFilter));
     }
 
     @Override
