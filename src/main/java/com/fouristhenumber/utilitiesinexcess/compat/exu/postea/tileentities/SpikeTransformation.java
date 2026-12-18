@@ -1,6 +1,7 @@
 package com.fouristhenumber.utilitiesinexcess.compat.exu.postea.tileentities;
 
 import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -32,11 +33,21 @@ public class SpikeTransformation {
         int blockId = BlockAccessCompat.getBlockIDAtTE(_oldTag, chunk);
 
         final Block block;
-        if (blockId == woodSpikeId) block = ModBlocks.SPIKE_WOOD.get();
-        else if (blockId == ironSpikeId) block = ModBlocks.SPIKE_IRON.get();
-        else if (blockId == goldSpikeId) block = ModBlocks.SPIKE_GOLD.get();
-        else if (blockId == diamondSpikeId) block = ModBlocks.SPIKE_DIAMOND.get();
-        else return null;
+        if (blockId == woodSpikeId) {
+            if (!ModBlocks.SPIKE_WOOD.isEnabled()) return new BlockInfo(Blocks.air, 0);
+            block = ModBlocks.SPIKE_WOOD.get();
+        } else if (blockId == ironSpikeId) {
+            if (!ModBlocks.SPIKE_IRON.isEnabled()) return new BlockInfo(Blocks.air, 0);
+            block = ModBlocks.SPIKE_IRON.get();
+        } else if (blockId == goldSpikeId) {
+            if (!ModBlocks.SPIKE_GOLD.isEnabled()) return new BlockInfo(Blocks.air, 0);
+            block = ModBlocks.SPIKE_GOLD.get();
+        } else if (blockId == diamondSpikeId) {
+            if (!ModBlocks.SPIKE_DIAMOND.isEnabled()) return new BlockInfo(Blocks.air, 0);
+            block = ModBlocks.SPIKE_DIAMOND.get();
+        } else {
+            return null;
+        }
 
         return new BlockInfo(block, 0, (oldTag) -> {
             NBTTagCompound tag = PosteaUtilities.cleanseNBT("TileEntitySpikeUIE", oldTag);
