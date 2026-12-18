@@ -20,7 +20,7 @@ public class DivisionSigilTransformation implements IItemStackTransformationHand
         } else {
             int dmg = tag.getInteger("damage");
             tag.removeTag("damage");
-            if (dmg > 1) {
+            if (dmg > 0) {
                 tag.setInteger(ItemInversionSigilActive.DURABILITY_NBT_KEY, dmg);
                 IDExtenderCompat.setItemStackID(stack, Item.getIdFromItem(ModItems.INVERSION_SIGIL_ACTIVE.get()));
             } else {
