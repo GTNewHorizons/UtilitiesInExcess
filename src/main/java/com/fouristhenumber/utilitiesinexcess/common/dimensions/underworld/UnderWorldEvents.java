@@ -127,7 +127,11 @@ public class UnderWorldEvents {
                     // Creates the particles and plays the sound
                     PacketHandler.INSTANCE.sendTo(new PacketUnderworldAttack(), player);
                 }
+            } else {
+                timeInDarkness.remove(player);
             }
+        } else {
+            timeInDarkness.remove(player);
         }
     }
 
@@ -237,6 +241,7 @@ public class UnderWorldEvents {
 
             // Spawn a random monster
             var spawnEntry = world.spawnRandomCreature(EnumCreatureType.monster, x2, y2, z2);
+            if (spawnEntry == null) continue;
 
             EntityLiving entity;
 

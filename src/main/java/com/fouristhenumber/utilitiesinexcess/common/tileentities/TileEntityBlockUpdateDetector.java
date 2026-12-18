@@ -1,5 +1,6 @@
 package com.fouristhenumber.utilitiesinexcess.common.tileentities;
 
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 
 public class TileEntityBlockUpdateDetector extends TileEntity {
@@ -31,6 +32,20 @@ public class TileEntityBlockUpdateDetector extends TileEntity {
             worldObj.notifyBlocksOfNeighborChange(xCoord, yCoord, zCoord, getBlockType());
             worldObj.scheduleBlockUpdate(xCoord, yCoord, zCoord, getBlockType(), 1);
         }
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound compound) {
+        super.readFromNBT(compound);
+        isProvidingPower = compound.getBoolean("powered");
+        pulseTimer = compound.getInteger("pulse");
+    }
+
+    @Override
+    public void writeToNBT(NBTTagCompound compound) {
+        super.writeToNBT(compound);
+        compound.setBoolean("powered", isProvidingPower);
+        compound.setInteger("pulse", pulseTimer);
     }
 
     private void updateBlockState() {

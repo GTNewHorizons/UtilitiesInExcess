@@ -169,28 +169,17 @@ public class ItemUpgrade extends Item implements IGuiHolder<PlayerInventoryGuiDa
     }
 
     private AdvancedFilterMode cycleAdvancedFilter(ItemStack stack, boolean up) {
-        if (stack.hasTagCompound()) {
-            if (stack.stackTagCompound.hasKey("AdvMode")) {
-                if (up) {
-                    stack.stackTagCompound.setByte(
-                        "AdvMode",
-                        (byte) ((stack.stackTagCompound.getByte("AdvMode") + 1) % AdvancedFilterMode.values().length));
-                } else {
-                    byte mode = stack.stackTagCompound.getByte("AdvMode");
-                    if (mode == 0) {
-                        stack.stackTagCompound.setByte("AdvMode", (byte) (AdvancedFilterMode.values().length - 1));
-                    } else {
-                        stack.stackTagCompound.setByte("AdvMode", (byte) (mode - 1));
-                    }
-                }
-            } else {
-                stack.stackTagCompound.setByte("AdvMode", (byte) 1);
-            }
-        } else {
+        if (!stack.hasTagCompound()) {
             stack.stackTagCompound = new NBTTagCompound();
+        }
+        if (!stack.stackTagCompound.hasKey("AdvMode")) {
             stack.stackTagCompound.setByte("AdvMode", (byte) 0);
         }
-        return AdvancedFilterMode.values()[stack.stackTagCompound.getByte("AdvMode")];
+        int modeCount = AdvancedFilterMode.values().length;
+        int current = stack.stackTagCompound.getByte("AdvMode");
+        int next = up ? (current + 1) % modeCount : (current + modeCount - 1) % modeCount;
+        stack.stackTagCompound.setByte("AdvMode", (byte) next);
+        return AdvancedFilterMode.values()[next];
     }
 
     @Override

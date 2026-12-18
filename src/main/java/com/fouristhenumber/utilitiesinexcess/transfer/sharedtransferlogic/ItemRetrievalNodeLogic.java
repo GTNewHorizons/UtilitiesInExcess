@@ -130,7 +130,7 @@ public class ItemRetrievalNodeLogic extends BaseItemTransferNodeLogic {
             }
 
             // Respect sided extraction rules if applicable
-            if (inv instanceof ISidedInventory sided) {
+            if (inv.handler instanceof ISidedInventory sided) {
                 if (!sided.canExtractItem(slot, stackInSlot, inv.side)) {
                     continue;
                 }
