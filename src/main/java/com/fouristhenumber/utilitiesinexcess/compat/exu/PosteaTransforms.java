@@ -4,6 +4,7 @@ import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.ModItems;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.blocks.ColoredBlocksTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.DivisionSigilTransformation;
+import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.FilingCabinetItemTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.ForgeMicroblockItemTransformer;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.GoldenBagTransformation;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.postea.items.GoldenLassoTransformation;
@@ -90,6 +91,10 @@ public class PosteaTransforms {
         if (ModItems.UPGRADE.isEnabled()) {
             ItemStackReplacementManager
                 .addTransformationHandler("ExtraUtilities:nodeUpgrade", new NodeUpgradeTransformation());
+        }
+        if (ModBlocks.FILING_CABINET.isEnabled()) {
+            ItemStackReplacementManager
+                .addTransformationHandler("ExtraUtilities:filing", new FilingCabinetItemTransformation());
         }
     }
 
