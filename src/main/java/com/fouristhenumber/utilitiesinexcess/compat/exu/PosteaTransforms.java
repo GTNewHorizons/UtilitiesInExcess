@@ -125,10 +125,10 @@ public class PosteaTransforms {
         simpleBlockMapping("ExtraUtilities:conveyor", 2, ModBlocks.CONVEYOR, 0);
         simpleBlockMapping("ExtraUtilities:conveyor", 3, ModBlocks.CONVEYOR, 1);
 
-        simpleBlockMapping("ExtraUtilities:dark_portal", 0, ModBlocks.UNDERWORLD_PORTAL);
-        simpleBlockMapping("ExtraUtilities:dark_portal", 1, ModBlocks.UNDERWORLD_PORTAL);
-        simpleBlockMapping("ExtraUtilities:dark_portal", 2, ModBlocks.END_OF_TIME_PORTAL);
-        simpleBlockMapping("ExtraUtilities:dark_portal", 3, ModBlocks.END_OF_TIME_PORTAL);
+        simpleBlockMapping("ExtraUtilities:dark_portal", 0, ModBlocks.UNDERWORLD_PORTAL, 0);
+        simpleBlockMapping("ExtraUtilities:dark_portal", 1, ModBlocks.UNDERWORLD_PORTAL, 0);
+        simpleBlockMapping("ExtraUtilities:dark_portal", 2, ModBlocks.END_OF_TIME_PORTAL, 0);
+        simpleBlockMapping("ExtraUtilities:dark_portal", 3, ModBlocks.END_OF_TIME_PORTAL, 0);
         simpleBlockMapping("ExtraUtilities:angelBlock", ModBlocks.HEAVENLY_BLOCK);
         simpleBlockMapping("ExtraUtilities:budoff", 3, ModBlocks.ADVANCED_BLOCK_UPDATE_DETECTOR, 0);
         simpleBlockMapping("ExtraUtilities:budoff", ModBlocks.BLOCK_UPDATE_DETECTOR);
