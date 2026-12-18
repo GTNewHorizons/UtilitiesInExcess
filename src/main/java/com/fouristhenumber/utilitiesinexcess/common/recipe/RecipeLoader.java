@@ -1758,6 +1758,7 @@ public class RecipeLoader {
     }
 
     private static void loadTransferUpgradeRecipes() {
+        if (!RecipeConfig.enableTransferUpgradeRecipes) return;
         // Speed Upgrade
         addShapedRecipe(
             TransferUpgrade.SPEED.getStack(4),
@@ -1888,6 +1889,7 @@ public class RecipeLoader {
     }
 
     private static void loadTransferPipeRecipes() {
+        if (!RecipeConfig.enableTransferPipeRecipes) return;
         addShapedRecipe(
             PipeType.TRANSFER.getStack(8),
             "SSS",
@@ -1986,6 +1988,7 @@ public class RecipeLoader {
     }
 
     private static void loadTransferNodeRecipes() {
+        if (!RecipeConfig.enableTransferNodeRecipes) return;
         addShapedRecipe(
             ModBlocks.TRANSFER_NODE.newItemStack(1, 0),
             " P ",
@@ -2096,6 +2099,7 @@ public class RecipeLoader {
     }
 
     private static void loadFilterVariantRecipes() {
+        if (!RecipeConfig.enableTransferFilterShapelessRecipes) return;
         if (TransferConfig.INSTANCE.EnableTransferSystem) {
             GameRegistry.addRecipe(
                 new NBTPreservingRecipe(
