@@ -137,7 +137,8 @@ public class PosteaTransforms {
         simpleBlockMapping("ExtraUtilities:block_bedrockium", ModBlocks.BEDROCKIUM_BLOCK);
         simpleBlockMapping("ExtraUtilities:greenscreen", ModBlocks.LAPIS_AETHERIUS);
         simpleBlockMapping("ExtraUtilities:peaceful_table_top", ModBlocks.PACIFISTS_BENCH);
-        simpleBlockMapping("ExtraUtilities:cursedearthside", ModBlocks.CURSED_EARTH);
+        simpleBlockMapping("ExtraUtilities:cursedearthside", 0, ModBlocks.CURSED_EARTH);
+        simpleBlockMapping("ExtraUtilities:cursedearthside", 2, ModBlocks.BLESSED_EARTH);
         simpleBlockMapping("ExtraUtilities:spike_base_wood", ModBlocks.SPIKE_WOOD, 0);
         simpleBlockMapping("ExtraUtilities:spike_base", ModBlocks.SPIKE_IRON, 0);
         simpleBlockMapping("ExtraUtilities:spike_base_gold", ModBlocks.SPIKE_GOLD, 0);
