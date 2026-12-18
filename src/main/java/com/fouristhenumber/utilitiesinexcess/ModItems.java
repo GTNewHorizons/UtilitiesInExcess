@@ -67,7 +67,6 @@ public enum ModItems {
     HEAVENLY_RING_METAL(ItemConfig.heavenlyRing.enable, new ItemHeavenlyRing("metal", 8), "heavenly_ring_metal"),
     HEAVENLY_RING_MAGIC(ItemConfig.heavenlyRing.enable, new ItemHeavenlyRing("magic", 8), "heavenly_ring_magic"),
     MOB_JAR(ItemConfig.enableMobJar, new ItemMobJar(), "mob_jar"),
-
     WATERING_CAN_BASIC(WateringCanConfig.INSTANCE.Tier.enableWateringCanBasic, new ItemWateringCan(1,3), "watering_can_basic"),
     WATERING_CAN_ADVANCED(WateringCanConfig.INSTANCE.Tier.enableWateringCanAdvanced, new ItemWateringCan(2,5), "watering_can_advanced"),
     WATERING_CAN_ELITE(WateringCanConfig.INSTANCE.Tier.enableWateringCanElite, new ItemWateringCan(3,7), "watering_can_elite"),
