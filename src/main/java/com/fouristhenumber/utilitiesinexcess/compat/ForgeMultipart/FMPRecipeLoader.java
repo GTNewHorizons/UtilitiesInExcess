@@ -1,7 +1,9 @@
 package com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart;
 
+import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.oredict.OreDictionary;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.common.recipe.DisableableItemStack;
@@ -20,6 +22,18 @@ public class FMPRecipeLoader {
             String materialName = MicroMaterialRegistry.materialName(id);
             NBTTagCompound tag = new NBTTagCompound();
             tag.setString("mat", materialName);
+
+            // Pipe Jacket
+            addShapedRecipe(
+                withTag(FMPItems.UE_MULTI_PART.newItemStack(8, 0), tag),
+                "CCC",
+                "CWC",
+                "CCC",
+                'W',
+                new ItemStack(Blocks.wool, 1, OreDictionary.WILDCARD_VALUE),
+                'C',
+                ItemMicroPart.create((FaceMicroClass.getClassId() << 8) | 1, materialName) // Cover
+            );
 
             // Fence
             addShapedRecipe(
