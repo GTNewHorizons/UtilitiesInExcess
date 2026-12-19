@@ -1,11 +1,13 @@
 package com.fouristhenumber.utilitiesinexcess.common.items;
 
 import java.util.List;
+import java.util.Objects;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.xonich.mc.nohotbarneeded.api.ActivatableFromInventoryServerSide;
@@ -35,6 +37,8 @@ import cpw.mods.fml.common.Optional;
     modid = "nohotbarneeded")
 public class ItemGoldenBag extends Item
     implements IGuiHolder<PlayerInventoryGuiData>, ActivatableFromInventoryServerSide {
+
+    private static final int BAG_SIZE = 54;
 
     public ItemGoldenBag() {
         setUnlocalizedName("golden_bag");
@@ -72,18 +76,10 @@ public class ItemGoldenBag extends Item
     public ModularPanel buildUI(PlayerInventoryGuiData data, PanelSyncManager syncManager, UISettings settings) {
         final int panelHeight = 220;
         final ModularPanel panel = ModularPanel.defaultPanel("golden_bag", 176, panelHeight);
-        final ItemStack usedItem = data.getUsedItemStack();
         final EntityPlayer player = data.getPlayer();
+        final BagInventory inventoryHandler = new BagInventory(data);
 
-        int inventorySize = 54;
-        ItemStackHandler inventoryHandler = new ItemStackHandler(inventorySize) {
-
-            @Override
-            protected void onContentsChanged(int slot) {
-                ItemStack usedItem = data.getUsedItemStack();
-                if (usedItem != null) usedItem.setTagCompound(this.serializeNBT());
-            }
-        };
+        settings.canInteractWith(p -> p == player && inventoryHandler.bagInPlace());
 
         InvWrapper playerInventory = new InvWrapper(player.inventory) {
 
@@ -97,13 +93,7 @@ public class ItemGoldenBag extends Item
             }
         };
 
-        if (!player.worldObj.isRemote) {
-            if (usedItem.hasTagCompound()) {
-                inventoryHandler.deserializeNBT(usedItem.getTagCompound());
-            }
-        }
-
-        syncManager.registerSlotGroup("golden_bag_items", inventorySize);
+        syncManager.registerSlotGroup("golden_bag_items", BAG_SIZE);
 
         panel.child(
             Flow.column()
@@ -123,6 +113,67 @@ public class ItemGoldenBag extends Item
     @Override
     public ModularScreen createScreen(PlayerInventoryGuiData data, ModularPanel mainPanel) {
         return new ModularScreen(UtilitiesInExcess.MODID, mainPanel);
+    }
+
+    /**
+     * The bag's contents while its GUI is open. Every change gets written back to the bag's NBT.
+     * <p>
+     * The bag can leave its slot while the GUI is still open (dropped, or the player died), and another bag can
+     * end up in that slot. On the server this only moves items while the slot holds a golden bag with exactly the
+     * NBT it last wrote. Otherwise items could be taken out here while the bag on the ground keeps them.
+     */
+    private static final class BagInventory extends ItemStackHandler {
+
+        private final PlayerInventoryGuiData data;
+        private final boolean server;
+        private NBTTagCompound written;
+
+        private BagInventory(PlayerInventoryGuiData data) {
+            super(BAG_SIZE);
+            this.data = data;
+            this.server = !data.getPlayer().worldObj.isRemote;
+            ItemStack bag = data.getUsedItemStack();
+            this.written = bag == null ? null : bag.getTagCompound();
+            if (server && written != null) deserializeNBT(written);
+        }
+
+        private boolean bagInPlace() {
+            if (!server) return true;
+            ItemStack bag = data.getUsedItemStack();
+            return data.getPlayer()
+                .isEntityAlive() && bag != null
+                && bag.getItem() instanceof ItemGoldenBag
+                && Objects.equals(bag.getTagCompound(), written);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return bagInPlace() ? super.extractItem(slot, amount, simulate) : null;
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return bagInPlace() ? super.insertItem(slot, stack, simulate) : stack;
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return bagInPlace() && super.isItemValid(slot, stack);
+        }
+
+        @Override
+        public void setStackInSlot(int slot, ItemStack stack) {
+            if (bagInPlace()) super.setStackInSlot(slot, stack);
+        }
+
+        @Override
+        protected void onContentsChanged(int slot) {
+            if (!bagInPlace()) return;
+            ItemStack bag = data.getUsedItemStack();
+            if (bag == null) return;
+            written = serializeNBT();
+            bag.setTagCompound(written);
+        }
     }
 
     private static SlotGroupWidget buildBagSlotGroup(ItemStackHandler inventoryHandler) {
