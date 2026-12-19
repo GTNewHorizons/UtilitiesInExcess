@@ -54,11 +54,11 @@ public class DisableableItemStack {
         if (disableable instanceof ItemStack stack) return !isDisabledStack(stack);
         if (disableable instanceof Item item) return !isDisabledItem(item);
         if (disableable instanceof Block block) return !isDisabledBlock(block);
-        if (disableable instanceof Object[] inputs) {
+        if (disableable instanceof Object[]inputs) {
             for (Object input : inputs) if (!isEnabled(input)) return false;
             return true;
         }
-        if (disableable instanceof Iterable<?> inputs) {
+        if (disableable instanceof Iterable<?>inputs) {
             for (Object input : inputs) if (!isEnabled(input)) return false;
             return true;
         }
