@@ -5,7 +5,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.item.EntityItem;
-import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
@@ -103,19 +102,10 @@ public class BlockPacifistsBench extends BlockContainer {
                 .getTileEntity(tag.getInteger("x"), tag.getInteger("y"), tag.getInteger("z"));
             if (te instanceof TileEntityPacifistsBench table) {
                 if (event.entityLiving instanceof EntityLiving living) living.experienceValue = 0;
-                for (int i = 0; i < event.drops.size(); i++) {
-                    EntityItem drop = event.drops.get(i);
-                    ItemStack remainder = table.receiveItemStack(drop.getEntityItem());
-                    if (remainder == null || remainder.stackSize <= 0) {
-                        event.drops.remove(i);
-                        i--;
-                    } else {
-                        drop.setEntityItemStack(remainder);
-                    }
+                for (EntityItem drop : event.drops) {
+                    table.receiveItemStack(drop.getEntityItem());
                 }
-                if (event.drops.isEmpty()) {
-                    event.setCanceled(true);
-                }
+                event.setCanceled(true);
             }
         }
     }

@@ -77,15 +77,11 @@ public class TileEntityPacifistsBench extends TileEntity {
         currentInventory.setInventorySlotContents(weaponLocation, fakePlayer.getCurrentEquippedItem());
     }
 
-    public ItemStack receiveItemStack(ItemStack stack) {
-        if (stack == null || currentInventory == null) return stack;
-        ItemSink sink = ItemUtil.getItemSink(currentInventory, ForgeDirection.UP);
-        if (sink == null) return stack;
-        int rejected = sink.store(new InsertionItemStack(stack));
-        if (rejected <= 0) return null;
-        ItemStack remainder = stack.copy();
-        remainder.stackSize = rejected;
-        return remainder;
+    public void receiveItemStack(ItemStack stack) {
+        if (currentInventory != null) {
+            ItemSink sink = ItemUtil.getItemSink(currentInventory, ForgeDirection.UP);
+            if (sink != null) sink.store(new InsertionItemStack(stack));
+        }
     }
 
     private ItemStack findWeapon() {
