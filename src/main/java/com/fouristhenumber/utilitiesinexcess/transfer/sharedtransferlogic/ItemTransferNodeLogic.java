@@ -24,6 +24,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import org.jetbrains.annotations.NotNull;
 
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade;
+import com.fouristhenumber.utilitiesinexcess.config.transfer.TransferConfig;
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.AdvancedFilterMode;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.ItemWalker;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.insertion.BaseInserter;
@@ -159,7 +160,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
         Block block = world.getBlock(x, y, z);
 
         // Item vacuum
-        if (block == Blocks.air) {
+        if (TransferConfig.INSTANCE.WorldInteractionVacuumItems && block == Blocks.air) {
             if (buffer != null && buffer.stackSize >= buffer.getMaxStackSize()) {
                 return;
             }
@@ -195,7 +196,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
             }
         }
         // Cobblestone generator
-        if (block == Blocks.cobblestone) {
+        if (TransferConfig.INSTANCE.WorldInteractionCobblegen && block == Blocks.cobblestone) {
             boolean hasWater = false;
             boolean hasLava = false;
             for (ForgeDirection direction : ForgeDirection.VALID_DIRECTIONS) {
@@ -220,7 +221,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
             }
         }
         // Crafting
-        if (block == Blocks.crafting_table) {
+        if (TransferConfig.INSTANCE.WorldInteractionAutocrafting && block == Blocks.crafting_table) {
 
             int rightX = -fromDir.offsetZ;
             int rightZ = fromDir.offsetX;
