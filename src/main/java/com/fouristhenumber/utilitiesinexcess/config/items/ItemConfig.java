@@ -11,19 +11,19 @@ import com.gtnewhorizon.gtnhlib.config.Config;
 public class ItemConfig {
 
     @Config.Order(0)
-    @Config.LangKey("uie.config.item.inverted_tools")
+    @Config.LangKey("uie.config.items.inverted_tools")
     public static final InvertedTools invertedTools = InvertedTools.INSTANCE;
 
     @Config.Order(100)
-    @Config.LangKey("uie.config.item.inversion")
+    @Config.LangKey("uie.config.items.inversion")
     public static final InversionConfig inversion = InversionConfig.INSTANCE;
 
     @Config.Order(200)
-    @Config.LangKey("uie.config.item.builders_wands")
+    @Config.LangKey("uie.config.items.builders_wands")
     public static final BuildersWandsConfig buildersWands = BuildersWandsConfig.INSTANCE;
 
     @Config.Order(300)
-    @Config.LangKey("uie.config.item.watering_can")
+    @Config.LangKey("uie.config.items.watering_can")
     public static final WateringCanConfig wateringCan = WateringCanConfig.INSTANCE;
 
     @Config.Order(400)
@@ -35,11 +35,11 @@ public class ItemConfig {
     public static final FireBatteryConfig fireBattery = FireBatteryConfig.INSTANCE;
 
     @Config.Order(600)
-    @Config.LangKey("utilitiesinexcess.config.item.heavenly_rings")
+    @Config.LangKey("uie.config.items.heavenly_rings")
     public static final HeavenlyRing heavenlyRing = new HeavenlyRing();
 
     @Config.Order(700)
-    @Config.LangKey("utilitiesinexcess.config.transfer")
+    @Config.LangKey("uie.config.items.transfer")
     public static final TransferConfig transfer = TransferConfig.INSTANCE;
 
     public static class HeavenlyRing {
