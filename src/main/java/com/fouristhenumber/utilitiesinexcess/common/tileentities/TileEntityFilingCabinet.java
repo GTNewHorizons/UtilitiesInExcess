@@ -156,6 +156,17 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
                 .stackComparator());
     }
 
+    public void clearContents() {
+        for (int i = 0; i < inventory.getSlots(); i++) {
+            if (inventory.getStackInSlot(i) != null) {
+                inventory.setStackSynced(i, null);
+            }
+        }
+        if (upgradeInventory.getStackInSlot(0) != null) {
+            upgradeInventory.setStackInSlot(0, null);
+        }
+    }
+
     public void writeToItemStack(ItemStack stack) {
         NBTTagCompound data = new NBTTagCompound();
         writeContents(data);

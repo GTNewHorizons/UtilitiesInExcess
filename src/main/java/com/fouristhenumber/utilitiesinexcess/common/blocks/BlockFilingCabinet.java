@@ -188,6 +188,12 @@ public class BlockFilingCabinet extends BlockContainer {
 
         super.harvestBlock(world, player, x, y, z, meta);
 
+        // The dropped item holds the contents now. Empty the tile as well, or a player who still has the
+        // GUI open can take them out again before the block is gone.
+        if (te instanceof TileEntityFilingCabinet cab) {
+            cab.clearContents();
+        }
+
         world.setBlockToAir(x, y, z);
     }
 
