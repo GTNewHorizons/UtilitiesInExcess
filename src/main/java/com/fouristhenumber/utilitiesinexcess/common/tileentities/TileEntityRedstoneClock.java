@@ -9,6 +9,7 @@ public class TileEntityRedstoneClock extends TileEntity {
     private boolean outputOn = false;
     private boolean initialized = false;
     private int timer = 20;
+    private int pulseTicksRemaining = 0;
 
     @Override
     public void updateEntity() {
@@ -25,13 +26,19 @@ public class TileEntityRedstoneClock extends TileEntity {
         if (powered) {
             outputOn = false;
             timer = 20;
+            pulseTicksRemaining = 0;
         } else if (outputOn) {
-            outputOn = false;
-            timer = 19;
+            if (pulseTicksRemaining > 0) {
+                pulseTicksRemaining--;
+            } else {
+                outputOn = false;
+                timer = 18;
+            }
         } else if (timer > 0) {
             timer--;
             if (timer == 0) {
                 outputOn = true;
+                pulseTicksRemaining = 1;
             }
         }
 
