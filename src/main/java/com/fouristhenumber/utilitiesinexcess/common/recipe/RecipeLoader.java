@@ -2192,7 +2192,18 @@ public class RecipeLoader {
     }
 
     private static void loadNinaRecipes() {
-        GameRegistry.addRecipe(new ShapedOreRecipe(nina(0), "III", "ICI", "III", 'I', "ingotIron", 'C', Blocks.chest));
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                nina(0),
+                "RIR",
+                "ICI",
+                "RIR",
+                'I',
+                "ingotIron",
+                'R',
+                "dustRedstone",
+                'C',
+                Blocks.chest));
         // Mk II adds voiding: Trash Can
         Object trash = ModBlocks.TRASH_CAN_ITEM.isEnabled() ? ModBlocks.TRASH_CAN_ITEM.newItemStack(1, 0)
             : new ItemStack(Items.ender_pearl);

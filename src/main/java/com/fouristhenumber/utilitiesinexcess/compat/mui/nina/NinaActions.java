@@ -1,6 +1,7 @@
 package com.fouristhenumber.utilitiesinexcess.compat.mui.nina;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketBuffer;
 
@@ -68,7 +69,9 @@ public class NinaActions extends SyncHandler<NinaActions> {
             // Shift-click: up to one stack into the inventory
             if (type == null) return;
             ItemStack moving = type.copy();
-            moving.stackSize = Math.min(NinaStorage.getCount(nina, slot), type.getMaxStackSize());
+            // Only what fits: in creative a full inventory deletes the stack and reports success
+            moving.stackSize = Math.min(NinaStorage.getCount(nina, slot), roomFor(player.inventory, moving));
+            if (moving.stackSize <= 0) return;
             int before = moving.stackSize;
             player.inventory.addItemStackToInventory(moving);
             int moved = before - moving.stackSize;
@@ -87,5 +90,18 @@ public class NinaActions extends SyncHandler<NinaActions> {
             int max = type.getMaxStackSize();
             getSyncManager().setCursorItem(NinaStorage.extract(nina, slot, button == 0 ? max : (max + 1) / 2));
         }
+    }
+
+    /** How many of stack fit in the main inventory, at most one stack. */
+    private static int roomFor(InventoryPlayer inventory, ItemStack stack) {
+        int max = Math.min(stack.getMaxStackSize(), inventory.getInventoryStackLimit());
+        int room = 0;
+        for (ItemStack s : inventory.mainInventory) {
+            if (s == null) room += max;
+            else if (s.isItemEqual(stack) && ItemStack.areItemStackTagsEqual(s, stack))
+                room += Math.max(0, max - s.stackSize);
+            if (room >= max) return max;
+        }
+        return room;
     }
 }

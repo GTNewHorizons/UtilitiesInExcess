@@ -125,13 +125,16 @@ public final class NinaStorage {
         return out;
     }
 
-    /** The slot placing uses: the selected one, or the first with blocks. -1 if empty. */
+    /**
+     * The slot placing uses: the selected one, or the first with blocks. -1 if empty. Skips blocks that no longer
+     * exist.
+     */
     public static int getSelected(ItemStack nina) {
         int slots = getSlotCount(nina);
         int chosen = root(nina, false).getInteger("Sel");
-        if (chosen >= 0 && chosen < slots && getCount(nina, chosen) > 0) return chosen;
+        if (chosen >= 0 && chosen < slots && getType(nina, chosen) != null) return chosen;
         for (int i = 0; i < slots; i++) {
-            if (getCount(nina, i) > 0) return i;
+            if (getType(nina, i) != null) return i;
         }
         return -1;
     }
@@ -147,7 +150,7 @@ public final class NinaStorage {
         if (current < 0) return;
         for (int step = 1; step < slots; step++) {
             int next = Math.floorMod(current + step * direction, slots);
-            if (getCount(nina, next) > 0) {
+            if (getType(nina, next) != null) {
                 setSelected(nina, next);
                 return;
             }

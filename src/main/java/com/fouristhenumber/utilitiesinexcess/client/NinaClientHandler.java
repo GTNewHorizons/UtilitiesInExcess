@@ -119,16 +119,34 @@ public class NinaClientHandler {
 
     @SubscribeEvent
     public void onKey(InputEvent.KeyInputEvent event) {
+        handleKeys();
+    }
+
+    @SubscribeEvent
+    public void onMouseInput(InputEvent.MouseInputEvent event) {
+        handleKeys(); // keys bound to mouse buttons
+    }
+
+    private void handleKeys() {
+        // Always use up the presses, so ones made while holding something else don't fire later
+        boolean hud = pressed(keyHud), open = pressed(keyOpen);
+        boolean next = pressed(keyNext), previous = pressed(keyPrevious);
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.currentScreen != null || mc.thePlayer == null) return;
 
-        if (keyHud.isPressed()) showHud = !showHud;
-        if (keyOpen.isPressed()) openFirst(mc);
+        if (hud) showHud = !showHud;
+        if (open) openFirst(mc);
 
         ItemStack held = heldNina(mc.thePlayer);
         if (held == null) return;
-        if (keyNext.isPressed()) cycle(mc, held, 1);
-        if (keyPrevious.isPressed()) cycle(mc, held, -1);
+        if (next) cycle(mc, held, 1);
+        if (previous) cycle(mc, held, -1);
+    }
+
+    private static boolean pressed(KeyBinding key) {
+        boolean pressed = false;
+        while (key.isPressed()) pressed = true;
+        return pressed;
     }
 
     /** Opens the held N.I.N.A., else the first one in the inventory. */

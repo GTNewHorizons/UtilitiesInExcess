@@ -9,6 +9,7 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemSlab;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.EnumChatFormatting;
@@ -122,7 +123,8 @@ public class ItemNina extends Item implements IGuiHolder<PlayerInventoryGuiData>
         int[] target = placementTarget(world, x, y, z, side);
 
         // Vanilla lets you place a block inside yourself
-        if (wouldPlaceInsidePlayer(placing, player, world, target)) return true;
+        if (!mergesSlab(placing, world, x, y, z, side, target)
+            && wouldPlaceInsidePlayer(placing, player, world, target)) return true;
 
         if (placing.getItem()
             .onItemUse(placing, player, world, x, y, z, side, hitX, hitY, hitZ) && placing.stackSize <= 0) {
@@ -159,6 +161,17 @@ public class ItemNina extends Item implements IGuiHolder<PlayerInventoryGuiData>
         AxisAlignedBB box = block.getCollisionBoundingBoxFromPool(world, at[0], at[1], at[2]);
         // No collision box: can't trap anyone
         return box != null && box.intersectsWith(player.boundingBox);
+    }
+
+    /** A slab merging into a slab: ItemSlab checks for the player itself. */
+    private static boolean mergesSlab(ItemStack placing, World world, int x, int y, int z, int side, int[] target) {
+        if (!(placing.getItem() instanceof ItemSlab)) return false;
+        Block slab = Block.getBlockFromItem(placing.getItem());
+        if (world.getBlock(target[0], target[1], target[2]) == slab) return true;
+        int meta = world.getBlockMetadata(x, y, z);
+        boolean top = (meta & 8) != 0;
+        return world.getBlock(x, y, z) == slab && (meta & 7) == placing.getItemDamage()
+            && (side == 1 && !top || side == 0 && top);
     }
 
     /** Mk I: a puff of steam and a hiss when placing. */
@@ -278,6 +291,10 @@ public class ItemNina extends Item implements IGuiHolder<PlayerInventoryGuiData>
             if (player.worldObj.isRemote) return;
             ItemStack picked = event.item.getEntityItem();
             if (picked == null || picked.stackSize <= 0 || !NinaStorage.canStore(picked)) return;
+            // Reserved for another player (vanilla checks this after the event)
+            String owner = event.item.func_145798_i();
+            if (owner != null && event.item.lifespan - event.item.age > 200
+                && !owner.equals(player.getCommandSenderName())) return;
 
             boolean changed = false;
             ItemStack[] inventory = player.inventory.mainInventory;
