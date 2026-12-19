@@ -43,6 +43,7 @@ public class TileEntitySpike extends TileEntity {
             (WorldServer) worldObj,
             new GameProfile(UUID.nameUUIDFromBytes("UIE_Spike".getBytes()), "[UIE Spike]"));
 
+        fakePlayer.setLocationAndAngles(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, 0.0F, 0.0F);
         fakePlayer.setCurrentItemOrArmor(0, fakeWeapon.copy());
 
         Multimap<String, AttributeModifier> modifiers = fakeWeapon.getAttributeModifiers();
