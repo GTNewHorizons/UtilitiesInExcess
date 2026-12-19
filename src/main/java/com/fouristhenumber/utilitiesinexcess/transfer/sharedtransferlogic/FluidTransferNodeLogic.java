@@ -13,6 +13,7 @@ import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidHandler;
 
+import com.fouristhenumber.utilitiesinexcess.config.transfer.TransferConfig;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.FluidWalker;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.stepper.BFSStepper;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.stepper.DFSStepper;
@@ -45,7 +46,7 @@ public class FluidTransferNodeLogic extends BaseFluidTransferNodeLogic {
 
         int actionsThisTick = actionsThisTick();
         for (int i = 0; i < actionsThisTick; i++) {
-            if (worldInteraction != 0) {
+            if (TransferConfig.INSTANCE.WorldInteractionInfiniteWater && worldInteraction != 0) {
                 importFluidsFromWorld();
             } else {
                 updateSourceTank();
