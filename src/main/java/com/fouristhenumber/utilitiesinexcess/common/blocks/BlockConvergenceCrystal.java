@@ -50,7 +50,13 @@ public class BlockConvergenceCrystal extends Block {
     public int onBlockPlaced(World worldIn, int x, int y, int z, int side, float subX, float subY, float subZ,
         int meta) {
         if (!worldIn.isRemote) {
-            Set<BlockPos> positions = scanForBlock(worldIn, x, y, z, 9, ModBlocks.ENDER_LOCUS.get());
+            Set<BlockPos> positions = scanForBlock(
+                worldIn,
+                x,
+                y,
+                z,
+                TileEntityEnderLocus.CRYSTAL_RANGE,
+                ModBlocks.ENDER_LOCUS.get());
             for (BlockPos pos : positions) {
                 TileEntityEnderLocus enderLocus = (TileEntityEnderLocus) worldIn.getTileEntity(pos.x, pos.y, pos.z);
                 enderLocus.addCrystal();
@@ -63,7 +69,13 @@ public class BlockConvergenceCrystal extends Block {
     @Override
     public void onBlockPreDestroy(World worldIn, int x, int y, int z, int meta) {
         if (!worldIn.isRemote) {
-            Set<BlockPos> positions = scanForBlock(worldIn, x, y, z, 9, ModBlocks.ENDER_LOCUS.get());
+            Set<BlockPos> positions = scanForBlock(
+                worldIn,
+                x,
+                y,
+                z,
+                TileEntityEnderLocus.CRYSTAL_RANGE,
+                ModBlocks.ENDER_LOCUS.get());
             for (BlockPos pos : positions) {
                 TileEntityEnderLocus enderLocus = (TileEntityEnderLocus) worldIn.getTileEntity(pos.x, pos.y, pos.z);
                 enderLocus.removeCrystal();

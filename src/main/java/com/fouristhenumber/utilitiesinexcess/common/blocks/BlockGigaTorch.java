@@ -21,6 +21,7 @@ import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityGigaT
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -91,8 +92,9 @@ public class BlockGigaTorch extends BlockContainer {
         @Override
         public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean bool) {
             tooltip.add(
-                StatCollector
-                    .translateToLocalFormatted("uie.desc.tile.giga_torch.0", BlockConfig.gigaTorch.gigaTorchRange));
+                StatCollector.translateToLocalFormatted(
+                    "uie.desc.tile.giga_torch.0",
+                    NumberFormatUtil.formatNumber(BlockConfig.gigaTorch.gigaTorchRange)));
         }
     }
 

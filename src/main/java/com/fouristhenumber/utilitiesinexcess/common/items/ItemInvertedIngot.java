@@ -1,6 +1,6 @@
 package com.fouristhenumber.utilitiesinexcess.common.items;
 
-import static com.fouristhenumber.utilitiesinexcess.utils.UIEUtils.formatNumber;
+import static com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil.formatNumber;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -118,7 +118,7 @@ public class ItemInvertedIngot extends Item implements ITranslucentItem {
                         tooltip.add(
                             StatCollector.translateToLocalFormatted(
                                 "uie.desc.item.inverted_ingot.2",
-                                InversionConfig.INSTANCE.invertedIngotImplosionTimer / 20));
+                                formatNumber(InversionConfig.INSTANCE.invertedIngotImplosionTimer / 20D)));
                     }
                     tooltip.add(StatCollector.translateToLocal("uie.desc.item.inverted_ingot.3"));
                     tooltip.add(StatCollector.translateToLocal("uie.desc.item.inverted_ingot.4"));

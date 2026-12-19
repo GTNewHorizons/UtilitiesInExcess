@@ -149,8 +149,7 @@ public abstract class BaseItemTransferNodeLogic extends BaseNodeLogic implements
 
     @Override
     public ModularPanel buildUI(PosGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        StringSyncValue searchLocationSyncer = new StringSyncValue(
-            () -> "Search Location: " + walker.getLocationString());
+        StringSyncValue searchLocationSyncer = new StringSyncValue(() -> walker.getLocationString());
         SlotGroup bufferSlotGroup = new SlotGroup("transfer_node_buffer", 1);
         IItemHandler bufferItemHandler = new InvWrapper(this);
 

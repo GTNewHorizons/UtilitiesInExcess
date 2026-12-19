@@ -16,6 +16,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntitySoundMuffler;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 public class BlockSoundMuffler extends BlockContainer {
 
@@ -56,13 +57,14 @@ public class BlockSoundMuffler extends BlockContainer {
 
         @Override
         public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean bool) {
-            String formatted = StatCollector
-                .translateToLocalFormatted("uie.desc.tile.sound_muffler.range", BlockConfig.mufflers.soundMufflerRange);
+            String formatted = StatCollector.translateToLocalFormatted(
+                "uie.desc.tile.sound_muffler.range",
+                NumberFormatUtil.formatNumber(BlockConfig.mufflers.soundMufflerRange));
             tooltip.add(formatted);
             tooltip.add(
                 StatCollector.translateToLocalFormatted(
                     "uie.desc.tile.sound_muffler.volume",
-                    BlockConfig.mufflers.soundMufflerReduction));
+                    NumberFormatUtil.formatNumber(BlockConfig.mufflers.soundMufflerReduction)));
         }
     }
 

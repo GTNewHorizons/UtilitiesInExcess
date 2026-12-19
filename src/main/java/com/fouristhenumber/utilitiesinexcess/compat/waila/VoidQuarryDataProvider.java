@@ -6,10 +6,12 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityVoidMarker;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityVoidQuarry;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import mcp.mobius.waila.api.IWailaConfigHandler;
 import mcp.mobius.waila.api.IWailaDataAccessor;
@@ -31,15 +33,13 @@ public class VoidQuarryDataProvider implements IWailaDataProvider {
                     "waila.uie.progress",
                     String.valueOf(nbt.getLong("brokenBlocks")),
                     String.valueOf(nbt.getLong("estBlocks")),
-                    // Can't pass the time format string via the localization system since it seems to remove the
-                    // leading zero formatting
                     LangUtil.instance.translate(
                         "uie.waila.timeleft.state",
-                        String.format(
-                            "%02d:%02d:%02d",
-                            estimatedSecondsLeft / 3600,
-                            (estimatedSecondsLeft % 3600) / 60,
-                            (estimatedSecondsLeft % 60)))));
+                        StatCollector.translateToLocalFormatted(
+                            "uie.common.time.hms",
+                            NumberFormatUtil.formatNumber(estimatedSecondsLeft / 3600),
+                            NumberFormatUtil.formatNumber((estimatedSecondsLeft % 3600) / 60),
+                            NumberFormatUtil.formatNumber(estimatedSecondsLeft % 60)))));
 
             TileEntityVoidQuarry.QuarryWorkState state = TileEntityVoidQuarry.QuarryWorkState
                 .valueOf(nbt.getString("state"));

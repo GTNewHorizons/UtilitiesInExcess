@@ -9,9 +9,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.StatCollector;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ChestGenHooks;
@@ -73,24 +71,13 @@ public class ItemInversionSigilInactive extends Item {
         boolean grassOk = countNearbyGrass(world, x, y, z);
         boolean moonOk = world.canBlockSeeTheSky(x, y, z);
 
-        player
-            .addChatMessage(new ChatComponentText(StatCollector.translateToLocal("uie.chat.inversion_ritual.header")));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.header"));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.time", timeOk ? "✓" : "✗"));
         player.addChatMessage(
-            new ChatComponentText(
-                StatCollector.translateToLocalFormatted("uie.chat.inversion_ritual.time", (timeOk ? "✓" : "✗"))));
-        player.addChatMessage(
-            new ChatComponentText(
-                StatCollector
-                    .translateToLocalFormatted("uie.chat.inversion_ritual.redstone", (redstoneRingOk ? "✓" : "✗"))));
-        player.addChatMessage(
-            new ChatComponentText(
-                StatCollector.translateToLocalFormatted("uie.chat.inversion_ritual.grass", (grassOk ? "✓" : "✗"))));
-        player.addChatMessage(
-            new ChatComponentText(
-                StatCollector.translateToLocalFormatted("uie.chat.inversion_ritual.darkness", (darkOk ? "✓" : "✗"))));
-        player.addChatMessage(
-            new ChatComponentText(
-                StatCollector.translateToLocalFormatted("uie.chat.inversion_ritual.moon", (moonOk ? "✓" : "✗"))));
+            new ChatComponentTranslation("uie.chat.inversion_ritual.redstone", redstoneRingOk ? "✓" : "✗"));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.grass", grassOk ? "✓" : "✗"));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.darkness", darkOk ? "✓" : "✗"));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.moon", moonOk ? "✓" : "✗"));
 
         return true;
     }

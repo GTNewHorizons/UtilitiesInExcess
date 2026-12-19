@@ -22,6 +22,9 @@ import tconstruct.weaponry.weapons.ShortBow;
 
 public class TinkersCompat {
 
+    /** Modifiers a tool made only of magical wood parts gets, instead of one per part. */
+    public static final int FULL_MAGIC_WOOD_MODIFIERS = 8;
+
     public static void init() {
         MinecraftForge.EVENT_BUS.register(new Events());
 
@@ -64,7 +67,7 @@ public class TinkersCompat {
                 }
             }
             if (allMagicWood) {
-                toolTag.setInteger("Modifiers", toolTag.getInteger("Modifiers") + 8);
+                toolTag.setInteger("Modifiers", toolTag.getInteger("Modifiers") + FULL_MAGIC_WOOD_MODIFIERS);
                 toolTag.setBoolean("MagicallyModifiable", true);
             } else {
                 toolTag.setInteger("Modifiers", toolTag.getInteger("Modifiers") + bonusMods);

@@ -13,6 +13,7 @@ import com.cleanroommc.modularui.widgets.slot.ModularSlot;
 import com.cleanroommc.modularui.widgets.slot.SlotGroup;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityFilingCabinet;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 public class CabinetUpgradeTab {
 
@@ -40,8 +41,8 @@ public class CabinetUpgradeTab {
                 tt -> tt.addLine(
                     StatCollector.translateToLocalFormatted(
                         "uie.gui.tooltip.cabinet.upgrades",
-                        tile.getNumberOfUpgrades(),
-                        BlockConfig.filingCabinets.upgradeCountMax)));
+                        NumberFormatUtil.formatNumber(tile.getNumberOfUpgrades()),
+                        NumberFormatUtil.formatNumber(BlockConfig.filingCabinets.upgradeCountMax))));
 
         int expandedWidth = TAB_SIZE + GAP + SLOT_SIZE + 5;
 

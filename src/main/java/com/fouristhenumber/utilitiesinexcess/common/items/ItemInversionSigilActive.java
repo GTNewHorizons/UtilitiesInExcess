@@ -43,7 +43,9 @@ import com.fouristhenumber.utilitiesinexcess.ModItems;
 import com.fouristhenumber.utilitiesinexcess.common.entities.EntitySiegeProperty;
 import com.fouristhenumber.utilitiesinexcess.config.items.InversionConfig;
 import com.fouristhenumber.utilitiesinexcess.utils.ItemStackBaseCompare;
+import com.gtnewhorizon.gtnhlib.chat.customcomponents.ChatComponentNumber;
 import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.common.eventhandler.Event;
@@ -551,17 +553,17 @@ public class ItemInversionSigilActive extends Item {
                     player.addChatMessage(
                         new ChatComponentTranslation(
                             "uie.chat.pseudo_reversion_ritual.threequarters",
-                            source.siegeMobsKilled));
+                            new ChatComponentNumber(source.siegeMobsKilled)));
                 } else if (source.siegeMobsKilled == (InversionConfig.INSTANCE.siegeRequiredMobsKill) / 2) {
                     player.addChatMessage(
                         new ChatComponentTranslation(
                             "uie.chat.pseudo_reversion_ritual.twoquarters",
-                            source.siegeMobsKilled));
+                            new ChatComponentNumber(source.siegeMobsKilled)));
                 } else if (source.siegeMobsKilled == (InversionConfig.INSTANCE.siegeRequiredMobsKill) / 4) {
                     player.addChatMessage(
                         new ChatComponentTranslation(
                             "uie.chat.pseudo_reversion_ritual.onequarter",
-                            source.siegeMobsKilled));
+                            new ChatComponentNumber(source.siegeMobsKilled)));
                 }
                 return;
             }
@@ -640,7 +642,7 @@ public class ItemInversionSigilActive extends Item {
             tt.add(
                 StatCollector.translateToLocalFormatted(
                     "uie.desc.item.inversion_sigil_active.uses",
-                    tag.getInteger(DURABILITY_NBT_KEY)));
+                    NumberFormatUtil.formatNumber(tag.getInteger(DURABILITY_NBT_KEY))));
         }
         super.addInformation(stack, player, tt, p_77624_4_);
     }

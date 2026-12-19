@@ -16,8 +16,8 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S2APacketParticles;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ChatComponentText;
-import net.minecraft.util.StatCollector;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.IChatComponent;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.world.WorldEvent;
 
@@ -31,6 +31,7 @@ import com.fouristhenumber.utilitiesinexcess.config.blocks.VoidQuarryConfig;
 import com.fouristhenumber.utilitiesinexcess.utils.DirectionUtil;
 import com.fouristhenumber.utilitiesinexcess.utils.Tuple;
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+import com.gtnewhorizon.gtnhlib.chat.customcomponents.ChatComponentNumber;
 import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -176,12 +177,11 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
         }
 
         if (player != null) player.addChatComponentMessage(
-            new ChatComponentText(
-                String.format(
-                    StatCollector.translateToLocal("uie.gui.text.quarry.scanmessage.5"),
-                    lastVisited.current.xCoord,
-                    lastVisited.current.yCoord,
-                    lastVisited.current.zCoord)));
+            new ChatComponentTranslation(
+                "uie.gui.text.quarry.scanmessage.5",
+                lastVisited.current.xCoord,
+                lastVisited.current.yCoord,
+                lastVisited.current.zCoord));
 
         // Spawn particles to show where the chain broke
         for (Object obj : worldObj.playerEntities) {
@@ -415,12 +415,13 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
         alignedMarkers.clear();
     }
 
-    public String getMode() {
+    public IChatComponent getMode() {
         return switch (operationMode) {
-            case DEFAULT -> StatCollector.translateToLocal("uie.gui.text.quarry.marker_mode.1.2");
-            case SINGLE -> String
-                .format(StatCollector.translateToLocal("uie.gui.text.quarry.marker_mode.2.2"), this.cuboidSize);
-            case ARBITRARY_LOOP -> StatCollector.translateToLocal("uie.gui.text.quarry.marker_mode.3.2");
+            case DEFAULT -> new ChatComponentTranslation("uie.gui.text.quarry.marker_mode.1.2");
+            case SINGLE -> new ChatComponentTranslation(
+                "uie.gui.text.quarry.marker_mode.2.2",
+                new ChatComponentNumber(this.cuboidSize));
+            case ARBITRARY_LOOP -> new ChatComponentTranslation("uie.gui.text.quarry.marker_mode.3.2");
         };
     }
 

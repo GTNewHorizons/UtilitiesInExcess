@@ -14,7 +14,9 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityCollector;
+import com.gtnewhorizon.gtnhlib.chat.customcomponents.ChatComponentNumber;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
@@ -64,8 +66,8 @@ public class BlockCollector extends BlockContainer implements IWailaDataProvider
         }
 
         collector.incrementSize(player);
-        if (!worldIn.isRemote)
-            player.addChatMessage(new ChatComponentTranslation("uie.chat.collector.range", collector.getRange()));
+        if (!worldIn.isRemote) player.addChatMessage(
+            new ChatComponentTranslation("uie.chat.collector.range", new ChatComponentNumber(collector.getRange())));
         collector.showBorderFor(40);
         worldIn.markBlockForUpdate(x, y, z);
         return true;
@@ -78,7 +80,7 @@ public class BlockCollector extends BlockContainer implements IWailaDataProvider
         currentTip.add(
             StatCollector.translateToLocalFormatted(
                 "uie.chat.collector.range",
-                Float.toString(
+                NumberFormatUtil.formatNumber(
                     accessor.getNBTData()
                         .getFloat("range"))));
         return currentTip;
