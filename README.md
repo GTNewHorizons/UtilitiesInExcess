@@ -1,4 +1,4 @@
-# Utilities In Excess<img src="img/logo_4x.png" align="right" alt="The Utilities in Excess logo">
+# Utilities in Excess<img src="img/logo_4x.png" align="right" alt="The Utilities in Excess logo">
 
 An open source, cleanroom recreation of [Extra Utilities](https://www.curseforge.com/minecraft/mc-mods/extra-utilities)
 for 1.7.10. Written entirely without viewing or reproducing the Extra Utilities source.
@@ -9,7 +9,7 @@ for 1.7.10. Written entirely without viewing or reproducing the Extra Utilities 
 - Replacements for integration features like Tinkers Construct parts.
 - Better QoL: Empty fluid containers into a fluid trash can from hand! Blocks and items that simply work more smoothly.
 - More mod integration: Spikes that work with modded enchantments, gloves that can be worn as a bauble,
-[Backhand](https://github.com/GTNewHorizons/Backhand) support for Architect's Wands, and much more!
+[Backhand](https://github.com/GTNewHorizons/Backhand) support for Builder's Wands, and much more!
 - New features: UiE contains a small number of new and expanded features, like the Radically Reduced Chest that holds
 only a single item and dozens of new cosmetic options for the Heavenly Ring.
 - Less bugs (we hope): Extra Utilities was left in a state where many of its features were completely broken. UiE has
@@ -26,7 +26,7 @@ Utilities in Excess features a full suite of [Postea](https://github.com/GTNewHo
 converting worlds with Extra Utilities blocks and items. These remappings happen seamlessly without any input necessary.
 
 World conversion will happen automatically if Postea is installed, the config **#enableWorldConversion** is enabled
-(on by default), and Extra Utilities is *not* installed.
+(off by default), and Extra Utilities is *not* installed.
 
 Tinkers Construct conversion works by simply using the same material ids as Extra Utilities. If you want to run UiE and
 ExU at the same time, you must change the configs **#bedrockiumTinkersID**, **#invertedTinkersID**,
@@ -67,7 +67,7 @@ A special thanks to the 1.0 contributors, without which this project could have 
 <img src="img/drum.png" alt="Drum"> &nbsp; <img src="img/trash_can_item.png" alt="Trash Can"> &nbsp; EmeraldsEmerald <br>
 
 ### Programmers
-- jurrejelle (Redstone Clock, Drums, Cursed Earth, Trash Cans, Architect's Wand)
+- jurrejelle (Redstone Clock, Drums, Cursed Earth, Trash Cans, Builder's Wand)
 - Caedis (Heavenly Ring, Ethereal Glass, Chandelier)
 - KydZombie (Magic Wood, Inverted Tools)
 - 0hwx (Watering Can, Filing Cabinet)
