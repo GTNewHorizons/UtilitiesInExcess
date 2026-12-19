@@ -7,6 +7,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
@@ -116,34 +117,50 @@ public class ItemGoldenBag extends Item
     }
 
     /**
-     * The bag's contents while its GUI is open. Every change gets written back to the bag's NBT.
+     * The bag's contents while its GUI is open. Every change gets written back to the bag's NBT, as its
+     * {@code Items} and {@code Size} tags. The rest of the bag's tag (an anvil name, lore, other mods' data) is
+     * left alone.
      * <p>
      * The bag can leave its slot while the GUI is still open (dropped, or the player died), and another bag can
-     * end up in that slot. On the server this only moves items while the slot holds a golden bag with exactly the
-     * NBT it last wrote. Otherwise items could be taken out here while the bag on the ground keeps them.
+     * end up in that slot. On the server this only moves items while the slot holds a golden bag whose contents
+     * are exactly what it last wrote. Otherwise items could be taken out here while the bag on the ground keeps
+     * them.
      */
     private static final class BagInventory extends ItemStackHandler {
 
+        private static final String ITEMS = "Items";
+        private static final String SIZE = "Size";
+
         private final PlayerInventoryGuiData data;
         private final boolean server;
-        private NBTTagCompound written;
+        private NBTBase writtenItems;
+        private NBTBase writtenSize;
 
         private BagInventory(PlayerInventoryGuiData data) {
             super(BAG_SIZE);
             this.data = data;
             this.server = !data.getPlayer().worldObj.isRemote;
             ItemStack bag = data.getUsedItemStack();
-            this.written = bag == null ? null : bag.getTagCompound();
-            if (server && written != null) deserializeNBT(written);
+            NBTTagCompound tag = bag == null ? null : bag.getTagCompound();
+            if (tag != null) {
+                writtenItems = tag.getTag(ITEMS);
+                writtenSize = tag.getTag(SIZE);
+                if (server) deserializeNBT(tag);
+            }
         }
 
         private boolean bagInPlace() {
             if (!server) return true;
             ItemStack bag = data.getUsedItemStack();
-            return data.getPlayer()
-                .isEntityAlive() && bag != null
-                && bag.getItem() instanceof ItemGoldenBag
-                && Objects.equals(bag.getTagCompound(), written);
+            if (bag == null || !(bag.getItem() instanceof ItemGoldenBag)
+                || !data.getPlayer()
+                    .isEntityAlive()) {
+                return false;
+            }
+            NBTTagCompound tag = bag.getTagCompound();
+            NBTBase items = tag == null ? null : tag.getTag(ITEMS);
+            NBTBase size = tag == null ? null : tag.getTag(SIZE);
+            return Objects.equals(items, writtenItems) && Objects.equals(size, writtenSize);
         }
 
         @Override
@@ -171,8 +188,13 @@ public class ItemGoldenBag extends Item
             if (!bagInPlace()) return;
             ItemStack bag = data.getUsedItemStack();
             if (bag == null) return;
-            written = serializeNBT();
-            bag.setTagCompound(written);
+            NBTTagCompound contents = serializeNBT();
+            writtenItems = contents.getTag(ITEMS);
+            writtenSize = contents.getTag(SIZE);
+            if (!bag.hasTagCompound()) bag.setTagCompound(new NBTTagCompound());
+            NBTTagCompound tag = bag.getTagCompound();
+            tag.setTag(ITEMS, writtenItems);
+            tag.setTag(SIZE, writtenSize);
         }
     }
 
