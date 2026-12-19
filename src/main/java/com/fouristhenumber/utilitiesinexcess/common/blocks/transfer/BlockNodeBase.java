@@ -265,14 +265,17 @@ public abstract class BlockNodeBase extends BlockTransferBase // implements IBlo
         return getType(metadata);
     }
 
-    @Override
-    public void breakBlock(World world, int x, int y, int z, Block block, int metadata) {
+    static void dropNodeInventory(World world, int x, int y, int z) {
         TileEntity te = world.getTileEntity(x, y, z);
 
         if (te instanceof TileEntityTransferNodeBase transferTE) {
             transferTE.dropInventoryContents();
         }
+    }
 
+    @Override
+    public void breakBlock(World world, int x, int y, int z, Block block, int metadata) {
+        dropNodeInventory(world, x, y, z);
         super.breakBlock(world, x, y, z, block, metadata);
     }
 }
