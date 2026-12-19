@@ -308,25 +308,25 @@ public class IMCForNEI {
         sendInfoPage("<utilitiesinexcess:transfer_pipe:7>", "uie.nei.infopage.energy_pipe.1");
         sendInfoPage("<utilitiesinexcess:transfer_pipe:8>", "uie.nei.infopage.energy_extraction_pipe.1");
 
-        sendInfoPage("<utilitiesinexcess:upgrade:0>", "uie.nei.infopage.upgrade_speed.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:1>", "uie.nei.infopage.upgrade_filter.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:0>", "uie.nei.infopage.upgrade_speed.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:1>", "uie.nei.infopage.upgrade_filter.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.1");
         if (TransferConfig.INSTANCE.WorldInteractionInfiniteWater)
-            sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.2");
+            sendInfoPage("<utilitiesinexcess:transfer_upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.2");
         if (TransferConfig.INSTANCE.WorldInteractionVacuumItems)
-            sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.3");
+            sendInfoPage("<utilitiesinexcess:transfer_upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.3");
         if (TransferConfig.INSTANCE.WorldInteractionCobblegen)
-            sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.4");
+            sendInfoPage("<utilitiesinexcess:transfer_upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.4");
         if (TransferConfig.INSTANCE.WorldInteractionAutocrafting)
-            sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.5");
-        sendInfoPage("<utilitiesinexcess:upgrade:3>", "uie.nei.infopage.upgrade_stack.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:4>", "uie.nei.infopage.upgrade_creative.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:5>", "uie.nei.infopage.upgrade_ender_transmitter.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:6>", "uie.nei.infopage.upgrade_ender_receiver.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:7>", "uie.nei.infopage.upgrade_search_depth.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:8>", "uie.nei.infopage.upgrade_search_breadth.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:9>", "uie.nei.infopage.upgrade_search_round_robin.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:10>", "uie.nei.infopage.upgrade_adv_filter.1");
+            sendInfoPage("<utilitiesinexcess:transfer_upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.5");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:3>", "uie.nei.infopage.upgrade_stack.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:4>", "uie.nei.infopage.upgrade_creative.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:5>", "uie.nei.infopage.upgrade_ender_transmitter.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:6>", "uie.nei.infopage.upgrade_ender_receiver.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:7>", "uie.nei.infopage.upgrade_search_depth.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:8>", "uie.nei.infopage.upgrade_search_breadth.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:9>", "uie.nei.infopage.upgrade_search_round_robin.1");
+        sendInfoPage("<utilitiesinexcess:transfer_upgrade:10>", "uie.nei.infopage.upgrade_adv_filter.1");
     }
 
     private static void sendInfoPage(String filter, String page) {
