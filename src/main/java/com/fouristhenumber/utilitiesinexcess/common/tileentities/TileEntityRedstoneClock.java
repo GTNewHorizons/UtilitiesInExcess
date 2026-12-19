@@ -7,31 +7,43 @@ public class TileEntityRedstoneClock extends TileEntity {
 
     private boolean powered = false;
     private boolean outputOn = false;
+    private boolean initialized = false;
     private int timer = 20;
 
     @Override
     public void updateEntity() {
         if (worldObj.isRemote) return;
 
+        if (!initialized) {
+            initialized = true;
+            powered = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord);
+            if (powered) timer = 20;
+        }
+
         boolean prevOutput = outputOn;
 
-        outputOn = false;
-        // Clock does not deactivate during the period where it emits redstone, in order to prevent the clock
-        // from disabling itself.
-        timer--;
-        if (timer <= 1) {
-            outputOn = true;
-            if (timer <= 0) timer = 20;
-        } else if (powered) {
+        if (powered) {
+            outputOn = false;
             timer = 20;
+        } else if (outputOn) {
+            outputOn = false;
+            timer = 19;
+        } else if (timer > 0) {
+            timer--;
+            if (timer == 0) {
+                outputOn = true;
+            }
         }
 
         if (prevOutput != outputOn) updateBlockState();
-
     }
 
     public void onInputChanged() {
-        powered = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord);
+        boolean newPowered = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord);
+        if (newPowered != powered) {
+            powered = newPowered;
+            if (powered) timer = 20;
+        }
     }
 
     private void updateBlockState() {
