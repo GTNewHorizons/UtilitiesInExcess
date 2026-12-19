@@ -34,7 +34,7 @@ public class MixinTextureMap_ColoredBlocks {
         at = @At(value = "INVOKE", target = "Ljava/util/List;clear()V", remap = false, shift = At.Shift.AFTER))
     private void uie$loadColoredBlockTextures(IResourceManager manager, CallbackInfo ci) {
         if (basePath.equals("textures/blocks") && Loader.instance()
-            .getLoaderState() == LoaderState.AVAILABLE) {
+            .hasReachedState(LoaderState.AVAILABLE)) {
             BlockColored.initColoredBlocks(mapRegisteredSprites);
         }
     }
