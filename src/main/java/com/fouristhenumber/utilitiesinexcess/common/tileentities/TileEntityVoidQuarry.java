@@ -207,14 +207,17 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
 
     /**
      * Calculates the comparator output signal strength based on quarry progress.
-     * Will be 0 when stopped or no work done, 1-14 for progress, and 15 when finished.
+     * Will be 0 when stopped or no work done, 1-14 while in progress, and 15 when finished.
      */
     public int getComparatorOutput() {
+        if (state == QuarryWorkState.FINISHED) {
+            return 15;
+        }
         if (state == QuarryWorkState.STOPPED || estimatedTotalBlocks == 0 || brokenBlocksTotal == 0) {
             return 0;
         }
         double progress = (double) brokenBlocksTotal / (double) Math.max(estimatedTotalBlocks, brokenBlocksTotal);
-        return Math.max(0, (int) Math.floor(progress * 14.0 - 0.05)) + (state == QuarryWorkState.FINISHED ? 1 : 0);
+        return Math.clamp((int) Math.ceil(progress * 14.0), 1, 14);
     }
 
     /**
