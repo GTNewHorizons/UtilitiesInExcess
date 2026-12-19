@@ -6,6 +6,7 @@ import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockColored;
 import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.ColoredBlocksConfig;
 import com.fouristhenumber.utilitiesinexcess.config.items.InversionConfig;
+import com.fouristhenumber.utilitiesinexcess.config.transfer.TransferConfig;
 
 import cpw.mods.fml.common.event.FMLInterModComms;
 
@@ -310,10 +311,14 @@ public class IMCForNEI {
         sendInfoPage("<utilitiesinexcess:upgrade:0>", "uie.nei.infopage.upgrade_speed.1");
         sendInfoPage("<utilitiesinexcess:upgrade:1>", "uie.nei.infopage.upgrade_filter.1");
         sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.1");
-        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.2");
-        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.3");
-        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.4");
-        sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.5");
+        if (TransferConfig.INSTANCE.WorldInteractionInfiniteWater)
+            sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.2");
+        if (TransferConfig.INSTANCE.WorldInteractionVacuumItems)
+            sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.3");
+        if (TransferConfig.INSTANCE.WorldInteractionCobblegen)
+            sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.4");
+        if (TransferConfig.INSTANCE.WorldInteractionAutocrafting)
+            sendInfoPage("<utilitiesinexcess:upgrade:2>", "uie.nei.infopage.upgrade_world_interaction.5");
         sendInfoPage("<utilitiesinexcess:upgrade:3>", "uie.nei.infopage.upgrade_stack.1");
         sendInfoPage("<utilitiesinexcess:upgrade:4>", "uie.nei.infopage.upgrade_creative.1");
         sendInfoPage("<utilitiesinexcess:upgrade:5>", "uie.nei.infopage.upgrade_ender_transmitter.1");
