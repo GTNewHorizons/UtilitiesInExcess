@@ -75,12 +75,25 @@ public final class EnderLocusRegistry {
             }
         }
 
+        if (!isRecipeEnabled(output, inputArray)) return;
+
         EnderLocusRecipe enderLocusRecipe = new EnderLocusRecipe(inputArray, output);
         this.recipes.add(enderLocusRecipe);
     }
 
     public void addRecipe(EnderLocusRecipe recipe) {
+        if (recipe == null || !isRecipeEnabled(recipe.getOutput(), recipe.getInputs())) return;
         this.recipes.add(recipe);
+    }
+
+    private static boolean isRecipeEnabled(ItemStack output, Object[] inputs) {
+        if (output == null || !DisableableItemStack.isEnabled(output)) return false;
+        if (inputs != null) {
+            for (Object input : inputs) {
+                if (input != null && !DisableableItemStack.isIngredientEnabled(input)) return false;
+            }
+        }
+        return true;
     }
 
     private void verifyPattern(String[] pattern) {

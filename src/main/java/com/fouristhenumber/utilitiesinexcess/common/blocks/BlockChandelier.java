@@ -32,7 +32,7 @@ public class BlockChandelier extends BlockContainer {
         setBlockName("chandelier");
         setHardness(0.1F);
         setResistance(0.1F);
-        setLightLevel(0.9375F); // 15 light level
+        setLightLevel(1.0F);
         setStepSound(soundTypeWood);
         setBlockBounds(0.125F, 0.125F, 0.125F, 0.875F, 1F, 0.875F);
     }

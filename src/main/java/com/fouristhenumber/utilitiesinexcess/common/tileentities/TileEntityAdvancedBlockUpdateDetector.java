@@ -5,6 +5,9 @@ import java.util.Objects;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -43,45 +46,38 @@ public class TileEntityAdvancedBlockUpdateDetector extends TileEntity {
                 continue;
             }
             ForgeDirection neighborDirection = ForgeDirection.getOrientation(i);
-            Block blockOnCurrentTick = worldObj.getBlock(
-                xCoord + neighborDirection.offsetX,
-                yCoord + neighborDirection.offsetY,
-                zCoord + neighborDirection.offsetZ);
-            int blockMetadataOnCurrentTick = worldObj.getBlockMetadata(
-                xCoord + neighborDirection.offsetX,
-                yCoord + neighborDirection.offsetY,
-                zCoord + neighborDirection.offsetZ);
+            int neighborX = xCoord + neighborDirection.offsetX;
+            int neighborY = yCoord + neighborDirection.offsetY;
+            int neighborZ = zCoord + neighborDirection.offsetZ;
+            Block blockOnCurrentTick = worldObj.getBlock(neighborX, neighborY, neighborZ);
+            int blockMetadataOnCurrentTick = worldObj.getBlockMetadata(neighborX, neighborY, neighborZ);
+
             if (blockOnPreviousTick[i] == null) {
                 blockOnPreviousTick[i] = blockOnCurrentTick;
-            } else if (blockOnCurrentTick != blockOnPreviousTick[i] && !(blockOnCurrentTick == Blocks.redstone_wire)) {
+                blockMetadataOnPreviousTick[i] = blockMetadataOnCurrentTick;
+                tileEntityNBTCompoundOnPreviousTick[i] = readTileEntityNBT(neighborX, neighborY, neighborZ);
+                continue;
+            }
+
+            if (blockOnCurrentTick != blockOnPreviousTick[i] && !(blockOnCurrentTick == Blocks.redstone_wire)) {
                 sendRedstonePulse();
                 blockOnPreviousTick[i] = blockOnCurrentTick;
                 blockMetadataOnPreviousTick[i] = blockMetadataOnCurrentTick;
+                tileEntityNBTCompoundOnPreviousTick[i] = readTileEntityNBT(neighborX, neighborY, neighborZ);
                 break;
-            } else {
-                if (blockMetadataOnCurrentTick != blockMetadataOnPreviousTick[i]) {
-                    sendRedstonePulse();
-                    blockOnPreviousTick[i] = blockOnCurrentTick;
-                    blockMetadataOnPreviousTick[i] = blockMetadataOnCurrentTick;
-                    break;
-                }
-                blockMetadataOnPreviousTick[i] = blockMetadataOnCurrentTick;
             }
-            if (blockOnCurrentTick.hasTileEntity(blockMetadataOnPreviousTick[i])) {
-                if (!blockOnPreviousTick[i].hasTileEntity(blockMetadataOnPreviousTick[i])) {
-                    sendRedstonePulse();
-                    blockOnPreviousTick[i] = blockOnCurrentTick;
-                    break;
-                }
-                NBTTagCompound tileEntityNBTCompoundOnCurrentTick = new NBTTagCompound();
-                worldObj
-                    .getTileEntity(
-                        xCoord + neighborDirection.offsetX,
-                        yCoord + neighborDirection.offsetY,
-                        zCoord + neighborDirection.offsetZ)
-                    .writeToNBT(tileEntityNBTCompoundOnCurrentTick);
+
+            if (blockMetadataOnCurrentTick != blockMetadataOnPreviousTick[i]) {
+                sendRedstonePulse();
+                blockOnPreviousTick[i] = blockOnCurrentTick;
+                blockMetadataOnPreviousTick[i] = blockMetadataOnCurrentTick;
+                tileEntityNBTCompoundOnPreviousTick[i] = readTileEntityNBT(neighborX, neighborY, neighborZ);
+                break;
+            }
+
+            if (blockOnCurrentTick.hasTileEntity(blockMetadataOnCurrentTick)) {
+                NBTTagCompound tileEntityNBTCompoundOnCurrentTick = readTileEntityNBT(neighborX, neighborY, neighborZ);
                 if (tileEntityNBTCompoundOnPreviousTick[i] == null) {
-                    blockOnPreviousTick[i] = blockOnCurrentTick;
                     tileEntityNBTCompoundOnPreviousTick[i] = tileEntityNBTCompoundOnCurrentTick;
                 } else
                     if (!Objects.equals(tileEntityNBTCompoundOnCurrentTick, tileEntityNBTCompoundOnPreviousTick[i])) {
@@ -90,10 +86,22 @@ public class TileEntityAdvancedBlockUpdateDetector extends TileEntity {
                         tileEntityNBTCompoundOnPreviousTick[i] = tileEntityNBTCompoundOnCurrentTick;
                         break;
                     }
-                tileEntityNBTCompoundOnPreviousTick[i] = tileEntityNBTCompoundOnCurrentTick;
+            } else {
+                tileEntityNBTCompoundOnPreviousTick[i] = null;
             }
+
             blockOnPreviousTick[i] = blockOnCurrentTick;
         }
+    }
+
+    private NBTTagCompound readTileEntityNBT(int x, int y, int z) {
+        TileEntity tileEntity = worldObj.getTileEntity(x, y, z);
+        if (tileEntity == null) {
+            return null;
+        }
+        NBTTagCompound compound = new NBTTagCompound();
+        tileEntity.writeToNBT(compound);
+        return compound;
     }
 
     private void updateBlockState() {
@@ -127,6 +135,18 @@ public class TileEntityAdvancedBlockUpdateDetector extends TileEntity {
         compound.setByte("faces", scannedFaces);
         compound.setBoolean("powered", isProvidingPower);
         compound.setInteger("pulse", pulseTimer);
+    }
+
+    @Override
+    public Packet getDescriptionPacket() {
+        NBTTagCompound tag = new NBTTagCompound();
+        writeToNBT(tag);
+        return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 1, tag);
+    }
+
+    @Override
+    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
+        readFromNBT(pkt.func_148857_g());
     }
 
     private void sendRedstonePulse() {

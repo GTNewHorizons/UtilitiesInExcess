@@ -14,7 +14,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class ExuWorldConversionWarning implements IWorldConversionWarning {
 
-    public static boolean show = false;
+    private static boolean show = false;
 
     @Override
     public boolean shouldShow() {
@@ -42,6 +42,10 @@ public class ExuWorldConversionWarning implements IWorldConversionWarning {
 
     public static boolean doWorldConversion() {
         return OtherConfig.enableWorldConversion && !Mods.ExtraUtilities.isLoaded() && Mods.Postea.isLoaded();
+    }
+
+    public static void reset() {
+        show = false;
     }
 
     public static void onMissingMapping(FMLMissingMappingsEvent event) {

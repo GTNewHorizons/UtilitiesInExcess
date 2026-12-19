@@ -33,7 +33,7 @@ public class BlockGigaTorch extends BlockContainer {
         super(Material.circuits);
         setBlockName("giga_torch");
         setHardness(1.2F);
-        setLightLevel(0.9375F); // 15 light level
+        setLightLevel(1.0F);
         setStepSound(soundTypeWood);
         this.setBlockBounds(0.375F, 0.0F, 0.375F, 0.625F, 0.75F, 0.625F);
     }

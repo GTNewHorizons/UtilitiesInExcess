@@ -24,6 +24,10 @@ public class PeacefulRecipe implements IRecipe {
         shapedPeacefulRecipes.add(delegate);
     }
 
+    public ShapedRecipes getDelegate() {
+        return delegate;
+    }
+
     @Override
     public ItemStack getRecipeOutput() {
         return delegate.getRecipeOutput();

@@ -11,6 +11,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.Facing;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -53,13 +54,29 @@ public class BlockDecorativeGlass extends BlockGlass {
     // Dark Glass has the blackout curtain effect
     @Override
     public int getLightOpacity(IBlockAccess world, int x, int y, int z) {
-        return world.getBlockMetadata(x, y, z) >= 10 ? 8 : super.getLightOpacity(world, x, y, z);
+        int meta = world.getBlockMetadata(x, y, z);
+        return meta == 10 || meta == 11 ? 8 : super.getLightOpacity(world, x, y, z);
     }
 
     // Glowing Glass
     @Override
     public int getLightValue(IBlockAccess world, int x, int y, int z) {
         return world.getBlockMetadata(x, y, z) == 7 ? 10 : super.getLightValue();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean shouldSideBeRendered(IBlockAccess world, int x, int y, int z, int side) {
+        Block block = world.getBlock(x, y, z);
+        if (block == this) {
+            int neighborMeta = world.getBlockMetadata(x, y, z);
+            int currentMeta = world.getBlockMetadata(
+                x - Facing.offsetsXForSide[side],
+                y - Facing.offsetsYForSide[side],
+                z - Facing.offsetsZForSide[side]);
+            return neighborMeta != currentMeta;
+        }
+        return super.shouldSideBeRendered(world, x, y, z, side);
     }
 
     @SideOnly(Side.CLIENT)

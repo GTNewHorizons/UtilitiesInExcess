@@ -32,4 +32,12 @@ public class SoundVolumeChecks {
     public boolean isInSoundMufflerRange(int dim, double x, double y, double z) {
         return volumeCheckSound.isInRange(dim, x, y, z);
     }
+
+    public void clearRainMufflers() {
+        volumeCheckRain.clear();
+    }
+
+    public void clearSoundMufflers() {
+        volumeCheckSound.clear();
+    }
 }
