@@ -1,21 +1,12 @@
 package com.fouristhenumber.utilitiesinexcess.common.recipe;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.FurnaceRecipes;
-import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.item.crafting.ShapedRecipes;
-import net.minecraft.item.crafting.ShapelessRecipes;
-import net.minecraftforge.oredict.ShapedOreRecipe;
-import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.ModItems;
@@ -88,49 +79,6 @@ public class DisableableItemStack {
             return false;
         }
         return isEnabled(ingredient);
-    }
-
-    public static void removeDisabledRecipes() {
-        List<IRecipe> recipes = CraftingManager.getInstance()
-            .getRecipeList();
-        recipes.removeIf(DisableableItemStack::recipeUsesDisabled);
-        PeacefulRecipe.shapedPeacefulRecipes.removeIf(DisableableItemStack::recipeUsesDisabled);
-
-        Map<ItemStack, ItemStack> smelting = FurnaceRecipes.smelting()
-            .getSmeltingList();
-        smelting.entrySet()
-            .removeIf(entry -> !isEnabled(entry.getKey()) || !isEnabled(entry.getValue()));
-    }
-
-    private static boolean recipeUsesDisabled(IRecipe recipe) {
-        if (recipe == null) return false;
-        if (recipe.getRecipeOutput() != null && !isEnabled(recipe.getRecipeOutput())) return true;
-        if (recipe instanceof PeacefulRecipe peaceful) return recipeUsesDisabled(peaceful.getDelegate());
-        if (recipe instanceof ShapedRecipes shaped) {
-            return hasDisabledStack(shaped.recipeItems == null ? null : Arrays.asList(shaped.recipeItems));
-        }
-        if (recipe instanceof ShapelessRecipes shapeless) return hasDisabledStack(shapeless.recipeItems);
-        if (recipe instanceof ShapedOreRecipe shapedOre) {
-            return hasDisabledIngredient(shapedOre.getInput() == null ? null : Arrays.asList(shapedOre.getInput()));
-        }
-        if (recipe instanceof ShapelessOreRecipe shapelessOre) return hasDisabledIngredient(shapelessOre.getInput());
-        return false;
-    }
-
-    private static boolean hasDisabledStack(Iterable<?> stacks) {
-        if (stacks == null) return false;
-        for (Object stack : stacks) {
-            if (stack instanceof ItemStack s && isDisabledStack(s)) return true;
-        }
-        return false;
-    }
-
-    private static boolean hasDisabledIngredient(Iterable<?> inputs) {
-        if (inputs == null) return false;
-        for (Object input : inputs) {
-            if (input != null && !isIngredientEnabled(input)) return true;
-        }
-        return false;
     }
 
     private static boolean isDisabledStack(ItemStack stack) {

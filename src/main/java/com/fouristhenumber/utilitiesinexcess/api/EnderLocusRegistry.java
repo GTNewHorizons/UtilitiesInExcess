@@ -86,10 +86,6 @@ public final class EnderLocusRegistry {
         this.recipes.add(recipe);
     }
 
-    public void removeDisabledRecipes() {
-        this.recipes.removeIf(recipe -> !isRecipeEnabled(recipe.getOutput(), recipe.getInputs()));
-    }
-
     private static boolean isRecipeEnabled(ItemStack output, Object[] inputs) {
         if (output == null || !DisableableItemStack.isEnabled(output)) return false;
         if (inputs != null) {

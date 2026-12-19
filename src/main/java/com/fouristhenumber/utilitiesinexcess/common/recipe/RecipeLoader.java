@@ -635,13 +635,6 @@ public class RecipeLoader {
             'w',
             new ItemStack(Blocks.wool, 1, OreDictionary.WILDCARD_VALUE));
 
-        removeDisabledRecipes();
-    }
-
-    public static void removeDisabledRecipes() {
-        DisableableItemStack.removeDisabledRecipes();
-        EnderLocusRegistry.instance()
-            .removeDisabledRecipes();
     }
 
     private static void loadGeneratorRecipes() {

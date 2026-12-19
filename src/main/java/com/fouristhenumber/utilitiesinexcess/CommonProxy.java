@@ -236,7 +236,6 @@ public class CommonProxy {
         if (ColoredBlocksConfig.INSTANCE.enableColoredBlocks) {
             BlockColored.initColoredBlocks(null);
         }
-        RecipeLoader.removeDisabledRecipes();
     }
 
     public void serverAboutToStart(FMLServerAboutToStartEvent event) {
