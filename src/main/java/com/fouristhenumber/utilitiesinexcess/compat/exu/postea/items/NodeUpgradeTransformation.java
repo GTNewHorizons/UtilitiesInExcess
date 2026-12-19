@@ -35,13 +35,13 @@ public class NodeUpgradeTransformation implements IItemStackTransformationHandle
                 mode += 1;
                 tag.removeTag("Inverted");
             }
-            if (tag.hasKey("FuzzyMeta")) {
-                mode += 2;
-                tag.removeTag("FuzzyMeta");
-            }
             if (tag.hasKey("FuzzyNBT")) {
-                mode += 4;
+                mode += 2;
                 tag.removeTag("FuzzyNBT");
+            }
+            if (tag.hasKey("FuzzyMeta")) {
+                mode += 4;
+                tag.removeTag("FuzzyMeta");
             }
             if (mode != 0) tag.setInteger("Mode", mode);
             if (meta == 1) {

@@ -2,7 +2,9 @@ package com.fouristhenumber.utilitiesinexcess.common.recipe;
 
 import java.util.ArrayList;
 
+import net.minecraft.block.Block;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
 
@@ -17,6 +19,7 @@ public class DisableableItemStack {
         if (!isEnabled(inputObject) || !isEnabled(outputObject)) return false;
         ItemStack input = getItem(inputObject);
         ItemStack output = getItem(outputObject);
+        if (input == null || output == null) return false;
 
         FurnaceRecipes.smelting()
             .func_151394_a(input, output, exp);
@@ -26,6 +29,7 @@ public class DisableableItemStack {
     public static boolean addShapedRecipe(Object outputObject, Object... params) {
         if (!isEnabled(outputObject)) return false;
         ItemStack output = getItem(outputObject);
+        if (output == null) return false;
         for (Object o : params) if (!isEnabled(o)) return false;
         GameRegistry.addShapedRecipe(output, parseParams(params));
         return true;
@@ -34,16 +38,71 @@ public class DisableableItemStack {
     public static boolean addShapelessRecipe(Object outputObject, Object... params) {
         if (!isEnabled(outputObject)) return false;
         ItemStack output = getItem(outputObject);
+        if (output == null) return false;
         for (Object o : params) if (!isEnabled(o)) return false;
         GameRegistry.addShapelessRecipe(output, parseParams(params));
         return true;
     }
 
     public static boolean isEnabled(Object disableable) {
+        if (disableable == null) return true;
         if (disableable instanceof ModItems mi) return mi.isEnabled();
         if (disableable instanceof ModBlocks mb) return mb.isEnabled();
-        if (disableable instanceof DisableableItemStack dstack) return isEnabled(dstack.disableable);
+        if (disableable instanceof DisableableItemStack dstack) {
+            return isEnabled(dstack.disableable) && isEnabled(dstack.theStack);
+        }
+        if (disableable instanceof ItemStack stack) return !isDisabledStack(stack);
+        if (disableable instanceof Item item) return !isDisabledItem(item);
+        if (disableable instanceof Block block) return !isDisabledBlock(block);
+        if (disableable instanceof Object[]inputs) {
+            for (Object input : inputs) if (!isEnabled(input)) return false;
+            return true;
+        }
+        if (disableable instanceof Iterable<?>inputs) {
+            for (Object input : inputs) if (!isEnabled(input)) return false;
+            return true;
+        }
         return true;
+    }
+
+    public static boolean isIngredientEnabled(Object ingredient) {
+        if (ingredient instanceof Object[]alternatives) {
+            for (Object alternative : alternatives) {
+                if (alternative != null && isIngredientEnabled(alternative)) return true;
+            }
+            return false;
+        }
+        if (ingredient instanceof Iterable<?>alternatives) {
+            for (Object alternative : alternatives) {
+                if (alternative != null && isIngredientEnabled(alternative)) return true;
+            }
+            return false;
+        }
+        return isEnabled(ingredient);
+    }
+
+    private static boolean isDisabledStack(ItemStack stack) {
+        if (stack == null) return false;
+        Item item = stack.getItem();
+        if (item == null) return true;
+        if (isDisabledItem(item)) return true;
+        return item instanceof ItemBlock && isDisabledBlock(Block.getBlockFromItem(item));
+    }
+
+    private static boolean isDisabledItem(Item item) {
+        if (item == null) return true;
+        for (ModItems modItem : ModItems.VALUES) {
+            if (!modItem.isEnabled() && modItem.get() == item) return true;
+        }
+        return false;
+    }
+
+    private static boolean isDisabledBlock(Block block) {
+        if (block == null) return false;
+        for (ModBlocks modBlock : ModBlocks.VALUES) {
+            if (!modBlock.isEnabled() && modBlock.get() == block) return true;
+        }
+        return false;
     }
 
     public static ItemStack getItem(Object disableable) {

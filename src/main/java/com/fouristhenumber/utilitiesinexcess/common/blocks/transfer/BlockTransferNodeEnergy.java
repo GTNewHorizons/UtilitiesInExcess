@@ -259,10 +259,16 @@ public class BlockTransferNodeEnergy extends BlockTransferBase {
     }
 
     @Override
+    public int damageDropped(int metadata) {
+        return metadata & 1;
+    }
+
+    @Override
     public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
         if (!world.isRemote) {
             WirelessNetworkManager.deregisterReceiver(world.provider.dimensionId, x, y, z);
             WirelessNetworkManager.deregisterTransmitter(world.provider.dimensionId, x, y, z);
+            BlockNodeBase.dropNodeInventory(world, x, y, z);
         }
 
         super.breakBlock(world, x, y, z, block, meta);

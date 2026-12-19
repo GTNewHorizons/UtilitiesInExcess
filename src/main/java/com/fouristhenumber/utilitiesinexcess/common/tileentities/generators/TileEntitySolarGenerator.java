@@ -40,6 +40,9 @@ public class TileEntitySolarGenerator extends TileEntityBaseGenerator {
         if (consumeFuel()) {
             energyStorage.receiveEnergy(currentRFPerTick * multiplier, false);
             dirty = true;
+        } else if (currentRFPerTick != 0) {
+            currentRFPerTick = 0;
+            dirty = true;
         }
 
         onBurnTick();

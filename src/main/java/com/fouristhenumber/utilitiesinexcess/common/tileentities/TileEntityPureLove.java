@@ -26,9 +26,9 @@ public class TileEntityPureLove extends TileEntity {
                 xCoord - range,
                 yCoord - range,
                 zCoord - range,
-                xCoord + range,
-                yCoord + range,
-                zCoord + range);
+                xCoord + range + 1,
+                yCoord + range + 1,
+                zCoord + range + 1);
             List<EntityAnimal> entityAnimals = worldObj
                 .selectEntitiesWithinAABB(EntityAnimal.class, boundingBox, selector);
             for (EntityAnimal animal : entityAnimals) {

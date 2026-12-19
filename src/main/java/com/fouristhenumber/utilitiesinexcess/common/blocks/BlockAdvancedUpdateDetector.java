@@ -71,12 +71,16 @@ public class BlockAdvancedUpdateDetector extends BlockContainer {
         }
         TileEntity tileEntity = world.getTileEntity(x, y, z);
         if (tileEntity instanceof TileEntityAdvancedBlockUpdateDetector tileABUD) {
-            tileABUD.toggleFace(side);
-            player.addChatMessage(
-                new ChatComponentTranslation(
-                    "uie.chat.advanced_block_update_detector.toggle",
-                    facings[side],
-                    tileABUD.getScanning(side)));
+            if (!world.isRemote) {
+                tileABUD.toggleFace(side);
+                player.addChatMessage(
+                    new ChatComponentTranslation(
+                        "uie.chat.advanced_block_update_detector.toggle",
+                        facings[side],
+                        tileABUD.getScanning(side)));
+                tileABUD.markDirty();
+                world.markBlockForUpdate(x, y, z);
+            }
             return true;
         }
         return false;

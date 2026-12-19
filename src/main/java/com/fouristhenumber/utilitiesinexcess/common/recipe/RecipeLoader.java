@@ -44,7 +44,6 @@ public class RecipeLoader {
         loadGlassRecipes();
         loadDecorativeBlocksRecipes();
         loadPeacefulRecipes();
-        loadColoredBlockRecipes();
         loadTransferRecipes();
         loadFilterVariantRecipes();
 
@@ -635,6 +634,7 @@ public class RecipeLoader {
             Items.stick,
             'w',
             new ItemStack(Blocks.wool, 1, OreDictionary.WILDCARD_VALUE));
+
     }
 
     private static void loadGeneratorRecipes() {

@@ -54,6 +54,7 @@ import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLServerStoppingEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -232,16 +233,19 @@ public class CommonProxy {
     }
 
     public void loadComplete(FMLLoadCompleteEvent event) {
-
         if (ColoredBlocksConfig.INSTANCE.enableColoredBlocks) {
             BlockColored.initColoredBlocks(null);
         }
+    }
 
+    public void serverAboutToStart(FMLServerAboutToStartEvent event) {
+        ExuWorldConversionWarning.reset();
     }
 
     public void serverStarting(FMLServerStartingEvent event) {}
 
     public void serverStopping(FMLServerStoppingEvent event) {
+        ExuWorldConversionWarning.reset();
         WirelessNetworkManager.reset();
     }
 

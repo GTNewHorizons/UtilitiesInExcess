@@ -10,6 +10,7 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.sound.PlaySoundEvent17;
+import net.minecraftforge.event.world.WorldEvent;
 
 import com.fouristhenumber.utilitiesinexcess.UtilitiesInExcess;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
@@ -64,10 +65,18 @@ public class TileEntitySoundMuffler extends TileEntity {
 
     @Override
     public void invalidate() {
-        if (worldObj.isRemote) {
+        if (worldObj != null && worldObj.isRemote) {
             disableMuffler();
         }
         super.invalidate();
+    }
+
+    @Override
+    public void onChunkUnload() {
+        if (worldObj != null && worldObj.isRemote) {
+            disableMuffler();
+        }
+        super.onChunkUnload();
     }
 
     @Override
@@ -149,6 +158,14 @@ public class TileEntitySoundMuffler extends TileEntity {
         @EventBusSubscriber.Condition
         public static boolean shouldEventBusSubscribe() {
             return BlockConfig.mufflers.enableSoundMuffler;
+        }
+
+        @SubscribeEvent
+        public static void onWorldUnload(WorldEvent.Unload event) {
+            if (event.world == null || !event.world.isRemote) return;
+            if (UtilitiesInExcess.proxy != null && UtilitiesInExcess.proxy.soundVolumeChecks != null) {
+                UtilitiesInExcess.proxy.soundVolumeChecks.clearSoundMufflers();
+            }
         }
 
         @SubscribeEvent(priority = EventPriority.HIGH)

@@ -2,6 +2,7 @@ package com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.oredict.OreDictionary;
 
@@ -15,11 +16,18 @@ import codechicken.microblock.MicroMaterialRegistry;
 
 public class FMPRecipeLoader {
 
+    private static final String MISSING_MATERIAL = "forgemicroblock:missing";
+
     public static void run() {
 
         int materialCount = FMPMaterials.materialCount();
         for (int id = 0; id < materialCount; id++) {
             String materialName = MicroMaterialRegistry.materialName(id);
+            if (materialName == null || materialName.isEmpty()
+                || MISSING_MATERIAL.equals(materialName)
+                || MicroMaterialRegistry.getMaterial(materialName) == null) {
+                continue;
+            }
             NBTTagCompound tag = new NBTTagCompound();
             tag.setString("mat", materialName);
 
@@ -68,7 +76,7 @@ public class FMPRecipeLoader {
                 "CSC",
                 'S',
                 ItemMicroPart.create((FaceMicroClass.getClassId() << 8) | 4, materialName), // Slab
-                'B',
+                'U',
                 ModBlocks.INVERTED_BLOCK.newItemStack(),
                 'C',
                 ItemMicroPart.create((FaceMicroClass.getClassId() << 8) | 1, materialName) // Cover
@@ -82,6 +90,17 @@ public class FMPRecipeLoader {
     }
 
     private static boolean addShapedRecipe(Object outputObject, Object... params) {
-        return DisableableItemStack.addShapedRecipe(outputObject, params);
+        if (!DisableableItemStack.isEnabled(outputObject)) return false;
+        for (Object param : params) {
+            if (!DisableableItemStack.isEnabled(param)) return false;
+        }
+        ItemStack output = DisableableItemStack.getItem(outputObject);
+        if (output == null) return false;
+        NBTShapedRecipe recipe = NBTShapedRecipe.fromParams(output, DisableableItemStack.parseParams(params));
+        if (recipe == null) return false;
+        CraftingManager.getInstance()
+            .getRecipeList()
+            .add(recipe);
+        return true;
     }
 }
