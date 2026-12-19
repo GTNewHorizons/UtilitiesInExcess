@@ -11,7 +11,7 @@ import com.fouristhenumber.utilitiesinexcess.config.blocks.VoidQuarryConfig;
 public class VoidQuarryUpgradeManager {
 
     private final HashMap<String, VoidQuarryUpgrade> activeUpgrades = new HashMap<>();
-    public double totalCostMultiplier = 0.0;
+    public double totalCostMultiplier = 1.0;
 
     // Add an upgrade - keeps highest tier
     public void addUpgrade(VoidQuarryUpgrade upgrade) {
@@ -66,7 +66,7 @@ public class VoidQuarryUpgradeManager {
 
     public void clear() {
         activeUpgrades.clear();
-        totalCostMultiplier = 0.0;
+        totalCostMultiplier = 1.0;
     }
 
     /**
@@ -74,7 +74,7 @@ public class VoidQuarryUpgradeManager {
      * Use totalCostMultiplier field for fewer recalculations instead.
      */
     public double getTotalCostMultiplier() {
-        double total = 0.0;
+        double total = 1.0;
         HashSet<TieredVoidQuarryUpgrade> countedTieredUpgrades = new HashSet<>();
         for (VoidQuarryUpgrade upgrade : VoidQuarryUpgrade.VALUES) {
             if (this.has(upgrade)) {
