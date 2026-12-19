@@ -48,6 +48,11 @@ public class UiEMultipartMaterialItem extends Item {
         int materialCount = FMPMaterials.materialCount();
         for (int id = 0; id < materialCount; id++) {
             String materialName = MicroMaterialRegistry.materialName(id);
+            if (materialName == null || materialName.isEmpty()
+                || "forgemicroblock:missing".equals(materialName)
+                || MicroMaterialRegistry.getMaterial(materialName) == null) {
+                continue;
+            }
             for (int i = 0; i < materialBasedPartNames.length; i++) {
                 listOfStacks.add(createStack(materialName, i));
             }
