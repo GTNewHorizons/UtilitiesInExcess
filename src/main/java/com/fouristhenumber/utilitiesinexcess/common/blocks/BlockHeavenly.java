@@ -73,7 +73,8 @@ public class BlockHeavenly extends Block {
 
                     Block block = world.getBlock(bx, by, bz);
                     if (world.isAirBlock(bx, by, bz) || block == Blocks.water || block == Blocks.flowing_water) {
-                        if (world.canPlaceEntityOnSide(this.field_150939_a, bx, by, bz, false, 0, player, stack)) {
+                        if (player.canPlayerEdit(bx, by, bz, 0, stack)
+                            && world.canPlaceEntityOnSide(this.field_150939_a, bx, by, bz, false, 0, player, stack)) {
                             world.setBlock(bx, by, bz, this.field_150939_a, 0, 3);
 
                             if (!player.capabilities.isCreativeMode) {
