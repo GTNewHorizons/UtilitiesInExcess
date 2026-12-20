@@ -5,8 +5,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.village.MerchantRecipe;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.lwjgl.input.Keyboard;
 
+import com.cleanroommc.modularui.api.drawable.IDrawable;
 import com.cleanroommc.modularui.api.widget.Interactable;
 import com.cleanroommc.modularui.drawable.GuiTextures;
 import com.cleanroommc.modularui.drawable.UITexture;
@@ -29,6 +31,7 @@ public class TradeWidget extends ParentWidget<TradeWidget> implements Interactab
     public static final UITexture HIGHLIGHT_BACKGROUND = UITexture.builder()
         .location(UtilitiesInExcess.MODID, "gui/trade_highlight")
         .imageSize(18, 18)
+        .adaptable(1)
         .name("trade_highlight")
         .canApplyTheme()
         .build();
@@ -128,6 +131,7 @@ public class TradeWidget extends ParentWidget<TradeWidget> implements Interactab
             .child(itemToSell);
         this.child(wholeRow);
 
+        disableThemeBackground(true);
         hoverBackground(HIGHLIGHT_BACKGROUND);
     }
 
@@ -138,14 +142,13 @@ public class TradeWidget extends ParentWidget<TradeWidget> implements Interactab
         if (index > 0) {
             Gui.drawRect(10, -2, getArea().width - 10, -1, 0x1FFFFFFF);
         }
-
-        // Yes. Both this *and* hoverBackground(HIGHLIGHT_BACKGROUND) *and* the drawBackground override are needed.
-        if (isBelowMouse() || isHovering()) Gui.drawRect(1, 1, getArea().width - 1, getArea().height - 1, 0xFFA1A1A1);
     }
 
+    // isHovering() turns false while the mouse is over one of the item icons in this row,
+    // so check isBelowMouse() instead to keep the whole row highlighted.
     @Override
-    public void drawBackground(ModularGuiContext context, WidgetThemeEntry<?> widgetTheme) {
-
+    public @Nullable IDrawable getCurrentBackground(WidgetThemeEntry<?> widgetTheme) {
+        return isBelowMouse() ? getHoverBackground() : getBackground();
     }
 
     @Override
