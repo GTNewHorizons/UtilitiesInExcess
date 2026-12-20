@@ -226,7 +226,7 @@ public class CabinetSettingsTab {
 
         @Override
         public String labelKey() {
-            return "uie.gui.text.sort." + label;
+            return "uie.gui.text.cabinet.sort." + label;
         }
 
         public static String displayName(ItemStack stack) {
