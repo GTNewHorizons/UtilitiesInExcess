@@ -15,6 +15,7 @@ import net.minecraft.world.World;
 
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityPureLove;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 public class BlockPureLove extends BlockContainer {
 
@@ -44,7 +45,7 @@ public class BlockPureLove extends BlockContainer {
                     + EnumChatFormatting.ITALIC
                     + StatCollector.translateToLocalFormatted(
                         "uie.desc.tile.pure_love.range",
-                        BlockConfig.pureLove.rangePureLove));
+                        NumberFormatUtil.formatNumber(BlockConfig.pureLove.rangePureLove)));
         }
     }
 }

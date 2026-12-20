@@ -14,6 +14,7 @@ import net.minecraft.world.World;
 import com.fouristhenumber.utilitiesinexcess.UtilitiesInExcess;
 import com.fouristhenumber.utilitiesinexcess.utils.KeybindUtils;
 import com.fouristhenumber.utilitiesinexcess.utils.UIEUtils;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import baubles.api.BaubleType;
 import baubles.api.IBauble;
@@ -45,7 +46,9 @@ public class ItemGlove extends Item implements IBauble {
                 "uie.desc.item.glove.1",
                 KeybindUtils.getKeyDisplayNameWithMouse(UtilitiesInExcess.proxy.GLOVE_KEYBIND.getKeybinding())));
 
-        tooltip.add(StatCollector.translateToLocal("uie.desc.item.glove.2"));
+        tooltip.add(
+            StatCollector
+                .translateToLocalFormatted("uie.desc.item.glove.2", NumberFormatUtil.formatNumber(Integer.MAX_VALUE)));
         tooltip.add(StatCollector.translateToLocal("uie.desc.item.glove.3"));
     }
 

@@ -18,6 +18,7 @@ import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.utils.Alignment;
 import com.cleanroommc.modularui.utils.item.IItemHandler;
 import com.cleanroommc.modularui.utils.item.InvWrapper;
+import com.cleanroommc.modularui.value.sync.IntSyncValue;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.cleanroommc.modularui.value.sync.StringSyncValue;
 import com.cleanroommc.modularui.widget.ParentWidget;
@@ -34,6 +35,7 @@ import com.fouristhenumber.utilitiesinexcess.transfer.walk.WalkerBase;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.stepper.RandomStepper;
 import com.fouristhenumber.utilitiesinexcess.transfer.walk.targeting.TargetResolver;
 import com.gtnewhorizon.gtnhlib.util.CoordinatePacker;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import codechicken.lib.data.MCDataInput;
 import codechicken.lib.data.MCDataOutput;
@@ -61,9 +63,17 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
     public Long2IntOpenHashMap sinks = new Long2IntOpenHashMap();
     public int containedEnergy = 0;
 
-    private int MAX_CAPACITY = 10000;
-    private int MAX_TRANSFER = 10000;
-    private final int WIRELESS_TRANSFER_SPEED = 250;
+    public static final int CAPACITY = 10_000;
+    public static final int TRANSFER = 10_000;
+    public static final int HYPER_CAPACITY = 1_000_000;
+    public static final int HYPER_TRANSFER = 25_000;
+    /** RF/t each Ender Transmitter adds per receiver, and the share of it lost on the way. */
+    public static final int WIRELESS_TRANSFER_SPEED = 250;
+    public static final int WIRELESS_LOSS_PERCENT = 10;
+    private static final double WIRELESS_EFFICIENCY = (100 - WIRELESS_LOSS_PERCENT) / 100D;
+
+    private int MAX_CAPACITY = CAPACITY;
+    private int MAX_TRANSFER = TRANSFER;
 
     private boolean init = false;
     private int scanGeneration = 0;
@@ -99,8 +109,8 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
 
         if (!init) {
             if (host.getMeta() == 1) {
-                MAX_CAPACITY = 1000000;
-                MAX_TRANSFER = 25000;
+                MAX_CAPACITY = HYPER_CAPACITY;
+                MAX_TRANSFER = HYPER_TRANSFER;
             }
             walker.init();
             upgrades.init();
@@ -297,11 +307,11 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
 
                     if (receivingNode != null) {
                         int maxSend = Math.min(remaining, power * WIRELESS_TRANSFER_SPEED);
-                        int lossySend = (int) (maxSend * 0.9);
+                        int lossySend = (int) (maxSend * WIRELESS_EFFICIENCY);
                         int accepted = receivingNode.receiveEnergy(ForgeDirection.UNKNOWN, lossySend, true);
                         if (accepted > 0) {
                             receivingNode.receiveEnergy(ForgeDirection.UNKNOWN, accepted, false);
-                            int extracted = (int) Math.ceil(accepted / 0.9);
+                            int extracted = (int) Math.ceil(accepted / WIRELESS_EFFICIENCY);
                             if (!isCreative) {
                                 containedEnergy -= extracted;
                                 changed = true;
@@ -480,14 +490,11 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
 
     @Override
     public ModularPanel buildUI(PosGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        StringSyncValue searchLocationSyncer = new StringSyncValue(
-            () -> "Holding: " + containedEnergy
-                + " RF\n"
-                + "Powering: "
-                + (sources.size() + sinks.size())
-                + " Connections\n"
-                + "Search Location:\n"
-                + walker.getLocationString());
+        IntSyncValue energySyncer = new IntSyncValue(() -> containedEnergy);
+        IntSyncValue connectionsSyncer = new IntSyncValue(() -> sources.size() + sinks.size());
+        StringSyncValue searchLocationSyncer = new StringSyncValue(() -> walker.getLocationString());
+        syncManager.syncValue("energySyncer", energySyncer);
+        syncManager.syncValue("connectionsSyncer", connectionsSyncer);
         syncManager.syncValue("searchLocationSyncer", searchLocationSyncer);
 
         SlotGroup upgradeSlotGroup = new SlotGroup("energy_node_upgrades", 1);
@@ -509,7 +516,18 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
         IItemHandler itemHandler = new InvWrapper(upgrades);
 
         panel.child(
-            IKey.dynamic(searchLocationSyncer::getStringValue)
+            IKey.dynamic(
+                () -> StatCollector.translateToLocalFormatted(
+                    "uie.gui.text.energy_node.holding",
+                    NumberFormatUtil.formatNumber(energySyncer.getIntValue()))
+                    + "\n"
+                    + StatCollector.translateToLocalFormatted(
+                        "uie.gui.text.energy_node.powering",
+                        NumberFormatUtil.formatNumber(connectionsSyncer.getIntValue()))
+                    + "\n"
+                    + StatCollector.translateToLocal("uie.gui.text.energy_node.search_location")
+                    + "\n"
+                    + searchLocationSyncer.getStringValue())
                 .asWidget()
                 .marginTop(20)
                 .horizontalCenter()
@@ -530,7 +548,7 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
     }
 
     public String getInventoryName() {
-        return MAX_CAPACITY == 1000000 ? "uie.gui.title.hyper_energy_transfer_node.name"
+        return MAX_CAPACITY == HYPER_CAPACITY ? "uie.gui.title.hyper_energy_transfer_node.name"
             : "uie.gui.title.energy_transfer_node.name";
     }
 }

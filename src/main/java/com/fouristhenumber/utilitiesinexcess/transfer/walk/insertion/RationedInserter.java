@@ -8,6 +8,9 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 
 public class RationedInserter extends BaseInserter {
 
+    /** How many of an item a rationing pipe fills an inventory up to. */
+    public static final int RATIONING_LIMIT = 64;
+
     int limit;
 
     public RationedInserter(int limit) {

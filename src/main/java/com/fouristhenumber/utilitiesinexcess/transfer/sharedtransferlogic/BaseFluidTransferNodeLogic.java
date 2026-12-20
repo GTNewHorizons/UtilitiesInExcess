@@ -83,8 +83,7 @@ public abstract class BaseFluidTransferNodeLogic extends BaseNodeLogic {
     // ======================================= UI =======================================
     @Override
     public ModularPanel buildUI(PosGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        StringSyncValue searchLocationSyncer = new StringSyncValue(
-            () -> "Search Location: " + walker.getLocationString());
+        StringSyncValue searchLocationSyncer = new StringSyncValue(() -> walker.getLocationString());
         return NodeGui.buildUI(
             upgrades,
             "transfer_node_upgrades",
