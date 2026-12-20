@@ -1,0 +1,941 @@
+## Utilities In Excess - Japanese (JP) translation file
+
+#### Creative tab
+itemGroup.utilitiesinexcess=Utilities in Excess
+
+#### Common phrases
+uie.common.time.minutes_abbreviation=分
+uie.common.time.seconds_abbreviation=秒
+
+#### NEI
+### NEI handler title
+uie.nei.title.plugin=UtilitiesInExcess NEIプラグイン
+uie.nei.title.ender_locus=エンダー焦点のレシピ
+uie.nei.title.pseudo_reversion=擬似回帰の儀式
+uie.nei.title.shaped_peaceful_crafting=平和主義者の定形クラフト
+
+### NEI handler text
+uie.nei.text.pseudo_reversion.label_north=北 (火の申し子)
+uie.nei.text.pseudo_reversion.label_south=南 (大地の恵み)
+uie.nei.text.pseudo_reversion.label_east=東 (水の作用)
+uie.nei.text.pseudo_reversion.label_west=西 (風の音色)
+
+uie.nei.text.pseudo_reversion.requires=以下から%s種類のアイテムが必要:
+
+### NEI Infopage
+uie.nei.infopage.compressed.1=余ったブロックが大量に転がっていますか？圧縮してスペースを節約しましょう。圧縮可能なブロックは最大8回まで繰り返し圧縮できます！
+uie.nei.infopage.heavenly_block.1=天上のブロックは空中に直接設置できます。空の真ん中での建築に役立ちます。
+uie.nei.infopage.bedrockium.1=ベッドロッキウムは、世界のほぼ不壊の礎にちなんで名付けられた極めて強固な物質です。非常に重く、所持している間は移動速度が著しく低下します。
+uie.nei.infopage.ethereal_glass.0=天上のガラスはゾンビ対策に最適な扉になります。プレイヤーは通り抜けられますが、あらゆる生物の通行を阻みます。スニーク中はプレイヤーとも衝突します。神聖なガラスはテクスチャが繋がるバリエーションです。
+uie.nei.infopage.ethereal_glass.2=天上のダークガラスは天上のガラスと同様に機能し、生物を阻みつつスニークしていないプレイヤーを通しますが、光も遮断します。どうして透けて見えるのかって？あまり細かいことは気にしないで！
+uie.nei.infopage.ethereal_glass.3=天上のガラス (反転) は天上のガラスと正反対の機能を持ちます。Mobは通り抜けられますが、スニークしていないプレイヤーにとっては固体になります。神聖なガラス (反転) はテクスチャが繋がるバリエーションです。
+uie.nei.infopage.ethereal_glass.5=天上のダークガラス (反転) は天上のダークガラスと正反対の機能を持ちます。Mobは通り抜けられますが、スニークしていないプレイヤーにとっては固体になります。光をすべて遮断する点は同じです。
+uie.nei.infopage.block_analyzer.1=ブロックアナライザーをブロックに使うと、「ブロックID」や「NBTデータ」といった謎の情報を取得できます。なんとも不思議ですね…
+uie.nei.infopage.inverted_ingot.1=覚醒した反転のシジルにダイヤモンドの力を注ぐことで、鉄をこの奇妙で極めて不安定な物質へと反転させることができます。反転によって多くの強力なツールやアイテムを作り出せます…
+uie.nei.infopage.inverted_ingot.2=反転インゴットの作成過程は非常に危険です。まず、バニラの作業台でしか作成できません。クラフトすると、使用できる時間には限りがあります。
+uie.nei.infopage.inverted_ingot.3.implode=時間切れになるか、作業台を閉じるか、インゴットを投げ捨てると、あなたの体が急速に反転して即死します。スタックはできません。
+uie.nei.infopage.inverted_ingot.3.decay=時間切れになるか、作業台を閉じるか、インゴットを投げ捨てると、爆縮して安定反転塊に変化します。スタックはできません。
+uie.nei.infopage.inverted_ingot.3.disappear=時間切れになるか、作業台を閉じるか、インゴットを投げ捨てると、爆縮して無へと消滅します。スタックはできません。
+uie.nei.infopage.inverted_ingot_stable.1=反転インゴットの作成は危険で手間がかかります。幸い、覚醒した反転のシジルで安定反転塊を個別に作るか、擬似回帰のシジルを使うことで過程を安定化できます。
+uie.nei.infopage.inverted_ingot_stable.2=この方法で作成した反転インゴットは決して爆縮せず、スタック可能で、作業台から安全に取り出せます。
+uie.nei.infopage.inversion_sigil.1=反転のシジルはダンジョンなどの様々な構造物で見つかる強力なアイテムです。ウィザーからもドロップします。反転インゴットの作成に使いますが、まずは闇の儀式で覚醒させる必要があります。
+uie.nei.infopage.inversion_sigil.2=不活性な反転のシジルを持ってエンチャントテーブルをスニーク右クリックすると儀式のヒントが得られます。正確な手順はこの先を読んでください。
+uie.nei.infopage.inversion_sigil.3=屋外の草ブロックの上に空が見える状態でエンチャントテーブルを設置し、周囲をレッドストーンダストの輪で囲んで真夜中まで待ちます。エンチャントテーブルが完全な暗闇にあることを確認し、テーブルの上で生き物を生贄に捧げてください。
+uie.nei.infopage.inversion_sigil.4=儀式が成功するとエンチャントテーブルに雷が落ち、周囲の草が呪われた土壌に変化して敵対的な生物を急速に召喚します。戦いに備えてください！
+uie.nei.infopage.pseudo_reversion_sigil.1=擬似回帰のシジルは、決して爆縮しない安定化反転インゴットを作れる、覚醒した反転のシジルの改良版です。残念ながら作成は容易ではありません。ビーコンに覚醒したシジルを使うとヒントが得られますが、正確な手順はこの先を読んでください。
+uie.nei.infopage.pseudo_reversion_sigil.2=新たな儀式を準備するには、ジ・エンドにビーコンを設置し、そこから伸びるレッドストーンと糸の螺旋を描きます。東西南北に4つのチェストを置き、それぞれ特定のアイテムを入れてください。
+uie.nei.infopage.pseudo_reversion_sigil.3=最後に、螺旋の内側でアイアンゴーレムを生贄に捧げて儀式を開始します。異世界の包囲戦が始まります…敵を倒しながら生き延びれば儀式完了です。死亡するかディメンションを離れると中断されます。
+uie.nei.infopage.builders_wand.1=この杖は、多数のブロックを同時に設置して持ち主の建築を助けるために設計されています。ブロックを見つめると、設置される位置がワイヤーフレームで表示されます。ダッシュまたはスニークを押し続けると杖の向きを固定できます。
+uie.nei.infopage.builders_wand.2=オフハンドに建築ブロックを持っている場合、杖は代わりにそのブロックを設置しようとします。
+uie.nei.infopage.builders_wand.3=ブロックの代わりにコテ（Trowel）を持っている場合、ホットバーからランダムなブロックが設置されます。
+uie.nei.infopage.sating_axe.1=この斧には強力な回復魔力が込められており、手に持っている間は持ち主の満腹度を回復します。この斧で攻撃すると満腹度を消費して相手を回復させますが、その治癒はアンデッドには致命的なダメージとなります。
+uie.nei.infopage.erasure_pickaxe.1=このツルハシには破壊のルーンが刻まれており、石をダイヤモンドのツルハシの5倍の速さで採掘できます。しかしそれ以外の採掘は極めて遅く、掘ったブロックはドロップせずに消滅します。
+uie.nei.infopage.anti_gravity_shovel.1=このショベルは、掘ったブロックの上にある砂や砂利の柱をすべて破壊することで落下ブロックの煩わしさを解消します。これで掘ったブロックはドロップせずに消滅します。
+uie.nei.infopage.recall_shears.1=このハサミは石ツール相当の採掘レベルと速度であらゆるブロックを破壊できます。スニークしながら使用するとブロックを即座に破壊します。破壊したブロックは即座にインベントリへテレポートされます。
+uie.nei.infopage.liminal_sword.1=この剣は部分的に霊的であり、防具を貫通する魔法ダメージをハート3個分追加で与えます。
+uie.nei.infopage.retrograde_hoe.1=このクワには反転の魔力が染み込んでおり、使用すると作物の成長を逆行させられます。また、土を草ブロックに、丸石を石へと変換します。
+uie.nei.infopage.mob_jar.1=見た目以上に小さな瓶ですが、あらゆる友好Mobの魂を収めることができます。使用するとMobを捕獲し、もう一度使用すると解放します。
+uie.nei.infopage.redstone_clock.1=精密に調整されたレッドストーン装置で、1秒ごとにパルス信号を出力します。レッドストーン信号を与えると停止します。
+uie.nei.infopage.smart_pump.1=スマートポンプは、ワールド内の液体を低負荷で汲み上げる装置です。液体ブロックの真上に設置してRFを供給すると、ブロック更新を発生させずに液体を回収し石へ置き換えます。
+uie.nei.infopage.smart_pump.2=汲み上げる前に、真上にあるタンクへ液体を出力しようとします。ポンプは半径5チャンクのひし形範囲をチャンク単位で処理します。稼働中は自身のチャンクと現在作業中のチャンクを読み込み続けます。
+uie.nei.infopage.wood_spike.1=このスパイクは上を歩いたものにダメージを与えますが、トドメは刺さず最小体力で残します。
+uie.nei.infopage.iron_spike.1=鉄のスパイクは上を歩いた敵を倒し、「プレイヤー撃破限定」以外のドロップのみを落とします。
+uie.nei.infopage.gold_spike.1=金のスパイクは上を歩いた敵を倒し、経験値と「プレイヤー撃破限定」以外のドロップを落とします。
+uie.nei.infopage.diamond_spike.1=ダイヤモンドスパイクは上を歩いた敵を倒し、経験値と「プレイヤー撃破限定」のドロップも落とします。
+uie.nei.infopage.heavenly_ring.1=インベントリに入れている間、持ち主にクリエイティブ飛行の力を与えます。種類ごとに多くの翼の見た目があります。手に持って使用すると見た目を切り替えられます！
+uie.nei.infopage.heavenly_ring.2=Baublesスロットに装備している間、持ち主にクリエイティブ飛行の力を与えます。種類ごとに多くの翼の見た目があります。手に持って使用すると見た目を切り替えられます！
+uie.nei.infopage.watering_can.1=耕地を湿らせ、作物の成長を加速します。スニークしながら使用すると自動モードを切り替えられます。
+uie.nei.infopage.fire_battery.1=RFで充電でき、蓄えた電力を消費してかまどの燃料として使えます。
+uie.nei.infopage.glove.1=非常に着け心地の良いグローブで、手に持っている間は素手でクリックした状態をシミュレートするため、インベントリスロットを空ける手間が省けます。クラフトに使った羊毛の色でアイテムとモデルの上下の色が決まります。
+uie.nei.infopage.glove.2=このグローブはBaublesスロットにも装備できます。装備中は「グローブを使用」キーを押し続けることで、いつでも素手クリックができます。
+uie.nei.infopage.low_temperature_furnace_generator.1=かまどの燃料を使ってRFを発電します。出力は低いですが、かまど発電機の中で最も高効率です。
+uie.nei.infopage.furnace_generator.1=かまどの燃料を使ってRFを発電します。
+uie.nei.infopage.high_temperature_furnace_generator.1=かまどの燃料を使ってRFを発電します。出力は高いですが、かまど発電機の中で最も効率が低いです。
+uie.nei.infopage.ender_generator.1=エンダーパール、エンダーアイ、エンダーロータスの種からRFを発電します。
+uie.nei.infopage.food_generator.1=食料からRFを発電します。満腹度回復量が高い食料ほどRF/tが増え、隠し満腹度が高い食料ほど長く燃焼します。
+uie.nei.infopage.tnt_generator.1=TNTや火薬の爆発力からRFを発電します。周囲に危険な爆発を引き起こします。
+uie.nei.infopage.nether_star_generator.1=ネザースターを分解して莫大なRFを発電します。本当にこんな贅沢ができますか？
+uie.nei.infopage.pink_generator.1=最も強力な色――ピンクからRFを発電します。桃色の染料、桃色の羊毛、およびそれらを使ってクラフトされたあらゆるものを受け付けます。
+uie.nei.infopage.lava_generator.1=溶けた溶岩からRFを発電します。
+uie.nei.infopage.solar_generator.1=太陽の光から発電します！太陽が高く昇るほど発電量が増えます。発電中は電力を送出できず、レッドストーン信号で送電モードと発電モードを切り替えます。
+uie.nei.infopage.redstone_generator.1=溶岩の中でレッドストーンを超高温に加熱してRFを発電します。溶岩発電機より高効率です。
+uie.nei.infopage.potion_generator.1=ポーションからRFを発電します。複雑なポーション（醸造工程が多いもの）ほど多くのRF/tを発電します。
+uie.nei.infopage.golden_bag.1=ラージチェスト分のアイテムを持ち運べる豪華なバッグ。右クリックで開きます。
+uie.nei.infopage.xray_glasses.1=このおしゃれなメガネは、見ているブロックに隣接する同種ブロックを壁越しでもハイライト表示します。鉱脈全体を楽々見つけられます！
+uie.nei.infopage.ender_locus.1=エンダー焦点は、周囲の収束クリスタルからフラックスエネルギーを引き出してレシピを完了させるシンプルな機械です。半径9ブロックの球内にある収束クリスタルが多いほど高速に動作します。
+uie.nei.infopage.ender_lotus_seed.1=この奇妙な植物はジ・エンド原産で、種は稀にダンジョンでも見つかります。成長は極めて遅いですが（エンドストーン上では速く、エンドスパーク上ではさらに速くなります）、やがてエンダーパールを実らせます。
+uie.nei.infopage.pacifists_bench.1=平和主義者の作業台は、ピースフルモードでMobドロップを入手する手段を提供します。剣を入れたチェストの隣に置くだけで、少しずつMobドロップを集めてくれます。エンチャントも適用され、Mobを倒すのに必要な攻撃回数に応じて剣の耐久値が減ります。
+uie.nei.infopage.pacifists_bench.2=作業台は設置した場所に応じたMobドロップを集めます（たとえばウィザースケルトンのドロップを得るにはネザー要塞に設置する必要があります）。
+uie.nei.infopage.block_update_detector.1=この装置は隣接ブロックを監視し、いずれかがブロック更新を受けるとレッドストーンパルスを出力します。
+uie.nei.infopage.advanced.block_update_detector.1=通常のブロック更新検出器と同様に、隣接ブロックの更新時にレッドストーンパルスを出力します。さらにブロック更新がなくても、TileEntityデータやメタデータの変化にも反応します。いずれかの面をスニーク右クリックすると、その面の監視を切り替えられます。
+uie.nei.infopage.drum.1=ドラム缶は、破壊しても中身を保持するシンプルな液体タンクです。
+uie.nei.infopage.trash_can_item.1=不要なアイテムを手軽に消去する方法！消えたアイテムはどこへ行くのか？誰も知りません。
+uie.nei.infopage.trash_can_fluid.1=不要な液体を際限なく流し去る排水口！どこへ行くのか？誰も知りません。
+uie.nei.infopage.trash_can_energy.1=不要なRFを苦もなく処分する方法！どこへ行くのか？誰も知りません。
+uie.nei.infopage.magic_wood.1=このブロックに織り込まれたエンチャントにより、本棚5個分のエンチャント力を発揮します！
+uie.nei.infopage.endspark.1=エンチャントされた木材にジ・エンドの力を組み合わせることでさらに強力になり、エンチャントテーブルを20レベル分強化します！
+uie.nei.infopage.cursed_earth.1=呪われた土壌は反転のシジルの覚醒儀式によって生まれます。モンスターを急速にスポーンさせ、暗闇で広がり、明るい光の中で燃え尽きます。モンスタースポナーの下に呪われた土壌を置くと超強化され、プレイヤーが近くにいなくても稼働し続けます。
+uie.nei.infopage.blessed_earth.1=祝福された土壌は、呪われた土壌を逆行のクワで反転させることで生まれます。友好Mobを急速にスポーンさせ、呪われた土壌と同様に広がります。
+uie.nei.infopage.pure_love.1=この伝染するほど前向きなブロックは、近くの動物たちを恋に落とします。かわいい！
+uie.nei.infopage.marginally_maximised_chest.1=通常よりほんの少しだけ大きなチェストです（普段より多くアイテムが入るほどではありません）。ラージチェストにならず、上にブロックがあっても開けられます。
+uie.nei.infopage.significantly_shrunk_chest.1=この小さなチェストは1スタックしか収納できません。スペース効率は良くありませんが、なんて愛らしいんでしょう！
+uie.nei.infopage.radically_reduced_chest.1=このチェストは小さすぎてアイテムを1個しか入れられません。何か使い道を見つけられるかも？
+uie.nei.infopage.sound_muffler.1=このブロックの穏やかな存在感が周囲の音量を下げます。レッドストーン信号を送ると無効化できます。
+uie.nei.infopage.rain_muffler.1=この心地よいブロックは周囲の天候音を遮断してくれます。レッドストーン信号で無効化でき、右クリックするとワールド全体で天候音のミュートを切り替えられます。
+uie.nei.infopage.collector.1=ワールドに落ちているアイテムを拾い上げ、下にあるインベントリへ搬入します。右クリックで範囲を広げ、スニーク右クリックで狭めます。
+uie.nei.infopage.lapis_aetherius.1=ラピス・アエテリウスは16色展開の発光装飾ブロックです。鮮やかで均一な色彩が拠点を引き立てます！
+uie.nei.infopage.lapis_aetherius.2=このブロックには染色可能なバリエーション（ラピス・アエテリウス・イリス）もあり、発光特性を保ったままペイントローラーで好きな色に染められます。素手でクリックすると発光のオン・オフも切り替えられます。他の染色可能ブロックと同様、TileEntityを使用しません。
+uie.nei.infopage.blackout_curtains.1=ブラックアウトカーテンは当たり判定がなく、通過する光の大部分を遮断します。
+uie.nei.infopage.conveyor.1=上に乗ったものを押し出すシンプルなベルトコンベアで、可能な限りブロック中央へ寄せながら運びます。別のコンベアの側面へアイテムを押し出すと、そのまま上へ乗せられます。
+uie.nei.infopage.underworld_portal.1=地下世界は危険と財宝に満ちたディメンションです。地中こそ鉱石が豊富ですが、明かりから離れすぎると暗闇そのものがあなたを蝕み始めます！
+uie.nei.infopage.underworld_portal.2=通常よりさらに鉱石が豊富な領域もありますが、深淵の住人たちはあなたの来訪を快く思っていません。
+uie.nei.infopage.underworld_portal.3=このディメンションでは暗視のポーションの効果時間が極端に短縮されるため、あまり当てになりません。
+uie.nei.infopage.temporal_gate.1=最後の星が燃え尽き、宇宙のあらゆる動きが止まった後に残るものとは？もちろん、工場や都市開発プロジェクトのための広大な空間です！
+uie.nei.infopage.temporal_gate.2=邪魔をするモンスターは湧かず、雨も降りません（コンフィグで再度有効にしない限り）。そこにあるのはあなたと果てしない永遠の歩みだけです。
+uie.nei.infopage.temporal_gate.3=他のディメンションでポータルを右クリックすると入場します。時の最果てで右クリックすると元の場所へ戻り、シフト右クリックするとオーバーワールドのスポーン地点へ戻ります。
+uie.nei.infopage.temporal_gate.4=時の最果てで最後に設置したポータルの場所へ出現します。それが存在しない場合は最初に入った地点の下にある岩盤へ出現します。それすら失われている場合は足場が再生成され、邪魔なものを置き換えます。
+uie.nei.infopage.temporal_gate.5=§4§o空のあの赤い星は、ずっと前からあそこにあっただろうか？
+uie.nei.infopage.chandelier.1=範囲内の自然なMobスポーンを防ぐ照明。スポナーには影響しません。ブロックの下に吊るす必要があります。
+uie.nei.infopage.giga_torch.1=範囲内の自然なMobスポーンを防ぐトーチ。スポナーには影響しません。
+uie.nei.infopage.trading_post.1=半径32ブロック以内にいるすべての村人との取引を1か所で行えるブロックです！一覧から取引をクリックするだけで交換できます。
+uie.nei.infopage.ticon_inverted=Tinkers' Constructのツールをすべて反転パーツで作ると、不壊になります。
+uie.nei.infopage.ticon_magic_wood=魔法の原木パーツを使ったTinkers' Constructのツールは、パーツ1つごとに追加のモディファイアを1つ得ます。すべてのパーツを魔法の原木で作った場合、代わりに固定で8つのモディファイアを得ます！
+uie.nei.infopage.ticon_bedrockium=ベッドロッキウムのパーツを使ったTinkers' Constructのツールは重く、手に持っている間は持ち主の移動速度を低下させます。
+uie.nei.infopage.true_greenscreen.0=このブロックを（[§bF2§0]で）スクリーンショット撮影すると、画像内で完全に透明になるため、後から背景を切り抜かずに被写体を撮影できます。
+uie.nei.infopage.true_greenscreen.1=撮影前に（デフォルトでは[§bF1§0]で）HUDを非表示にする必要がある場合があります。\nこのブロックは描画負荷の高いTileEntityです。使い終わったら撤去してください。
+uie.nei.infopage.void_quarry.1=ボイドクァーリーは広範囲を採掘・回収し、跡地を丸石に置き換えます。稼働にはエネルギーが必要で、アイテムは上面へ搬出されます。稼働中は自身のチャンクと現在作業中のチャンクを読み込み続けます。
+uie.nei.infopage.void_quarry.2=ボイドマーカーでボイドクァーリーの採掘範囲を指定します。右クリックで3種類の境界設定モードを切り替えられます。境界を設定したら、ボイドクァーリーを右クリックして稼働を開始します。
+uie.nei.infopage.void_quarry.3=ボイドクァーリーの作業が完了したら、レッドストーン信号を送ることで同じ範囲で再稼働できます。また、レッドストーンコンパレーターに進捗度を信号として出力します。
+uie.nei.infopage.void_marker.1=ボイドマーカーはボイドクァーリーの作業範囲を定義するために使います。3つのモードがあり、右クリックで切り替えられます。第1モード（標準）では、起点マーカーに隣接する2つの角に追加で2個マーカーを置くことで長方形の範囲を指定できます。
+uie.nei.infopage.void_marker.2=第2モードではマーカー1個だけで単純な正方形を定義でき、シフト右クリックで1辺の長さを変更できます。第3モードではほぼ任意の形状を定義でき、マーカーを正面方向に並べて（90度曲がるのみで）閉じたループを作ります。
+uie.nei.infopage.void_marker.3=ボイドクァーリーの上下に目標高度でマーカーを置くことで、作業範囲のY座標の上限・下限を制限することもできます。指定しない場合は常に岩盤まで採掘します。
+uie.nei.infopage.void_quarry_upgrade=ボイドクァーリーのアップグレードは、ボイドクァーリーのいずれかの面に隣接して設置することで追加機能や強化を付与できます。
+uie.nei.infopage.void_quarry_upgrade.world_hole=ワールドホールアップグレードを付けると、ボイドクァーリーは採掘跡を丸石で置き換えなくなります。
+uie.nei.infopage.void_quarry_upgrade.silk_touch=シルクタッチアップグレードを付けると、ボイドクァーリーはシルクタッチが付与されているかのようにドロップを回収します（例：丸石ではなく石を回収）。
+uie.nei.infopage.void_quarry_upgrade.fluid_pump=液体ポンプアップグレードを付けると、ボイドクァーリーはブロックに加えて液体も回収できます。液体はいずれかの面に隣接するタンクへ搬出されます。
+uie.nei.infopage.void_quarry_upgrade.speed=速度アップグレードを付けると、ボイドクァーリーの動作速度とエネルギー消費量が増加します。
+uie.nei.infopage.void_quarry_upgrade.fortune=幸運アップグレードを付けると、追加エネルギーを消費して幸運エンチャントが付与されているかのように追加ドロップを回収します。
+uie.nei.infopage.filing_cabinet.1=整理箱は、いくつかの制限付きで大量のアイテムを便利に収納できます。通常の整理箱は同じ種類のアイテムのみ収納できますが、異なるメタデータやNBTを持つものも一緒に保管できます。
+uie.nei.infopage.filing_cabinet.2=整理箱 (発展型) は通常スタックできないアイテムのみ収納できますが、種類の制限がなく、より多くの固有アイテムスロットを持ちます。
+uie.nei.infopage.filing_cabinet.3=整理箱 (エリート) には一切の制限がありませんが、固有アイテムスロット数が最も少なくなっています。
+uie.nei.infopage.filing_cabinet.4=整理箱 容量アップグレードは、あらゆる整理箱の最大収納容量を増やします。
+uie.nei.infopage.colored_blocks.dyeable=染色可能ブロックはペイントローラーを使って好きな色に染められます。TileEntity不要の新しい改良レシピになりました！
+uie.nei.infopage.colored_blocks.ctm=このブロックは繋がるテクスチャに対応しています！素手でクリックすると、色に関係なく接続するようになります。
+uie.nei.infopage.colored_blocks.light=このブロックは発光します！素手でクリックすると発光のオン・オフを切り替えられます。
+uie.nei.infopage.colored_blocks.rotatable=このブロックは（ごくわずかに）（1回だけ）回転できます！素手でクリックすると90度回転します。
+uie.nei.infopage.paint_roller=この超高度なペイントローラーは、Utilities in Excessのあらゆる染色可能ブロックを好きな色に染められます。TileEntity不要の新しい改良レシピになりました！
+
+### Nodes
+uie.nei.infopage.transfer_node_item.1=搬送ノード (アイテム) は接続されたインベントリからアイテムを回収して搬送ネットワークへ流し、接続先のインベントリが見つかると搬入します。デフォルトでは毎秒最大2個のアイテムを運べます。
+uie.nei.infopage.transfer_node_fluid.1=搬送ノード (液体) は接続された液体タンクから液体を回収して搬送ネットワークへ流し、接続先のタンクが見つかると搬入します。デフォルトでは毎秒最大400mBを運べます。
+uie.nei.infopage.retrieval_node_item.1=回収ノード (アイテム) は搬送ネットワーク上の末端からアイテムを回収し、接続されたインベントリへ搬入します。デフォルトでは毎秒最大2個のアイテムを運べます。
+uie.nei.infopage.retrieval_node_fluid.1=回収ノード (液体) は搬送ネットワーク上の末端から液体を回収し、接続された液体タンクへ搬入します。デフォルトでは毎秒最大400mBを運べます。
+uie.nei.infopage.transfer_node_energy.1=搬送ノード (エネルギー) は搬送ネットワーク上のエネルギー受信機へ電力を送ります。最大10,000 RFを蓄電し、最大10,000 RF/tで送電できます。
+uie.nei.infopage.transfer_node_hyper_energy.1=搬送ノード (エネルギー) の上位版で、1,000,000 RFを蓄電し、最大25,000 RF/tで送電できます。
+
+### Pipes
+uie.nei.infopage.transfer_pipe.1=搬送パイプは搬送／回収ノード、アイテムインベントリ、液体タンク、エネルギー機器を繋いで搬送ネットワークを構成します。パイプ単体では何も運べず、機能させるにはノードが必要です。
+uie.nei.infopage.crossover_pipe.1=クロスオーバーパイプを使うと、2本のパイプラインを合流させずに交差させられます。クロスオーバーパイプは両反対側に接続対象がある場合にのみ接続します。
+uie.nei.infopage.filter_pipe.1=フィルターパイプはアイテムの進行方向を制御し、GUIで設定したフィルターに応じて各方向への通過を許可します。スロットにはアイテム、アイテムフィルター、高度なアイテムフィルターを入れられます。
+uie.nei.infopage.sorting_pipe.1=分類パイプは、空のインベントリか、すでに同じアイテムが入っているインベントリにのみアイテムの搬入を許可します。
+uie.nei.infopage.mod_sorting_pipe.1=Mod別分類パイプは分類パイプと同様に動作しますが、インベントリ内にすでにあるアイテムと同じModのアイテムなら何でも受け入れます（空の場合は何でも受け入れます）。
+uie.nei.infopage.rationing_pipe.1=制限パイプは、インベントリ内の全スロット合計で64個に達するまで、そのアイテムの搬入を許可します。
+uie.nei.infopage.hyper_rationing_pipe.1=過剰制限パイプは制限パイプと同様に動作しますが、各種類のアイテムをインベントリに1個だけ保持します。あらゆるアイテムを1個ずつ常備しておくのに便利です。
+uie.nei.infopage.energy_pipe.1=エネルギーパイプはエネルギーのみを通過させ、アイテムや液体の輸送を遮断します。
+uie.nei.infopage.energy_extraction_pipe.1=エネルギー抽出パイプは、近くの電源を搬送ノード (エネルギー) の供給源に変えます。ネットワーク上のノードは、これに接している発電機や蓄電池から電力を引き出します。
+
+### Upgrades
+uie.nei.infopage.upgrade_speed.1=スピードアップグレード1個ごとにノードの動作回数が毎秒1回増え、処理が高速化します。1スロットに複数スタックすると効果が累積します。
+uie.nei.infopage.upgrade_stack.1=アイテムノードは1回の動作で1個ではなく1スタック丸ごと運べるようになります。液体ノードは1回の動作で200mBではなくバッファ全量（8000mB）を引き出します。
+uie.nei.infopage.upgrade_filter.1=右クリックで9個のゴーストスロットを持つフィルター画面を開きます。これを装着したノードは条件に一致するアイテムのみを回収します。レッドストーントーチとクラフトで反転、羊毛でNBT無視、棒でメタデータ無視にできます。フィルターは入れ子にできます。
+uie.nei.infopage.upgrade_adv_filter.1=個別アイテムではなく性質でフィルタリングします（鉱石、インゴット、食料、エンチャント済み、耐久値しきい値、スタック数など多数）。右クリックでモードを順送り、スニーク右クリックで戻します。通常のフィルター同様に反転でき、アイテムフィルターの中にも入れられます。
+uie.nei.infopage.upgrade_world_interaction.1=ワールド相互作用アップグレードを装着すると、ノードが面している対象に応じて様々な相互作用を行えるようになります。追加でスタックするとそれぞれの処理が加速します。
+uie.nei.infopage.upgrade_world_interaction.2=水回収: 搬送ノード (液体) が隣接する無限水源から水を回収できるようになります。1回の動作で1000mB回収し、ワールド相互作用アップグレードを1個追加するごとに+500mB増えます。
+uie.nei.infopage.upgrade_world_interaction.3=アイテム吸引: 搬送ノード (アイテム) が何にも接続されていない場合、ドロップアイテムを回収できるようになります。回収範囲はノード前方1ブロックに加え、ワールド相互作用アップグレード1個ごとに+0.5ブロック（最大13個まで）。スタックアップグレードがない限り1個ずつ回収します。
+uie.nei.infopage.upgrade_world_interaction.4=丸石生成: 正しい丸石製造機構成の丸石に接続された搬送ノード (アイテム) が自動で丸石を生成します。1回の動作で1個生成し、ワールド相互作用アップグレード1個ごとに+1個増えます。
+uie.nei.infopage.upgrade_world_interaction.5=自動クラフト: 作業台に接続された搬送ノード (アイテム) が、作業台の背後に3x3で配置されたインベントリ群から素材を引き出してクラフトを行います。各インベントリの位置はクラフトレシピのスロット位置に対応します。
+uie.nei.infopage.upgrade_search_depth.1=ノードの探索機がネットワークの1つの分岐を末端まで探索してから次へ進むようになります。デフォルトではランダムに探索します。
+uie.nei.infopage.upgrade_search_breadth.1=ノードの探索機がネットワークを距離順に階層ごと探索し、遠くへ行く前に近くの接続先をすべて確認するようになります。デフォルトではランダムに探索します。
+uie.nei.infopage.upgrade_search_round_robin.1=ノードが1回の動作ごとに探索機を次へ進め、1か所を満タンにするのではなくすべての搬入先へ均等に配分するようになります。
+uie.nei.infopage.upgrade_creative.1=このアップグレードを装着したノードは、輸送対象を無限に複製して搬送します。
+uie.nei.infopage.upgrade_ender_transmitter.1=右クリックで周波数を設定します。これを装着した搬送ノード (エネルギー) は、ディメンションを越えて同じ周波数のすべてのエンダー受信機へ無線送電します。送信機1個につき受信機あたり250 RF/tのスループットが追加され、10%のエネルギーが損失します。
+uie.nei.infopage.upgrade_ender_receiver.1=右クリックで周波数を設定します。これを装着した搬送ノード (エネルギー) は、同じ周波数のエンダー送信機から無線受電します。有線接続が無線より優先されます。
+
+#### Blocks
+ue_wall.name=%sの壁
+ue_fence.name=%sのフェンス
+ue_sphere.name=%sの不可能立体
+ue_pipe_jacket.name=%sのパイプジャケット
+
+tile.heavenly_block.name=天上のブロック
+tile.bedrockium_block.name=ベッドロッキウムのブロック
+tile.inverted_block.name=反転ブロック
+
+tile.compressed_cobblestone.0.name=圧縮丸石
+tile.compressed_cobblestone.1.name=2重圧縮丸石
+tile.compressed_cobblestone.2.name=3重圧縮丸石
+tile.compressed_cobblestone.3.name=4重圧縮丸石
+tile.compressed_cobblestone.4.name=5重圧縮丸石
+tile.compressed_cobblestone.5.name=6重圧縮丸石
+tile.compressed_cobblestone.6.name=7重圧縮丸石
+tile.compressed_cobblestone.7.name=8重圧縮丸石
+tile.compressed_cobblestone.desc=丸石 %,d個
+
+tile.compressed_dirt.0.name=圧縮土
+tile.compressed_dirt.1.name=2重圧縮土
+tile.compressed_dirt.2.name=3重圧縮土
+tile.compressed_dirt.3.name=4重圧縮土
+tile.compressed_dirt.4.name=5重圧縮土
+tile.compressed_dirt.5.name=6重圧縮土
+tile.compressed_dirt.6.name=7重圧縮土
+tile.compressed_dirt.7.name=8重圧縮土
+tile.compressed_dirt.desc=土 %,d個
+
+tile.compressed_sand.0.name=圧縮砂
+tile.compressed_sand.1.name=2重圧縮砂
+tile.compressed_sand.2.name=3重圧縮砂
+tile.compressed_sand.3.name=4重圧縮砂
+tile.compressed_sand.4.name=5重圧縮砂
+tile.compressed_sand.5.name=6重圧縮砂
+tile.compressed_sand.6.name=7重圧縮砂
+tile.compressed_sand.7.name=8重圧縮砂
+tile.compressed_sand.desc=砂 %,d個
+
+tile.compressed_gravel.0.name=圧縮砂利
+tile.compressed_gravel.1.name=2重圧縮砂利
+tile.compressed_gravel.2.name=3重圧縮砂利
+tile.compressed_gravel.3.name=4重圧縮砂利
+tile.compressed_gravel.4.name=5重圧縮砂利
+tile.compressed_gravel.5.name=6重圧縮砂利
+tile.compressed_gravel.6.name=7重圧縮砂利
+tile.compressed_gravel.7.name=8重圧縮砂利
+tile.compressed_gravel.desc=砂利 %,d個
+
+tile.ethereal_glass.0.name=天上のガラス
+tile.ethereal_glass.1.name=神聖なガラス
+tile.ethereal_glass.2.name=天上のダークガラス
+tile.ethereal_glass.3.name=天上のガラス (反転)
+tile.ethereal_glass.4.name=神聖なガラス (反転)
+tile.ethereal_glass.5.name=天上のダークガラス (反転)
+
+tile.decorative_glass.0.name=滑らかなガラス
+tile.decorative_glass.1.name=縁付きガラス
+tile.decorative_glass.2.name=レンガ調ガラス
+tile.decorative_glass.3.name=クリーパーガラス
+tile.decorative_glass.4.name=金箔ガラス
+tile.decorative_glass.5.name=黒曜石ガラス
+tile.decorative_glass.6.name=渦巻きガラス
+tile.decorative_glass.7.name=発光ガラス
+tile.decorative_glass.8.name=愛のガラス
+tile.decorative_glass.9.name=タイルガラス
+tile.decorative_glass.10.name=ダークガラス
+tile.decorative_glass.11.name=強化ダークガラス
+tile.decorative_glass.12.name=格子ガラス
+
+tile.decorative_block.0.name=ダイヤモンド細工の計算マトリックス
+tile.decorative_block.1.name=砂注入エンドストーン
+tile.decorative_block.2.name=焼けた水晶
+tile.decorative_block.3.name=砂ガラス
+tile.decorative_block.4.name=霜の降りた石
+tile.decorative_block.5.name=エンダー注入済みの黒曜石
+tile.decorative_block.6.name=砂利レンガ
+tile.decorative_block.7.name=縁取り石レンガ
+tile.decorative_block.8.name=境界石
+tile.decorative_block.9.name=境界石 (互い違い)
+tile.decorative_block.10.name=砂利道
+tile.decorative_block.11.name=彫刻された"高名"の石
+
+tile.smart_pump.name=スマートポンプ
+tile.smart_pump.waila.working=汲み上げ中: %s
+tile.smart_pump.waila.finished=汲み上げ完了
+
+tile.wood_spike.name=木のスパイク
+tile.iron_spike.name=鉄のスパイク
+tile.gold_spike.name=金のスパイク
+tile.diamond_spike.name=ダイヤモンドスパイク
+
+tile.furnace_generator.name=かまど発電機
+tile.furnace_substation.name=かまど変電所
+tile.furnace_powerplant.name=かまど発電所
+
+tile.high_temperature_furnace_generator.name=高温かまど発電機
+tile.high_temperature_furnace_substation.name=高温かまど変電所
+tile.high_temperature_furnace_powerplant.name=高温かまど発電所
+
+tile.ender_generator.name=エンダー発電機
+tile.ender_substation.name=エンダー変電所
+tile.ender_powerplant.name=エンダー発電所
+
+tile.food_generator.name=食料発電機
+tile.food_substation.name=食料変電所
+tile.food_powerplant.name=食料発電所
+
+tile.tnt_generator.name=TNT発電機
+tile.tnt_substation.name=TNT変電所
+tile.tnt_powerplant.name=TNT発電所
+
+tile.nether_star_generator.name=ネザースター発電機
+tile.nether_star_substation.name=ネザースター変電所
+tile.nether_star_powerplant.name=ネザースター発電所
+
+tile.pink_generator.name=ピンク発電機
+tile.pink_substation.name=ピンク変電所
+tile.pink_powerplant.name=ピンク発電所
+
+tile.lava_generator.name=溶岩発電機
+tile.lava_substation.name=溶岩変電所
+tile.lava_powerplant.name=溶岩発電所
+
+tile.solar_generator.name=太陽光発電機
+tile.solar_substation.name=太陽光変電所
+tile.solar_powerplant.name=太陽光発電所
+
+tile.redstone_generator.name=レッドストーン発電機
+tile.redstone_substation.name=レッドストーン変電所
+tile.redstone_powerplant.name=レッドストーン発電所
+
+tile.potion_generator.name=ポーション発電機
+tile.potion_substation.name=ポーション変電所
+tile.potion_powerplant.name=ポーション発電所
+
+tile.low_temperature_furnace_generator.name=低温かまど発電機
+tile.low_temperature_furnace_substation.name=低温かまど変電所
+tile.low_temperature_furnace_powerplant.name=低温かまど発電所
+
+tile.lapis_aetherius.0.name=ラピス・アエテリウス・カンディドゥス (白色)
+tile.lapis_aetherius.1.name=ラピス・アエテリウス・フランメウス (橙色)
+tile.lapis_aetherius.2.name=ラピス・アエテリウス・フカトゥス (赤紫色)
+tile.lapis_aetherius.3.name=ラピス・アエテリウス・コエルレウス (空色)
+tile.lapis_aetherius.4.name=ラピス・アエテリウス・アウレウス (黄色)
+tile.lapis_aetherius.5.name=ラピス・アエテリウス・クロリヌス (黄緑色)
+tile.lapis_aetherius.6.name=ラピス・アエテリウス・フロレウス (桃色)
+tile.lapis_aetherius.7.name=ラピス・アエテリウス・カヌス (灰色)
+tile.lapis_aetherius.8.name=ラピス・アエテリウス・アルゲンテウス (薄灰色)
+tile.lapis_aetherius.9.name=ラピス・アエテリウス・アクア (青緑色)
+tile.lapis_aetherius.10.name=ラピス・アエテリウス・ウィオラケウス (紫色)
+tile.lapis_aetherius.11.name=ラピス・アエテリウス・ウェネトゥス (青色)
+tile.lapis_aetherius.12.name=ラピス・アエテリウス・ブルンネウス (茶色)
+tile.lapis_aetherius.13.name=ラピス・アエテリウス・スマラグディヌス (深緑色)
+tile.lapis_aetherius.14.name=ラピス・アエテリウス・サングイネウス (赤色)
+tile.lapis_aetherius.15.name=ラピス・アエテリウス・アテル (黒色)
+tile.lapis_aetherius_dyeable.name=ラピス・アエテリウス・イリス (染色可能)
+tile.collector.name=コレクター
+tile.blackout_curtains.name=ブラックアウトカーテン
+tile.conveyor.name=ベルトコンベア
+tile.underworld_portal.name=地下世界へのポータル
+tile.temporal_gate.name=時の門
+tile.chandelier.0.name=シャンデリア
+tile.chandelier.1.name=素朴なシャンデリア
+tile.chandelier.2.name=レッドストーンシャンデリア
+tile.chandelier.3.name=ソウルシャンデリア
+tile.giga_torch.name=ギガトーチ
+tile.trading_post.name=取引用ポスト
+tile.true_greenscreen.name=トゥルー・グリーンスクリーン™
+
+tile.void_quarry.name=ボイドクァーリー
+tile.void_marker.name=ボイドマーカー
+tile.void_quarry_upgrade.0.name=ボイドクァーリー ワールドホールアップグレード
+tile.void_quarry_upgrade.1.name=ボイドクァーリー シルクタッチアップグレード
+tile.void_quarry_upgrade.2.name=ボイドクァーリー 液体ポンプアップグレード
+tile.void_quarry_upgrade.3.name=ボイドクァーリー 速度 I アップグレード
+tile.void_quarry_upgrade.4.name=ボイドクァーリー 速度 II アップグレード
+tile.void_quarry_upgrade.5.name=ボイドクァーリー 速度 III アップグレード
+tile.void_quarry_upgrade.6.name=ボイドクァーリー 幸運 I アップグレード
+tile.void_quarry_upgrade.7.name=ボイドクァーリー 幸運 II アップグレード
+tile.void_quarry_upgrade.8.name=ボイドクァーリー 幸運 III アップグレード
+
+uie.colored_blocks.color.0=色付きの%s (白色)
+uie.colored_blocks.color.1=色付きの%s (橙色)
+uie.colored_blocks.color.2=色付きの%s (赤紫色)
+uie.colored_blocks.color.3=色付きの%s (空色)
+uie.colored_blocks.color.4=色付きの%s (黄色)
+uie.colored_blocks.color.5=色付きの%s (黄緑色)
+uie.colored_blocks.color.6=色付きの%s (桃色)
+uie.colored_blocks.color.7=色付きの%s (灰色)
+uie.colored_blocks.color.8=色付きの%s (薄灰色)
+uie.colored_blocks.color.9=色付きの%s (青緑色)
+uie.colored_blocks.color.10=色付きの%s (紫色)
+uie.colored_blocks.color.11=色付きの%s (青色)
+uie.colored_blocks.color.12=色付きの%s (茶色)
+uie.colored_blocks.color.13=色付きの%s (深緑色)
+uie.colored_blocks.color.14=色付きの%s (赤色)
+uie.colored_blocks.color.15=色付きの%s (黒色)
+uie.colored_blocks.color.dyeable=染色%s
+
+tile.filing_cabinet.basic.name=整理箱
+tile.filing_cabinet.advanced.name=整理箱 (発展型)
+tile.filing_cabinet.elite.name=整理箱 (エリート)
+
+tile.redstone_clock.name=レッドストーン時計
+
+tile.trash_can_item.name=ごみ箱 (アイテム)
+tile.trash_can_fluid.name=ごみ箱 (液体)
+tile.trash_can_energy.name=ごみ箱 (エネルギー)
+
+tile.ender_locus.name=エンダー焦点
+tile.convergence_crystal.name=収束クリスタル
+tile.ender_lotus.name=エンダーロータス
+tile.pacifists_bench.name=平和主義者の作業台
+tile.block_update_detector.name=ブロック更新検出器
+tile.advanced_block_update_detector.name=ブロック更新検出器 (発展型)
+tile.drum.name=ドラム缶
+tile.bedrockium_drum.name=ベッドロッキウム製ドラム缶
+tile.magic_wood.name=魔法の原木
+tile.endspark.name=エンドスパーク
+tile.cursed_earth.name=呪われた土壌
+tile.cursed_earth.blessed.name=祝福された土壌
+tile.pure_love.name=ピュアラブ
+tile.marginally_maximised_chest.name=ごくわずかに大きなチェスト
+tile.significantly_shrunk_chest.name=極小チェスト
+tile.radically_reduced_chest.name=超極小チェスト
+tile.sound_muffler.name=消音器
+tile.rain_muffler.name=雨消音器
+
+### Block aliases
+tile.heavenly_block.aliases=天使のブロック
+tile.marginally_maximised_chest.aliases=少し大きめのチェスト
+tile.radically_reduced_chest.aliases=ミニ-チェスト
+tile.significantly_shrunk_chest.aliases=ミニ-チェスト
+tile.underworld_portal.aliases=深き闇へのポータル
+tile.temporal_gate.aliases=終末の千年紀へのポータル
+tile.endspark.aliases=エンダーコア
+tile.inverted_block.aliases=不安定なインゴットのブロック
+tile.magic_wood.aliases=魔法の原木
+tile.decorative_glass.0.aliases=厚手のガラス
+tile.decorative_glass.1.aliases=縁取りガラス
+tile.decorative_glass.2.aliases=ガラスレンガ
+tile.decorative_glass.3.aliases=彫刻ガラス
+tile.decorative_glass.4.aliases=金縁ガラス
+tile.decorative_glass.5.aliases=黒曜石ガラス
+tile.decorative_glass.6.aliases=うずまきガラス
+tile.decorative_glass.7.aliases=グロウストーンガラス
+tile.decorative_glass.8.aliases=ハートガラス
+tile.decorative_glass.9.aliases=四角ガラス
+tile.collector.aliases=エンダーコレクター
+tile.low_temperature_furnace_powerplant.aliases=サバイバリスト発電機
+tile.low_temperature_furnace_substation.aliases=サバイバリスト発電機
+tile.low_temperature_furnace_generator.aliases=サバイバリスト発電機
+tile.lapis_aetherius.0.aliases=ラピス・カエレスティス・アルブス (白色)
+tile.lapis_aetherius.1.aliases=ラピス・カエレスティス・アウランティアクス (橙色)
+tile.lapis_aetherius.2.aliases=ラピス・カエレスティス・プルプラ・アメティスティヌス (赤紫色)
+tile.lapis_aetherius.3.aliases=ラピス・カエレスティス・カエシキウス (空色)
+tile.lapis_aetherius.4.aliases=ラピス・カエレスティス・フラウス (黄色)
+tile.lapis_aetherius.5.aliases=ラピス・カエレスティス・ウィリディス (黄緑色)
+tile.lapis_aetherius.6.aliases=ラピス・カエレスティス・ロセウス (桃色)
+tile.lapis_aetherius.7.aliases=ラピス・カエレスティス・キネレウス (灰色)
+tile.lapis_aetherius.8.aliases=ラピス・カエレスティス・ルクス・キネレウス (薄灰色)
+tile.lapis_aetherius.9.aliases=ラピス・カエレスティス・カッライヌス (青緑色)
+tile.lapis_aetherius.10.aliases=ラピス・カエレスティス・プルプラ (紫色)
+tile.lapis_aetherius.11.aliases=ラピス・カエレスティス・カエルレウス (青色)
+tile.lapis_aetherius.12.aliases=ラピス・カエレスティス・フスクス (茶色)
+tile.lapis_aetherius.13.aliases=ラピス・カエレスティス・パピアエ・ミュルティ (深緑色)
+tile.lapis_aetherius.14.aliases=ラピス・カエレスティス・ルフス (赤色)
+tile.lapis_aetherius.15.aliases=ラピス・カエレスティス・ノクス (黒色)
+tile.giga_torch.aliases=マグナムトーチ
+tile.pacifists_bench.aliases=ピースフルテーブル
+tile.ender_locus.aliases=QED
+
+tile.transfer_node_item.name=搬送ノード (アイテム)
+tile.transfer_node_fluid.name=搬送ノード (液体)
+tile.retrieval_node_item.name=回収ノード (アイテム)
+tile.retrieval_node_fluid.name=回収ノード (液体)
+tile.transfer_node_energy.name=搬送ノード (エネルギー)
+tile.transfer_node_hyper_energy.name=搬送ノード (過剰エネルギー)
+tile.transfer_pipe.name=搬送パイプ
+tile.crossover_pipe.name=クロスオーバーパイプ
+tile.filter_pipe.name=フィルターパイプ
+tile.sorting_pipe.name=分類パイプ
+tile.mod_sorting_pipe.name=Mod別分類パイプ
+tile.rationing_pipe.name=制限パイプ
+tile.hyper_rationing_pipe.name=過剰制限パイプ
+tile.energy_pipe.name=エネルギーパイプ
+tile.energy_extraction_pipe.name=エネルギー抽出パイプ
+
+### Blocks Description
+uie.desc.tile.drum.empty=空
+uie.desc.tile.drum.value=%s: %s / %s
+uie.desc.tile.cursed_earth.normal=Mobを急速にスポーンさせる
+uie.desc.tile.cursed_earth.blessed=友好Mobを急速にスポーンさせる
+uie.desc.tile.pure_love.range=範囲: %d
+uie.desc.tile.sound_muffler.range=範囲: %sブロック
+uie.desc.tile.sound_muffler.volume=音量: %s%%
+uie.desc.tile.rain_muffler.range=範囲: %sブロック
+uie.desc.tile.temporal_gate.0=時の最果てへのポータル
+uie.desc.tile.chandelier.0=半径%dブロック (正方形)
+uie.desc.tile.giga_torch.0=半径%dブロック (正方形)
+
+uie.desc.tile.void_quarry_upgrade.energy=エネルギー消費: %s倍
+uie.desc.tile.void_quarry_upgrade.speed=速度上昇: %s倍
+
+uie.desc.tile.filing_cabinet.contents=内容物:
+uie.desc.tile.filing_cabinet.total=合計: %d個
+uie.desc.tile.filing_cabinet.upgrades=容量アップグレード +%d
+
+uie.desc.filing_cabinet.basic=1種類のアイテムのバリエーションを収納。
+uie.desc.filing_cabinet.advanced=スタック不可アイテムを収納。
+uie.desc.filing_cabinet.elite=あらゆるアイテムを収納。
+
+uie.desc.block_colored_light=発光オフ
+uie.desc.block_colored_ctm=すべての色と接続
+
+#### Items
+item.block_analyzer.name=ブロックアナライザー
+
+item.inverted_ingot.name=反転インゴット
+item.inverted_ingot.stable.name=安定化反転インゴット
+item.inverted_ingot.quasi_normalized.name=準正規化反転インゴット
+
+item.inverted_nugget.name=安定反転塊
+item.bedrockium_ingot.name=ベッドロッキウムインゴット
+
+item.inversion_sigil_inactive.name=不活性な反転のシジル
+item.inversion_sigil_active.name=覚醒した反転のシジル
+item.pseudo_reversion_sigil.name=擬似回帰のシジル
+
+item.builders_wand.name=建築者の杖
+item.sating_axe.name=満腹の斧
+item.erasure_pickaxe.name=抹消のツルハシ
+item.anti_gravity_shovel.name=反重力ショベル
+item.recall_shears.name=回収ばさみ
+item.liminal_sword.name=境界の剣
+item.retrograde_hoe.name=逆行のクワ
+
+item.mob_jar.name=モブ瓶
+
+item.disabled_item.name=無効化されたアイテム '%s'
+
+item.heavenly_ring_feather.name=天界の指輪 (羽毛)
+item.heavenly_ring_dragon.name=天界の指輪 (竜)
+item.heavenly_ring_fairy.name=天界の指輪 (妖精)
+item.heavenly_ring_metal.name=天界の指輪 (金属)
+item.heavenly_ring_magic.name=天界の指輪 (魔法)
+
+item.heavenly_ring_feather.type.0=ちび
+item.heavenly_ring_feather.type.1=天使
+item.heavenly_ring_feather.type.2=嵐
+item.heavenly_ring_feather.type.3=フェニックス
+item.heavenly_ring_feather.type.4=白鳥
+item.heavenly_ring_feather.type.5=カラス
+item.heavenly_ring_feather.type.6=ハヤブサ
+item.heavenly_ring_feather.type.7=コンゴウインコ
+
+item.heavenly_ring_dragon.type.0=赤
+item.heavenly_ring_dragon.type.1=黒檀
+item.heavenly_ring_dragon.type.2=黄金
+item.heavenly_ring_dragon.type.3=リヴァイアサン
+item.heavenly_ring_dragon.type.4=緑
+item.heavenly_ring_dragon.type.5=花
+item.heavenly_ring_dragon.type.6=紫
+item.heavenly_ring_dragon.type.7=月
+
+item.heavenly_ring_fairy.type.0=虹
+item.heavenly_ring_fairy.type.1=ピクシー
+item.heavenly_ring_fairy.type.2=オオカバマダラ
+item.heavenly_ring_fairy.type.3=オナガミズアオ
+item.heavenly_ring_fairy.type.4=秋
+item.heavenly_ring_fairy.type.5=ブラックライト
+item.heavenly_ring_fairy.type.6=宝石バチ
+item.heavenly_ring_fairy.type.7=葉
+
+item.heavenly_ring_magic.type.0=不可視
+item.heavenly_ring_magic.type.1=氷
+item.heavenly_ring_magic.type.2=炎
+item.heavenly_ring_magic.type.3=雷
+item.heavenly_ring_magic.type.4=エンド
+item.heavenly_ring_magic.type.5=プラズマ
+item.heavenly_ring_magic.type.6=放電
+item.heavenly_ring_magic.type.7=ゼリー
+
+item.heavenly_ring_metal.type.0=黄金
+item.heavenly_ring_metal.type.1=白銀
+item.heavenly_ring_metal.type.2=銅
+item.heavenly_ring_metal.type.3=ガラス
+item.heavenly_ring_metal.type.4=ネオンブレード
+item.heavenly_ring_metal.type.5=ナノテク
+item.heavenly_ring_metal.type.6=カゲロウ
+item.heavenly_ring_metal.type.7=スチームパンク
+
+item.watering_can_basic.name=基本じょうろ
+item.watering_can_advanced.name=発展じょうろ
+item.watering_can_elite.name=エリートじょうろ
+
+item.fire_battery.name=火炎バッテリー
+
+item.glove.name=グローブ
+item.golden_bag.name=金の保持のバッグ
+item.xray_glasses.name=X線メガネ
+item.ender_lotus_seed.name=エンダーロータスの種
+item.chunchunmaru.name=ちゅんちゅん丸
+
+item.capacity_upgrade.name=整理箱 容量アップグレード
+
+item.paint_roller.name=ペイントローラー
+
+item.transfer_upgrade_speed.name=スピードアップグレード
+item.transfer_upgrade_filter.name=アイテムフィルター
+item.transfer_upgrade_world_interaction.name=ワールド相互作用アップグレード
+item.transfer_upgrade_stack.name=スタックアップグレード
+item.transfer_upgrade_creative.name=クリエイティブアップグレード
+item.transfer_upgrade_ender_transmitter.name=エンダー送信機
+item.transfer_upgrade_ender_receiver.name=エンダー受信機
+item.transfer_upgrade_search_depth.name=深さ優先探索アップグレード
+item.transfer_upgrade_search_breadth.name=幅優先探索アップグレード
+item.transfer_upgrade_search_round_robin.name=擬似ラウンドロビンアップグレード
+item.transfer_upgrade_adv_filter.name=高度なアイテムフィルター
+
+### Item Description
+uie.desc.item.inverted_ingot.1=このインゴットは急速に劣化しています…
+uie.desc.item.inverted_ingot.2=%s秒後に爆縮します！
+uie.desc.item.inverted_ingot.3=投げ捨てたり作業台を閉じたりしても爆縮します。
+uie.desc.item.inverted_ingot.4=スタック不可。
+uie.desc.item.inverted_ingot.5=バニラの作業台以外ではクラフトできません。
+uie.desc.item.inverted_ingot.c=クリエイティブで入手。爆縮しません。
+uie.desc.item.inverted_ingot.quasi_normalized=このインゴットはさらなる潜在能力を秘めており、爆縮しません。
+
+uie.desc.item.inverted_ingot.stable=このインゴットは安定化されており、爆縮しません。
+uie.desc.item.inversion_sigil_active.uses=残り使用回数: %s
+
+uie.desc.item.mob_jar.full=中身: §f%s
+uie.desc.item.mob_jar.empty=空
+
+uie.desc.item.heavenly_ring.1=現在: %s
+uie.desc.item.heavenly_ring.2=[%s]で翼を切り替え (%s/%s)
+uie.desc.item.heavenly_ring.nohotbarneeded=[§a%s§7] インベントリから切り替え
+
+uie.desc.item.watering_can.activated=自動モード: ON (切替)
+uie.desc.item.watering_can.deactivated=自動モード: OFF (切替)
+uie.desc.item.watering_can.area=範囲: %dx%d
+
+uie.desc.item.fire_battery.1=RF %s / %s
+
+uie.desc.item.glove.1=§r[§6%s§r]§bを押して有効化
+uie.desc.item.glove.2=§9+2,147,483,647 そよ風投影
+uie.desc.item.glove.3=§7§o追伸: そよ風投影には何の効果もありません。
+
+uie.desc.item.chunchunmaru.1=すごくかっこいい名前だ
+
+uie.desc.item.capacity_upgrade.1=最大容量: +%s
+uie.desc.item.capacity_upgrade.2=最大アップグレード数: %s
+
+uie.desc.item.unbreakable=不壊
+
+uie.desc.item.builders_wand.1=一度に最大%sブロックまで設置可能
+
+uie.desc.item.paint_roller.0=[§a%s§7] 染色可能ブロックを着色
+uie.desc.item.paint_roller.1=[§a%s§7] 空間に向かってHEX色を選択
+uie.desc.item.paint_roller.2=[§aスニーク §7+ §a%s§7] ラインモードを使用
+uie.desc.item.paint_roller.3=[§a%s§7] 染色可能ブロックから色をコピー
+uie.desc.item.paint_roller.nohotbarneeded=[§a%s§7] インベントリから編集
+
+uie.desc.item.golden_bag.nohotbarneeded=[§a%s§7] インベントリから開く
+
+### Item aliases
+item.heavenly_ring_magic.aliases=天使の輪
+item.heavenly_ring_metal.aliases=天使の輪
+item.heavenly_ring_fairy.aliases=天使の輪
+item.heavenly_ring_dragon.aliases=天使の輪
+item.heavenly_ring_feather.aliases=天使の輪
+item.builders_wand.aliases=建築者の杖
+item.pseudo_reversion_sigil.aliases=除算のシジル
+item.inversion_sigil_active.aliases=除算のシジル
+item.inversion_sigil_inactive.aliases=除算のシジル
+item.anti_gravity_shovel.aliases=侵食のショベル
+item.mob_jar.aliases=金の投げ縄
+item.fire_battery.aliases=発熱するコイル
+item.block_analyzer.aliases=携帯スキャナー
+item.xray_glasses.aliases=ソナーゴーグル
+item.inverted_ingot.aliases=不安定なインゴット
+item.inverted_ingot.stable.aliases=メビウス "不安定/安定" インゴット
+item.chunchunmaru.aliases=鬼哭
+item.ender_lotus_seed.aliases=エンダーリリーの種
+
+#### Elements
+### Materials
+material.bedrockium_uie=ベッドロッキウム
+material.bedrockium_uie.ability=重量級
+material.magical_wood=魔法の原木
+material.magical_wood.ability=魔法改変
+material.inverted=反転
+material.inverted.ability=完全反転
+
+### Gui
+## Gui Titles
+uie.gui.title.trash_can=ごみ箱
+uie.gui.title.trash_can_fluid=ごみ箱 (液体)
+uie.gui.title.paint_roller=色を選択:
+uie.gui.title.item_transfer_node.name=搬送ノード (アイテム)
+uie.gui.title.item_retrieval_node.name=回収ノード (アイテム)
+uie.gui.title.fluid_transfer_node.name=搬送ノード (液体)
+uie.gui.title.fluid_retrieval_node.name=回収ノード (液体)
+uie.gui.title.energy_transfer_node.name=搬送ノード (エネルギー)
+uie.gui.title.hyper_energy_transfer_node.name=搬送ノード (過剰エネルギー)
+
+gui.title.filter_pipe.name=フィルターパイプ
+gui.title.filter.name=フィルター
+
+## Gui Strings
+uie.gui.text.ender_locus.energy-tick= RF/t
+uie.gui.text.ender_locus.flux_strength=フラックス強度: %s
+
+uie.gui.text.trading_post.villager_count=%,d人の村人を発見
+uie.gui.text.trading_post.search_hint=検索...
+
+uie.gui.text.quarry.state.1=停止中
+uie.gui.text.quarry.state.2=液体搬出先を待機中
+uie.gui.text.quarry.state.3=アイテム搬出先を待機中
+uie.gui.text.quarry.state.4=エネルギー待機中
+uie.gui.text.quarry.state.5=エネルギー不足で減速中
+uie.gui.text.quarry.state.6=完了
+uie.gui.text.quarry.state.7=稼働中
+
+uie.gui.text.quarry.detail.1=クァーリーは停止しています。
+uie.gui.text.quarry.detail.2=クァーリーの液体バッファが満杯です。
+uie.gui.text.quarry.detail.3=クァーリーのアイテムバッファが満杯です。
+uie.gui.text.quarry.detail.4=クァーリーのエネルギーが不足しています。
+uie.gui.text.quarry.detail.5=クァーリーは稼働中ですが、エネルギー不足のため最高速度で動作していません。
+uie.gui.text.quarry.detail.6.1=クァーリーは%dブロックを採掘して完了しました%s
+uie.gui.text.quarry.detail.6.2=（残り%d個のアイテムを保持中）
+uie.gui.text.quarry.detail.7.1=クァーリーは現在 (%d %d %d) で稼働中。採掘/スキャン済み: %dブロック。%s
+uie.gui.text.quarry.detail.7.2= 推定残り時間: %s。
+
+uie.gui.text.quarry.scanmessage.1=ボイドマーカーの境界を検出しました。(%d %d) から (%d %d) までの作業範囲を設定します。必要ステップ数: %d。
+uie.gui.text.quarry.scanmessage.2=%d個のボイドマーカーから境界を検出しました。複合的な作業範囲を設定します。必要ステップ数: %d。
+uie.gui.text.quarry.scanmessage.3=(%d %d %d) のボイドマーカーで境界を設定できませんでした。
+uie.gui.text.quarry.scanmessage.4=クァーリーの周囲にボイドマーカーが見つかりませんでした。
+uie.gui.text.quarry.scanmessage.5=マーカーの連結を完了できませんでした。最後のマーカー位置: (%d %d %d)。
+
+uie.gui.text.quarry.marker_mode.1.1=長方形エリア
+uie.gui.text.quarry.marker_mode.1.2=連結した最初の3個のマーカーから長方形の境界を設定します。
+uie.gui.text.quarry.marker_mode.2.1=直方体エリア
+uie.gui.text.quarry.marker_mode.2.2=1辺%dブロックの直方体範囲を設定します。スニーク＋右クリックでサイズを調整できます。
+uie.gui.text.quarry.marker_mode.2.3=直方体サイズを%dに拡大しました。
+uie.gui.text.quarry.marker_mode.3.1=直角多角形エリア
+uie.gui.text.quarry.marker_mode.3.2=マーカーで閉じたループを作り、任意のサイズ・形状の直角多角形範囲を設定します。
+
+uie.gui.text.cabinet.sort.title=並び替え順
+uie.gui.text.cabinet.sort.name=名前順
+uie.gui.text.cabinet.sort.mod_id=Mod順
+uie.gui.text.cabinet.sort.count=個数順
+uie.gui.text.cabinet.sort.ore_dict=鉱石辞書順
+
+uie.gui.text.cabinet.scroll.title=スクロール方向
+uie.gui.text.scroll.horizontal=横方向
+uie.gui.text.scroll.vertical=縦方向
+
+uie.gui.text.cabinet.slot_dir.title=スロット配置方向
+uie.gui.text.slot_dir.horizontal=横方向
+uie.gui.text.slot_dir.vertical=縦方向
+
+uie.gui.text.paint_roller.paintstripper=塗装剥離モード
+
+uie.gui.text.cancel=キャンセル
+uie.gui.text.confirm=確定
+uie.gui.text.continue=続行
+
+## Gui Tooltips
+uie.gui.tooltip.generator.energy-max=RF: %s / %s
+
+uie.gui.tooltip.trading_post.help.0=§7取引の操作方法:
+uie.gui.tooltip.trading_post.help.1=§6左クリック§7で取引
+uie.gui.tooltip.trading_post.help.2=§6Shift + 左クリック§7で1スタック取引
+uie.gui.tooltip.trading_post.help.3=§6Alt + 左クリック§7で取引をお気に入り登録
+uie.gui.tooltip.trading_post.help.4=§6右クリック§7で村人をハイライト表示
+uie.gui.tooltip.trading_post.help.5=検索可能な対象:
+uie.gui.tooltip.trading_post.help.6=§7 - アイテム名
+uie.gui.tooltip.trading_post.help.7=§7    - 先頭に「%s」または「%s」を付けると
+uie.gui.tooltip.trading_post.help.8=§7       購入/売却のみの取引で絞り込めます
+uie.gui.tooltip.trading_post.help.9=§7       例: 「%s火打石」で火打石を売却している
+uie.gui.tooltip.trading_post.help.10=§7       取引のみを検索できます
+uie.gui.tooltip.trading_post.help.11=§7 - アイテムのツールチップ
+uie.gui.tooltip.trading_post.help.12=§7 - 村人の職業
+uie.gui.tooltip.trading_post.help.13=§7 - 村人の名札
+
+uie.gui.tooltip.cabinet.storage=容量: %s / %s
+uie.gui.tooltip.cabinet.slot=スロット: %s / %s
+uie.gui.tooltip.cabinet.upgrades=アップグレード: %d / %d
+uie.gui.tooltip.cabinet.search=検索
+
+uie.gui.tooltip.paint_roller.help.0=§7ブロックの色は16ビットに制限されて
+uie.gui.tooltip.paint_roller.help.1=§7いるため、HEX値のRGB各成分は
+uie.gui.tooltip.paint_roller.help.2=§7最も近い8の倍数へと
+uie.gui.tooltip.paint_roller.help.3=§7切り捨てられます
+
+uie.gui.tooltip.paint_roller.help2.0=§7今のようにペイントローラーの横に
+uie.gui.tooltip.paint_roller.help2.1=§7星が付いている場合、発光切替などの
+uie.gui.tooltip.paint_roller.help2.2=§7追加機能を持つブロックから色を
+uie.gui.tooltip.paint_roller.help2.3=§7コピーしたことを意味します。
+uie.gui.tooltip.paint_roller.help2.4=§7追加機能を持つ別の染色可能ブロックを
+uie.gui.tooltip.paint_roller.help2.5=§7塗ると、その切替状態も一緒に変わります。
+uie.gui.tooltip.paint_roller.help2.6=§7
+uie.gui.tooltip.paint_roller.help2.7=§7豆知識: 切替機能付きの染色可能ブロックが
+uie.gui.tooltip.paint_roller.help2.8=§72通りの状態しか持てないのは、色情報を
+uie.gui.tooltip.paint_roller.help2.9=§7保存した後に追加データ用として文字通り
+uie.gui.tooltip.paint_roller.help2.10=§71ビットしか残っていないためです。
+
+# These are the prefixes used in the search bar of the trading post
+# For example: searching "sell:emerald" will find all trades that sell emeralds
+# If you are translating this, please make sure it's something short
+uie.gui.tooltip.trading_post.search.buy_prefix=buy:
+uie.gui.tooltip.trading_post.search.sell_prefix=sell:
+#
+
+## World conversion warning gui
+uie.world_conversion.warning_enabled.client=警告！！\n\n§aExtra Utilities§f MODが §aUtilities in Excess§f に置き換えられました。\n「はい」を押すと、ワールド内のすべてのExtra Utilitiesアイテムが\nUtilities in Excessの対応アイテムに置き換わります。\n続行する前にこのワールドのバックアップを取ることを推奨します。
+uie.world_conversion.warning_enabled.server=警告！！ Extra Utilities MODが Utilities in Excess に置き換えられました。「/fml confirm」と入力すると、ワールド内のすべてのExtra Utilitiesアイテムが Utilities in Excess の対応アイテムに置き換わります。続行する前にこのワールドのバックアップを取ることを推奨します。
+uie.world_conversion.warning_disabled.client=警告！！\n\n§aExtra Utilities§f MODが削除されましたが、§aUtilities in Excess\n§4§l§nワールド変換システムが無効になっています！！ §rこのまま続行すると、\nワールド内のすべてのExtra Utilitiesのアイテムとブロックが§l永久に削除されます§r。\nUtilities in Excessのワールド変換システムはコンフィグで有効化できます\n（§aPostea§r MODが必要です）
+uie.world_conversion.warning_disabled.server=警告！！ Extra Utilities MODが削除されましたが、Utilities in Excess のワールド変換システムが無効になっています！このまま続行すると、ワールド内のすべてのExtra Utilitiesのアイテムとブロックが永久に削除されます。Utilities in Excess のワールド変換システムはコンフィグで有効化できます（Postea MODが必要です）。
+
+### Chat 
+uie.chat.quarry.finished=(%d %d %d) (DIM %d) のボイドクァーリーが完了しました。
+
+uie.chat.block_analyzer.header=-----ブロック解析-----
+uie.chat.block_analyzer.blockid=ブロックID: %s
+uie.chat.block_analyzer.blockmeta=ブロックメタ値: %s
+uie.chat.block_analyzer.foundTE=-----TileEntity %s を検出-----
+uie.chat.block_analyzer.nbttag=%s: %s
+uie.chat.block_analyzer.footer=-----解析完了-----
+
+uie.chat.inversion_ritual.header=反転の儀式:
+uie.chat.inversion_ritual.time= - 適切な時刻である: %s
+uie.chat.inversion_ritual.redstone= - レッドストーンの輪が描かれている: %s
+uie.chat.inversion_ritual.grass= - 自然の土に囲まれている: %s
+uie.chat.inversion_ritual.darkness= - 光がない: %s
+uie.chat.inversion_ritual.moon= - 月が見える: %s
+uie.chat.inversion_ritual.complete=儀式が成功しました！反転のシジルが変化しました。
+
+uie.chat.pseudo_reversion_ritual.header=擬似回帰の儀式:
+uie.chat.pseudo_reversion_ritual.difficultyPeaceful= - 難易度が不適切: 世界が平和すぎる
+chat.pseudo_reversion_ritual.correctDimension= - ディメンションが適切: ✓ 
+uie.chat.pseudo_reversion_ritual.incorrectDimensionOverworld= - ディメンションが不適切: 自然の土が多すぎる 
+uie.chat.pseudo_reversion_ritual.incorrectDimensionNether= - ディメンションが不適切: 暑すぎる 
+uie.chat.pseudo_reversion_ritual.incorrectDimensionOther= - ディメンションが不適切: あまりにも異世界すぎる
+uie.chat.pseudo_reversion_ritual.chestNorthContents= - 北のチェスト: %s
+uie.chat.pseudo_reversion_ritual.chestEastContents= - 東のチェスト: %s
+uie.chat.pseudo_reversion_ritual.chestSouthContents= - 南のチェスト: %s
+uie.chat.pseudo_reversion_ritual.chestWestContents= - 西のチェスト: %s
+uie.chat.pseudo_reversion_ritual.spiral= - レッドストーンと糸の螺旋が正しく描かれている: %s
+uie.chat.pseudo_reversion_ritual.complete=幸運を祈る。生き延びることこそが鍵だ…
+uie.chat.pseudo_reversion_ritual.ready=儀式を執り行え
+uie.chat.pseudo_reversion_ritual.death=残念ながら、あなたの早すぎる死により儀式は実を結ばなかった…
+uie.chat.pseudo_reversion_ritual.leftEnd=残念ながら、あなたの突然の離脱により儀式は実を結ばなかった…
+uie.chat.pseudo_reversion_ritual.onequarter=よく耐えているが、道のりはまだ長い。%s体のMobを撃破。
+uie.chat.pseudo_reversion_ritual.twoquarters=折り返し地点だ。やり遂げられるか？ %s体のMobを撃破。
+uie.chat.pseudo_reversion_ritual.threequarters=もうすぐ完了だ、気を抜くな。%s体のMobを撃破。
+uie.chat.pseudo_reversion_ritual.victory=あなたは自らの力を証明し、褒美としてシジルが新たに蘇った。大切にするがいい。
+
+uie.chat.heavenly_ring_modify=指輪の見た目を「%s」に変更しました。
+
+uie.chat.advanced_block_update_detector.toggle=%s面のレッドストーン出力を%sに設定しました。
+
+uie.chat.rain_muffler.global_enable=雨音に対する感覚を鈍らせた
+uie.chat.rain_muffler.global_disable=雨音が再び聞こえるようになった
+
+uie.chat.collector.range=範囲: %sブロック
+
+uie.chat.portal.blocked=§5§oポータルはかき消えてしまった…向こう側が塞がっているか、失われているのかもしれない。
+
+uie.chat.underworld.safe=§5§o見られている気配が消えた。
+uie.chat.underworld.aggressive=§5§o背筋がぞくりとする。何かがあなたの存在を拒んでいる。
+
+### Attributes
+attribute.name.utilitiesinexcess.magic_damage=魔法ダメージ
+
+### WAILA 
+uie.waila.quarry.state=状態: %s
+uie.waila.marker.state=モード: %s
+uie.waila.timeleft.state=推定残り時間: %s
+
+uie.waila.generators.fuel=燃料: %s
+
+uie.waila.rain_muffler.global_enabled=雨音ミュート中
+uie.waila.rain_muffler.global_disabled=雨音ミュート解除
+
+### Death messages
+death.attack.underworld-ghost=%1$sは暗闇を恐れなかった
+death.attack.inverted_ingot=%1$sの内臓が反転してしまった！
+
+### Keys
+uie.key.categories.uie=Utilities in Excess
+uie.key.glove=グローブを使用
+
+uie.key.rclick=右クリック
+uie.key.lclick=左クリック
+uie.key.mclick=中クリック
+
+#### Config
+uie.config.blocks=ブロック
+#uie.config.title.blocks.tooltip=
+uie.config.blocks.spikes=スパイク
+#uie.config.blocks.spikes.tooltip=
+uie.config.blocks.cursed_earth=呪われた / 祝福された土壌
+#uie.config.blocks.cursed_earth.tooltip=
+uie.config.blocks.muffler=消音器
+#uie.config.blocks.muffler.tooltip=
+uie.config.blocks.chandelier=シャンデリア
+#uie.config.blocks.chandelier.tooltip=
+uie.config.blocks.giga_torch=ギガトーチ
+#uie.config.blocks.giga_torch.tooltip=
+uie.config.blocks.smart_pump=スマートポンプ
+#uie.config.blocks.smart_pump.tooltip=
+uie.config.blocks.void_quarry=ボイドクァーリー
+#uie.config.blocks.void_quarry.tooltip=
+uie.config.blocks.pure_love=ピュアラブ
+#uie.config.blocks.pure_love.tooltip=
+uie.config.blocks.pacifists_bench=平和主義者の作業台
+#uie.config.blocks.pacifists_bench.tooltip=
+uie.config.blocks.ender_lotus=エンダーロータス
+#uie.config.blocks.ender_lotus.tooltip=
+uie.config.blocks.colored_blocks=色付きブロック
+#uie.config.blocks.colored_blocks.tooltip=
+uie.config.blocks.filing_cabinets=整理箱
+#uie.config.blocks.filing_cabinets.tooltip=
+uie.config.generators=発電機
+#uie.config.generators.tooltip=
+uie.config.dimensions=ディメンション
+#uie.config.dimensions.tooltip=
+uie.config.dimension.underworld=地下世界
+#uie.config.dimension.underworld.tooltip=
+uie.config.dimension.end_of_time=時の最果て
+#uie.config.dimension.end_of_time.tooltip=
+uie.config.items=アイテム
+#uie.config.items.tooltip=
+uie.config.items.inverted_tools=反転ツール
+#uie.config.items.inverted_tools.tooltip=
+uie.config.items.inversion=反転の儀式
+#uie.config.items.inversion.tooltip=
+uie.config.items.heavenly_rings=天界の指輪
+#uie.config.items.heavenly_rings.tooltip=
+uie.config.items.watering_can=じょうろ
+#uie.config.items.watering_can.tooltip=
+uie.config.items.watering_can_tier=じょうろのティア
+#uie.config.items.watering_can_tier.tooltip=
+uie.config.items.watering_can_flowering=じょうろの開花効果
+#uie.config.items.watering_can_flowering.tooltip=
+uie.config.items.builders_wands=建築者の杖
+#uie.config.items.builders_wands.tooltip=
+uie.config.items.transfer=搬送ノード
+#uie.config.items.transfer.tooltip=
+uie.config.other=その他
+#uie.config.other.tooltip=
+uie.config.recipes=レシピ
+#uie.config.recipes.tooltip=
