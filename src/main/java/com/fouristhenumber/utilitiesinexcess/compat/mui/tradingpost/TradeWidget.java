@@ -111,6 +111,7 @@ public class TradeWidget extends ParentWidget<TradeWidget> implements Interactab
 
         ProgressWidget progress = new TradeProgressWidget().direction(ProgressWidget.Direction.RIGHT)
             .texture(GuiTextures.PROGRESS_ARROW, 20)
+            .size(20)
             .value(new DoubleValue.Dynamic(() -> {
                 AccessorMerchantRecipe trade = (AccessorMerchantRecipe) getRecipe();
                 if (trade == null) return 0.69;
@@ -121,7 +122,7 @@ public class TradeWidget extends ParentWidget<TradeWidget> implements Interactab
         Flow wholeRow = Flow.row()
             .coverChildren()
             .padding(1)
-            .childPadding(2)
+            .childPadding(1)
             .child(inputItems)
             .child(progress)
             .child(itemToSell);

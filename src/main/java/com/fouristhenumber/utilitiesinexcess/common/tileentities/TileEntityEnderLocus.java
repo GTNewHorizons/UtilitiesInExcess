@@ -179,6 +179,7 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
         // Progress bar
         panel.child(
             new ProgressWidgetNEI().texture(PROGRESS_ARROW, 20)
+                .size(20)
                 .value(new DoubleSyncValue(() -> (double) craftingSyncer.getIntValue() / recipeCost))
                 .marginTop(33)
                 .marginLeft(97));
