@@ -23,17 +23,16 @@ public class TileEntityRedstoneClock extends TileEntity {
 
         boolean prevOutput = outputOn;
 
-        if (powered) {
-            outputOn = false;
-            timer = 20;
-            pulseTicksRemaining = 0;
-        } else if (outputOn) {
+        if (outputOn) {
             if (pulseTicksRemaining > 0) {
                 pulseTicksRemaining--;
             } else {
                 outputOn = false;
                 timer = 18;
             }
+        } else if (powered) {
+            timer = 20;
+            pulseTicksRemaining = 0;
         } else if (timer > 0) {
             timer--;
             if (timer == 0) {
@@ -72,6 +71,7 @@ public class TileEntityRedstoneClock extends TileEntity {
         powered = nbt.getBoolean("powered");
         outputOn = nbt.getBoolean("outputOn");
         timer = nbt.getInteger("timer");
+        pulseTicksRemaining = nbt.getInteger("pulseTicksRemaining");
     }
 
     @Override
@@ -80,5 +80,6 @@ public class TileEntityRedstoneClock extends TileEntity {
         nbt.setBoolean("powered", powered);
         nbt.setBoolean("outputOn", outputOn);
         nbt.setInteger("timer", timer);
+        nbt.setInteger("pulseTicksRemaining", pulseTicksRemaining);
     }
 }
