@@ -2,6 +2,7 @@ package com.fouristhenumber.utilitiesinexcess.common.items;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockEnchantmentTable;
+import net.minecraft.client.Minecraft;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityItem;
@@ -50,6 +51,11 @@ public class ItemInversionSigilInactive extends Item {
         long low = (MIDNIGHT - WINDOW_TICKS);
         long high = (MIDNIGHT + WINDOW_TICKS);
         return time >= low && time <= high;
+    }
+
+    @Override
+    public boolean hasEffect(ItemStack par1ItemStack, int pass) {
+        return isWithinMidnightWindow(Minecraft.getMinecraft().theWorld.getWorldTime() % 24000);
     }
 
     @Override
