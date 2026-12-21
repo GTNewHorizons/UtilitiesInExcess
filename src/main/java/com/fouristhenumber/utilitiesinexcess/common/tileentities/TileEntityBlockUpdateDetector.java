@@ -27,7 +27,7 @@ public class TileEntityBlockUpdateDetector extends TileEntity {
     public void onNeighborUpdate() {
         if (!isProvidingPower) {
             isProvidingPower = true;
-            pulseTimer++;
+            pulseTimer = 2;
             updateBlockState();
             worldObj.notifyBlocksOfNeighborChange(xCoord, yCoord, zCoord, getBlockType());
             worldObj.scheduleBlockUpdate(xCoord, yCoord, zCoord, getBlockType(), 1);
