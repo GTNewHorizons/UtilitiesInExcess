@@ -1,106 +1,83 @@
 package com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart;
 
+import static com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.UIEFMPRecipe.fixed;
+import static com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.UIEFMPRecipe.part;
+import static com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.UIEFMPRecipe.rawBlock;
+import static net.minecraft.item.Item.getItemFromBlock;
+
 import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.CraftingManager;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.RecipeSorter;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
-import com.fouristhenumber.utilitiesinexcess.common.recipe.DisableableItemStack;
+import com.fouristhenumber.utilitiesinexcess.config.items.InversionConfig;
+import com.google.common.collect.ImmutableMap;
 
 import codechicken.microblock.EdgeMicroClass;
 import codechicken.microblock.FaceMicroClass;
-import codechicken.microblock.ItemMicroPart;
-import codechicken.microblock.MicroMaterialRegistry;
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public class FMPRecipeLoader {
 
-    private static final String MISSING_MATERIAL = "forgemicroblock:missing";
-
     public static void run() {
 
-        int materialCount = FMPMaterials.materialCount();
-        for (int id = 0; id < materialCount; id++) {
-            String materialName = MicroMaterialRegistry.materialName(id);
-            if (materialName == null || materialName.isEmpty()
-                || MISSING_MATERIAL.equals(materialName)
-                || MicroMaterialRegistry.getMaterial(materialName) == null) {
-                continue;
-            }
-            NBTTagCompound tag = new NBTTagCompound();
-            tag.setString("mat", materialName);
+        RecipeSorter.register(
+            "utilitiesinexcess:micro_shape",
+            UIEFMPRecipe.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
 
-            // Pipe Jacket
-            addShapedRecipe(
-                withTag(FMPItems.UE_MULTI_PART.newItemStack(8, 0), tag),
-                "CCC",
-                "CWC",
-                "CCC",
-                'W',
-                new ItemStack(Blocks.wool, 1, OreDictionary.WILDCARD_VALUE),
-                'C',
-                ItemMicroPart.create((FaceMicroClass.getClassId() << 8) | 1, materialName) // Cover
-            );
+        int face = FaceMicroClass.getClassId() << 8;
+        int edge = EdgeMicroClass.getClassId() << 8;
 
-            // Fence
-            addShapedRecipe(
-                withTag(FMPItems.UE_MULTI_PART.newItemStack(2, 1), tag),
-                "pPp",
-                "pPp",
-                " P ",
-                'p',
-                ItemMicroPart.create((EdgeMicroClass.getClassId() << 8) | 2, materialName), // Post
-                'P',
-                ItemMicroPart.create((EdgeMicroClass.getClassId() << 8) | 4, materialName) // Pillar
-            );
+        // Pipe Jacket
+        GameRegistry.addRecipe(
+            new UIEFMPRecipe(
+                FMPItems.UE_MULTI_PART.newItemStack(8, 0),
+                "CCC" + "CWC" + "CCC",
+                ImmutableMap.of(
+                    'C',
+                    part(face | 1), // Cover
+                    'W',
+                    fixed(getItemFromBlock(Blocks.wool), OreDictionary.WILDCARD_VALUE))));
 
-            // Wall
-            addShapedRecipe(
-                withTag(FMPItems.UE_MULTI_PART.newItemStack(5, 2), tag),
-                " B ",
-                "SBS",
-                "SBS",
-                'B',
-                MicroMaterialRegistry.getMaterial(materialName)
-                    .getItem(), // Block the material is derived from
-                'S',
-                ItemMicroPart.create((FaceMicroClass.getClassId() << 8) | 4, materialName) // Slab
-            );
+        // Fence
+        GameRegistry.addRecipe(
+            new UIEFMPRecipe(
+                FMPItems.UE_MULTI_PART.newItemStack(2, 1),
+                "pPp" + "pPp" + " P ",
+                ImmutableMap.of(
+                    'p',
+                    part(edge | 2), // Post
+                    'P',
+                    part(edge | 4)))); // Pillar
 
-            // Sphere
-            addShapedRecipe(
-                withTag(FMPItems.UE_MULTI_PART.newItemStack(1, 3), tag),
-                "CSC",
-                "SUS",
-                "CSC",
-                'S',
-                ItemMicroPart.create((FaceMicroClass.getClassId() << 8) | 4, materialName), // Slab
-                'U',
-                ModBlocks.INVERTED_BLOCK.newItemStack(),
-                'C',
-                ItemMicroPart.create((FaceMicroClass.getClassId() << 8) | 1, materialName) // Cover
-            );
-        }
-    }
+        // Wall
 
-    public static ItemStack withTag(ItemStack stack, NBTTagCompound tag) {
-        stack.setTagCompound(tag);
-        return stack;
-    }
+        GameRegistry.addRecipe(
+            new UIEFMPRecipe(
+                FMPItems.UE_MULTI_PART.newItemStack(5, 2),
+                " B " + "SBS" + "SBS",
+                ImmutableMap.of(
+                    'S',
+                    part(face | 4), // Slab
+                    'B',
+                    rawBlock())));
 
-    private static boolean addShapedRecipe(Object outputObject, Object... params) {
-        if (!DisableableItemStack.isEnabled(outputObject)) return false;
-        for (Object param : params) {
-            if (!DisableableItemStack.isEnabled(param)) return false;
-        }
-        ItemStack output = DisableableItemStack.getItem(outputObject);
-        if (output == null) return false;
-        NBTShapedRecipe recipe = NBTShapedRecipe.fromParams(output, DisableableItemStack.parseParams(params));
-        if (recipe == null) return false;
-        CraftingManager.getInstance()
-            .getRecipeList()
-            .add(recipe);
-        return true;
+        // Sphere
+        GameRegistry.addRecipe(
+            new UIEFMPRecipe(
+                FMPItems.UE_MULTI_PART.newItemStack(1, 3),
+                "CSC" + "SUS" + "CSC",
+                ImmutableMap.of(
+                    'S',
+                    part(face | 4), // Slab
+                    'U',
+                    fixed(
+                        InversionConfig.INSTANCE.enableInvertedIngot ? ModBlocks.INVERTED_BLOCK.getItem()
+                            : getItemFromBlock(Blocks.diamond_block),
+                        0), // Inverted block or fallback diamond block
+                    'C',
+                    part((face | 1))))); // Cover
     }
 }
