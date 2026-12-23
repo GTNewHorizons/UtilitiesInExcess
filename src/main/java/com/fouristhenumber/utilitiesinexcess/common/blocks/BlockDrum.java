@@ -25,11 +25,13 @@ import net.minecraftforge.fluids.IFluidContainerItem;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.cleanroommc.modularui.utils.NumberFormat;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityDrum;
 import com.fouristhenumber.utilitiesinexcess.utils.FluidColorCache;
+import com.gtnewhorizon.gtnhlib.chat.customcomponents.ChatComponentFluid;
+import com.gtnewhorizon.gtnhlib.chat.customcomponents.ChatComponentFluidName;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 import com.gtnewhorizon.gtnhlib.client.model.color.IBlockColor;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -89,10 +91,10 @@ public class BlockDrum extends BlockContainer implements IBlockColor {
         player.addChatMessage(
             new ChatComponentTranslation(
                 "uie.desc.tile.drum.value",
-                fluid == null ? StatCollector.translateToLocalFormatted("uie.desc.tile.drum.empty")
-                    : fluid.getLocalizedName(),
-                fluid == null ? 0 : NumberFormat.DEFAULT.format(fluid.amount),
-                NumberFormat.DEFAULT.format(capacity)));
+                fluid == null ? new ChatComponentTranslation("uie.desc.tile.drum.empty")
+                    : new ChatComponentFluidName(fluid),
+                new ChatComponentFluid(fluid == null ? 0 : fluid.amount),
+                new ChatComponentFluid(capacity)));
 
         return false;
     }
@@ -389,8 +391,8 @@ public class BlockDrum extends BlockContainer implements IBlockColor {
                 StatCollector.translateToLocalFormatted(
                     "uie.desc.tile.drum.value",
                     fluidName,
-                    fluid == null ? 0 : NumberFormat.DEFAULT.format(fluid.amount),
-                    NumberFormat.DEFAULT.format(capacity)));
+                    NumberFormatUtil.formatFluid(fluid == null ? 0 : fluid.amount),
+                    NumberFormatUtil.formatFluid(capacity)));
         }
     }
 }

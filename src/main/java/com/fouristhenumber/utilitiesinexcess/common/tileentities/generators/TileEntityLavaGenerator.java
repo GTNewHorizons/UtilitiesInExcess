@@ -23,7 +23,10 @@ import com.fouristhenumber.utilitiesinexcess.utils.mui.FilteredFluidSlotSyncHand
 public class TileEntityLavaGenerator extends TileEntityBaseGenerator implements IFluidHandler {
 
     protected FluidStack fluid;
-    protected FluidStackTank fluidTank = new FluidStackTank(() -> fluid, fluidStack -> fluid = fluidStack, 4000);
+    protected FluidStackTank fluidTank = new FluidStackTank(() -> fluid, fluidStack -> {
+        fluid = fluidStack;
+        this.markDirty();
+    }, 4000);
 
     public TileEntityLavaGenerator() {
         super(lavaGeneratorRFCapacity);

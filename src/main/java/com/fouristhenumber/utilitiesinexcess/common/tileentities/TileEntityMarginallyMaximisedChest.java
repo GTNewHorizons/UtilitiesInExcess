@@ -40,18 +40,15 @@ public class TileEntityMarginallyMaximisedChest extends TileEntity implements II
             if (this.chestContents[index].stackSize <= count) {
                 itemstack = this.chestContents[index];
                 this.chestContents[index] = null;
-                this.markDirty();
-                return itemstack;
             } else {
                 itemstack = this.chestContents[index].splitStack(count);
 
                 if (this.chestContents[index].stackSize == 0) {
                     this.chestContents[index] = null;
                 }
-
-                this.markDirty();
-                return itemstack;
             }
+            this.markDirty();
+            return itemstack;
         } else {
             return null;
         }
@@ -114,7 +111,7 @@ public class TileEntityMarginallyMaximisedChest extends TileEntity implements II
         for (int index = 0; index < nbttaglist.tagCount(); index++) {
             NBTTagCompound nbttagcompound1 = nbttaglist.getCompoundTagAt(index);
             int slot = nbttagcompound1.getByte("Slot") & 255;
-            if (slot >= 0 && slot < getSizeInventory()) {
+            if (slot < getSizeInventory()) {
                 setInventorySlotContents(slot, ItemStack.loadItemStackFromNBT(nbttagcompound1));
             }
         }

@@ -173,7 +173,7 @@ public final class ItemGridTooltip {
             int i = cells - 1;
             int cellX = gridX + (i % columns) * CELL;
             int cellY = gridY + (i / columns) * CELL;
-            String badge = EnumChatFormatting.YELLOW + "+" + (stacks.size() - iconCells);
+            String badge = EnumChatFormatting.YELLOW + "+" + NumberFormatUtil.formatNumber(stacks.size() - iconCells);
             font.drawStringWithShadow(
                 badge,
                 cellX + (ICON_SIZE - font.getStringWidth(badge)) / 2,

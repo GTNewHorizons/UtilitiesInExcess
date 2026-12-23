@@ -22,6 +22,10 @@ import com.fouristhenumber.utilitiesinexcess.transfer.walk.targeting.TargetResol
 
 public class FluidTransferNodeLogic extends BaseFluidTransferNodeLogic {
 
+    /** Water collected per operation with one World Interaction Upgrade, and what each further one adds. */
+    public static final int WATER_PER_OPERATION = 1000;
+    public static final int WATER_PER_EXTRA_UPGRADE = 500;
+
     // Upgrades
     private boolean isCreative = false;
     private int worldInteraction = 0;
@@ -161,7 +165,8 @@ public class FluidTransferNodeLogic extends BaseFluidTransferNodeLogic {
             return;
         }
 
-        int fillAmount = Math.min(spaceRemaining, 1000 + ((worldInteraction - 1) * 500));
+        int fillAmount = Math
+            .min(spaceRemaining, WATER_PER_OPERATION + ((worldInteraction - 1) * WATER_PER_EXTRA_UPGRADE));
         buffer.fill(new FluidStack(fluid, fillAmount), true);
         host.markHostDirty();
     }

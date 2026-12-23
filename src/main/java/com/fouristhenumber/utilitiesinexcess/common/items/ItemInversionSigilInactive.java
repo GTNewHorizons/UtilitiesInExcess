@@ -1,6 +1,8 @@
 package com.fouristhenumber.utilitiesinexcess.common.items;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockEnchantmentTable;
+import net.minecraft.client.Minecraft;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityItem;
@@ -9,9 +11,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.StatCollector;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ChestGenHooks;
@@ -54,6 +54,11 @@ public class ItemInversionSigilInactive extends Item {
     }
 
     @Override
+    public boolean hasEffect(ItemStack par1ItemStack, int pass) {
+        return isWithinMidnightWindow(Minecraft.getMinecraft().theWorld.getWorldTime() % 24000);
+    }
+
+    @Override
     public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
         float hitX, float hitY, float hitZ) {
         if (!player.isSneaking()) {
@@ -61,7 +66,7 @@ public class ItemInversionSigilInactive extends Item {
         }
 
         Block clicked = world.getBlock(x, y, z);
-        if (clicked != Blocks.enchanting_table) {
+        if (!(clicked instanceof BlockEnchantmentTable)) {
             return false;
         }
 
@@ -73,24 +78,13 @@ public class ItemInversionSigilInactive extends Item {
         boolean grassOk = countNearbyGrass(world, x, y, z);
         boolean moonOk = world.canBlockSeeTheSky(x, y, z);
 
-        player
-            .addChatMessage(new ChatComponentText(StatCollector.translateToLocal("uie.chat.inversion_ritual.header")));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.header"));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.time", timeOk ? "✓" : "✗"));
         player.addChatMessage(
-            new ChatComponentText(
-                StatCollector.translateToLocalFormatted("uie.chat.inversion_ritual.time", (timeOk ? "✓" : "✗"))));
-        player.addChatMessage(
-            new ChatComponentText(
-                StatCollector
-                    .translateToLocalFormatted("uie.chat.inversion_ritual.redstone", (redstoneRingOk ? "✓" : "✗"))));
-        player.addChatMessage(
-            new ChatComponentText(
-                StatCollector.translateToLocalFormatted("uie.chat.inversion_ritual.grass", (grassOk ? "✓" : "✗"))));
-        player.addChatMessage(
-            new ChatComponentText(
-                StatCollector.translateToLocalFormatted("uie.chat.inversion_ritual.darkness", (darkOk ? "✓" : "✗"))));
-        player.addChatMessage(
-            new ChatComponentText(
-                StatCollector.translateToLocalFormatted("uie.chat.inversion_ritual.moon", (moonOk ? "✓" : "✗"))));
+            new ChatComponentTranslation("uie.chat.inversion_ritual.redstone", redstoneRingOk ? "✓" : "✗"));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.grass", grassOk ? "✓" : "✗"));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.darkness", darkOk ? "✓" : "✗"));
+        player.addChatMessage(new ChatComponentTranslation("uie.chat.inversion_ritual.moon", moonOk ? "✓" : "✗"));
 
         return true;
     }
@@ -201,7 +195,7 @@ public class ItemInversionSigilInactive extends Item {
                         int bx = mobX + dx;
                         int by = mobY + dy;
                         int bz = mobZ + dz;
-                        if (world.getBlock(bx, by, bz) == Blocks.enchanting_table) {
+                        if (world.getBlock(bx, by, bz) instanceof BlockEnchantmentTable) {
                             tableX = bx;
                             tableY = by;
                             tableZ = bz;

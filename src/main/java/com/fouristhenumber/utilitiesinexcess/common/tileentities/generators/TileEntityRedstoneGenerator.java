@@ -67,6 +67,7 @@ public class TileEntityRedstoneGenerator extends TileEntityLavaGenerator impleme
     @Override
     public void setInventorySlotContents(int slot, ItemStack stack) {
         redstoneStack = stack;
+        this.markDirty();
     }
 
     @Override
@@ -113,6 +114,7 @@ public class TileEntityRedstoneGenerator extends TileEntityLavaGenerator impleme
                     redstoneStack = null;
                 }
             }
+            this.markDirty();
             return stack;
         }
         return null;

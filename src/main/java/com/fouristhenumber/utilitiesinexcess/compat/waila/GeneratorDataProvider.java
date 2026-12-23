@@ -10,6 +10,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.generators.TileEntityBaseGeneratorWithItemFuel;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import mcp.mobius.waila.api.IWailaConfigHandler;
 import mcp.mobius.waila.api.IWailaDataAccessor;
@@ -34,7 +35,8 @@ public class GeneratorDataProvider implements IWailaDataProvider {
         currentTip.add(
             StatCollector.translateToLocalFormatted(
                 "uie.waila.generators.fuel",
-                fuelStack.stackSize + "x " + fuelStack.getDisplayName()));
+                NumberFormatUtil.formatNumber(fuelStack.stackSize),
+                fuelStack.getDisplayName()));
 
         return currentTip;
     }

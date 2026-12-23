@@ -43,6 +43,10 @@ import com.gtnewhorizon.gtnhlib.util.ItemUtil;
 
 public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
 
+    /** Vacuum range each further World Interaction Upgrade adds, in blocks, and how many upgrades count. */
+    public static final double VACUUM_RANGE_PER_UPGRADE = 0.5D;
+    public static final int VACUUM_MAX_UPGRADES = 13;
+
     // Upgrades
     private boolean isCreative = false;
     private ItemFilter logicalFilter;
@@ -165,7 +169,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
                 return;
             }
 
-            int interaction = Math.clamp(worldInteraction, 1, 13);
+            int interaction = Math.clamp(worldInteraction, 1, VACUUM_MAX_UPGRADES);
             AxisAlignedBB aabb = getAxisAlignedBB(interaction, fromDir);
 
             for (EntityItem item : world.getEntitiesWithinAABB(EntityItem.class, aabb)) {
@@ -336,7 +340,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
     }
 
     private @NotNull AxisAlignedBB getAxisAlignedBB(int interaction, ForgeDirection fromDir) {
-        double size = 1.0D + (interaction - 1) * 0.5D;
+        double size = 1.0D + (interaction - 1) * VACUUM_RANGE_PER_UPGRADE;
         double halfSize = size / 2.0D;
 
         double minX = fromDir.offsetX > 0 ? host.getX() + 1.0D

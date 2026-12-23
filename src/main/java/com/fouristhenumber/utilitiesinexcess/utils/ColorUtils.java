@@ -4,23 +4,23 @@ public class ColorUtils {
 
     public static int getHexColorFromWoolMeta(int meta) {
         return switch (meta) {
-            case 0 -> 0xebebeb; // White
-            case 1 -> 0xf17716; // Orange
-            case 2 -> 0xbe46b5; // Magenta
-            case 3 -> 0x3cb0da; // Light Blue
-            case 4 -> 0xf9c629; // Yellow
-            case 5 -> 0x71ba1a; // Lime
-            case 6 -> 0xee90ad; // Pink
-            case 7 -> 0x3f4548; // Gray
-            case 8 -> 0x8e8f87; // Light Gray
-            case 9 -> 0x158a91; // Cyan
-            case 10 -> 0x7b2bad; // Purple
-            case 11 -> 0x353a9e; // Blue
-            case 12 -> 0x734829; // Brown
-            case 13 -> 0x556e1c; // Green
-            case 14 -> 0xa12823; // Red
-            case 15 -> 0x16161b; // Black
-            default -> 0xebebeb;
+            case 0 -> 0xffffff; // White
+            case 1 -> 0xd0803b; // Orange
+            case 2 -> 0xb055d3; // Magenta
+            case 3 -> 0x6c99d3; // Light Blue
+            case 4 -> 0xe0e03f; // Yellow
+            case 5 -> 0x7fc423; // Lime
+            case 6 -> 0xec85a7; // Pink
+            case 7 -> 0x4c4c4c; // Gray
+            case 8 -> 0x999999; // Light Gray
+            case 9 -> 0x517f96; // Cyan
+            case 10 -> 0x7f46ad; // Purple
+            case 11 -> 0x384fab; // Blue
+            case 12 -> 0x634c36; // Brown
+            case 13 -> 0x657c37; // Green
+            case 14 -> 0x923636; // Red
+            case 15 -> 0x1a1a1a; // Black
+            default -> 0xffffff;
         };
     }
 }

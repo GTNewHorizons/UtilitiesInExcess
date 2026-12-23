@@ -107,7 +107,7 @@ public enum PipeType {
 
         @Override
         public BaseInserter getInserter() {
-            return new RationedInserter(64);
+            return new RationedInserter(RationedInserter.RATIONING_LIMIT);
         }
     },
     HYPERRATIONING("hyper_rationing_pipe") {

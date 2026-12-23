@@ -28,8 +28,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ChatComponentText;
-import net.minecraft.util.StatCollector;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.Constants;
@@ -60,6 +60,7 @@ import com.fouristhenumber.utilitiesinexcess.utils.DirectionUtil;
 import com.fouristhenumber.utilitiesinexcess.utils.UIEUtils;
 import com.github.bsideup.jabel.Desugar;
 import com.gtnewhorizon.gtnhlib.capability.item.ItemSink;
+import com.gtnewhorizon.gtnhlib.chat.customcomponents.ChatComponentNumber;
 import com.gtnewhorizon.gtnhlib.item.ImmutableItemStack;
 import com.gtnewhorizon.gtnhlib.item.InsertionItemStack;
 import com.gtnewhorizon.gtnhlib.item.InventoryIterator;
@@ -138,32 +139,35 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
         }
     }
 
-    public String getState() {
+    public IChatComponent getState() {
         return switch (state) {
-            case STOPPED -> StatCollector.translateToLocal("uie.gui.text.quarry.detail.1");
-            case STOPPED_WAITING_FOR_FLUID_SPACE -> StatCollector.translateToLocal("uie.gui.text.quarry.detail.2");
-            case STOPPED_WAITING_FOR_ITEM_SPACE -> StatCollector.translateToLocal("uie.gui.text.quarry.detail.3");
-            case STOPPED_WAITING_FOR_ENERGY -> StatCollector.translateToLocal("uie.gui.text.quarry.detail.4");
-            case THROTTLED_BY_ENERGY -> StatCollector.translateToLocal("uie.gui.text.quarry.detail.5");
-            case FINISHED -> String.format(
-                StatCollector.translateToLocal("uie.gui.text.quarry.detail.6.1"),
-                brokenBlocksTotal,
-                String.format(
-                    storedItems > 0 ? StatCollector.translateToLocal("uie.gui.text.quarry.detail.6.2") : ".",
-                    storedItems));
-            case RUNNING -> String.format(
-                StatCollector.translateToLocal("uie.gui.text.quarry.detail.7.1"),
+            case STOPPED -> new ChatComponentTranslation("uie.gui.text.quarry.detail.1");
+            case STOPPED_WAITING_FOR_FLUID_SPACE -> new ChatComponentTranslation("uie.gui.text.quarry.detail.2");
+            case STOPPED_WAITING_FOR_ITEM_SPACE -> new ChatComponentTranslation("uie.gui.text.quarry.detail.3");
+            case STOPPED_WAITING_FOR_ENERGY -> new ChatComponentTranslation("uie.gui.text.quarry.detail.4");
+            case THROTTLED_BY_ENERGY -> new ChatComponentTranslation("uie.gui.text.quarry.detail.5");
+            case FINISHED -> new ChatComponentTranslation(
+                "uie.gui.text.quarry.detail.6.1",
+                new ChatComponentNumber(brokenBlocksTotal),
+                storedItems > 0
+                    ? new ChatComponentTranslation(
+                        "uie.gui.text.quarry.detail.6.2",
+                        new ChatComponentNumber(storedItems))
+                    : ".");
+            case RUNNING -> new ChatComponentTranslation(
+                "uie.gui.text.quarry.detail.7.1",
                 dx,
                 dy,
                 dz,
-                brokenBlocksTotal,
-                estimatedSecondsLeft > 0 ? String.format(
-                    StatCollector.translateToLocal("uie.gui.text.quarry.detail.7.2"),
-                    String.format(
-                        "%02d:%02d:%02d",
-                        estimatedSecondsLeft / 3600,
-                        (estimatedSecondsLeft % 3600) / 60,
-                        (estimatedSecondsLeft % 60)))
+                new ChatComponentNumber(brokenBlocksTotal),
+                estimatedSecondsLeft > 0
+                    ? new ChatComponentTranslation(
+                        "uie.gui.text.quarry.detail.7.2",
+                        new ChatComponentTranslation(
+                            "uie.common.time.hms",
+                            new ChatComponentNumber(estimatedSecondsLeft / 3600),
+                            new ChatComponentNumber((estimatedSecondsLeft % 3600) / 60),
+                            new ChatComponentNumber(estimatedSecondsLeft % 60)))
                     : "");
         };
     }
@@ -269,14 +273,13 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                         estBlocks = (long) (upperYBound - lowerYBound + 1) * (workArea.height + 1)
                             * (workArea.width + 1);
                         if (player != null) player.addChatComponentMessage(
-                            new ChatComponentText(
-                                String.format(
-                                    StatCollector.translateToLocal("uie.gui.text.quarry.scanmessage.1"),
-                                    workArea.low.x,
-                                    workArea.low.y,
-                                    workArea.high.x,
-                                    workArea.high.y,
-                                    estBlocks)));
+                            new ChatComponentTranslation(
+                                "uie.gui.text.quarry.scanmessage.1",
+                                workArea.low.x,
+                                workArea.low.y,
+                                workArea.high.x,
+                                workArea.high.y,
+                                new ChatComponentNumber(estBlocks)));
 
                         // Or do we have a more complex rectilinear polygon as defined by many points
                     } else {
@@ -312,11 +315,10 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                         }
 
                         if (player != null) player.addChatComponentMessage(
-                            new ChatComponentText(
-                                String.format(
-                                    StatCollector.translateToLocal("uie.gui.text.quarry.scanmessage.2"),
-                                    scanReturn.size(),
-                                    estBlocks)));
+                            new ChatComponentTranslation(
+                                "uie.gui.text.quarry.scanmessage.2",
+                                new ChatComponentNumber(scanReturn.size()),
+                                new ChatComponentNumber(estBlocks)));
 
                         setWorkArea(nextWorkAreas.remove(nextWorkAreas.size() - 1));
                         startQuarry();
@@ -326,18 +328,17 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                     return;
                 } else {
                     if (player != null) player.addChatComponentMessage(
-                        new ChatComponentText(
-                            String.format(
-                                StatCollector.translateToLocal("uie.gui.text.quarry.scanmessage.3"),
-                                marker.xCoord,
-                                marker.yCoord,
-                                marker.zCoord)));
+                        new ChatComponentTranslation(
+                            "uie.gui.text.quarry.scanmessage.3",
+                            marker.xCoord,
+                            marker.yCoord,
+                            marker.zCoord));
                     foundMarkers = true;
                 }
             }
         }
-        if (!foundMarkers && player != null) player.addChatComponentMessage(
-            new ChatComponentText(StatCollector.translateToLocal("uie.gui.text.quarry.scanmessage.4")));
+        if (!foundMarkers && player != null)
+            player.addChatComponentMessage(new ChatComponentTranslation("uie.gui.text.quarry.scanmessage.4"));
     }
 
     private List<Area2d> computeRectanglesFromRectilinearPointPolygon(List<Vector2i> points) {
@@ -1273,13 +1274,12 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                     .orElse(null);
                 if (owner != null) {
                     owner.addChatMessage(
-                        new ChatComponentText(
-                            String.format(
-                                StatCollector.translateToLocal("uie.chat.quarry.finished"),
-                                xCoord,
-                                yCoord,
-                                zCoord,
-                                worldObj.provider.dimensionId)));
+                        new ChatComponentTranslation(
+                            "uie.chat.quarry.finished",
+                            xCoord,
+                            yCoord,
+                            zCoord,
+                            worldObj.provider.dimensionId));
                     ownerUUID = null;
                 }
             }
@@ -1513,7 +1513,12 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
         for (FluidTank tank : fluidStorage) {
             if (resource != null && resource.isFluidEqual(tank.getFluid())) {
-                return tank.drain(resource.amount, doDrain);
+                final FluidStack drained = tank.drain(resource.amount, doDrain);
+
+                if (doDrain && drained != null && drained.amount > 0) {
+                    this.markDirty();
+                }
+                return drained;
             }
         }
         return null;
@@ -1523,7 +1528,12 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
         for (FluidTank tank : fluidStorage) {
             if (tank.getFluidAmount() > 0) {
-                return tank.drain(maxDrain, doDrain);
+                final FluidStack drained = tank.drain(maxDrain, doDrain);
+
+                if (doDrain && drained != null && drained.amount > 0) {
+                    this.markDirty();
+                }
+                return drained;
             }
         }
         return null;

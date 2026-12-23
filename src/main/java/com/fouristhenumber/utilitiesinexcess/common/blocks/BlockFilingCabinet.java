@@ -38,6 +38,7 @@ import com.fouristhenumber.utilitiesinexcess.utils.UIEUtils;
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockPropertyTrait;
 import com.gtnewhorizon.gtnhlib.blockstate.properties.OrientationBlockProperty;
 import com.gtnewhorizon.gtnhlib.geometry.Orientation;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 import com.mojang.realmsclient.gui.ChatFormatting;
 
 // Adapted from Filing Cabinets by phantamanta44 (MIT License)
@@ -266,13 +267,15 @@ public class BlockFilingCabinet extends BlockContainer {
             if (!contents.stacks()
                 .isEmpty()) {
                 footer.add(
-                    ChatFormatting.GRAY + StatCollector
-                        .translateToLocalFormatted("uie.desc.tile.filing_cabinet.total", contents.totalItems()));
+                    ChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
+                        "uie.desc.tile.filing_cabinet.total",
+                        NumberFormatUtil.formatNumber(contents.totalItems())));
             }
             if (contents.upgrades() > 0) {
                 footer.add(
-                    ChatFormatting.GRAY + StatCollector
-                        .translateToLocalFormatted("uie.desc.tile.filing_cabinet.upgrades", contents.upgrades()));
+                    ChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
+                        "uie.desc.tile.filing_cabinet.upgrades",
+                        NumberFormatUtil.formatNumber(contents.upgrades())));
             }
             return footer;
         }

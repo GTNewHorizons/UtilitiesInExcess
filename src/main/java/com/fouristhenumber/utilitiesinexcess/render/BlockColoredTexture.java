@@ -79,6 +79,7 @@ public class BlockColoredTexture extends TextureAtlasSprite {
                     .getResourceManager()
                     .getResource(location)
                     .getInputStream());
+            BufferedImage result = new BufferedImage(img.getWidth(), img.getHeight(), BufferedImage.TYPE_INT_ARGB);
             for (int x = 0; x < img.getWidth(); x++) {
                 for (int y = 0; y < img.getHeight(); y++) {
                     int rgba = img.getRGB(x, y);
@@ -91,10 +92,10 @@ public class BlockColoredTexture extends TextureAtlasSprite {
                     grey = (int) Math.min(grey * brightnessMultiplier, 255);
 
                     Color newColor = new Color(grey, grey, grey, c.getAlpha());
-                    img.setRGB(x, y, newColor.getRGB());
+                    result.setRGB(x, y, newColor.getRGB());
                 }
             }
-            return img;
+            return result;
         } catch (IOException e) {
             return null;
         }

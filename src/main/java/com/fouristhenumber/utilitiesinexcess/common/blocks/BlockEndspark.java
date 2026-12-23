@@ -6,6 +6,8 @@ import net.minecraft.world.World;
 
 public class BlockEndspark extends Block {
 
+    public static final float ENCHANT_POWER_BONUS = 20f;
+
     public BlockEndspark() {
         super(Material.rock);
         setBlockName("endspark");
@@ -17,6 +19,6 @@ public class BlockEndspark extends Block {
 
     @Override
     public float getEnchantPowerBonus(World world, int x, int y, int z) {
-        return 20.0f;
+        return ENCHANT_POWER_BONUS;
     }
 }

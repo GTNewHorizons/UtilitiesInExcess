@@ -1,5 +1,7 @@
 package com.fouristhenumber.utilitiesinexcess.common.items;
 
+import static com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil.formatNumber;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,7 +15,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
@@ -95,17 +96,16 @@ public class ItemHeavenlyRing extends Item implements IBauble, ITranslucentItem,
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean p_77624_4_) {
         tooltip.add(
-            EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
+            StatCollector.translateToLocalFormatted(
                 "uie.desc.item.heavenly_ring.1",
-                EnumChatFormatting.WHITE + StatCollector
-                    .translateToLocal("item.heavenly_ring_" + SUFFIX + ".type." + stack.getItemDamage())));
+                StatCollector.translateToLocal("item.heavenly_ring_" + SUFFIX + ".type." + stack.getItemDamage())));
         String keyName = KeybindUtils.getKeyDisplayNameWithMouse(Minecraft.getMinecraft().gameSettings.keyBindUseItem);
         tooltip.add(
-            EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(
+            StatCollector.translateToLocalFormatted(
                 "uie.desc.item.heavenly_ring.2",
-                EnumChatFormatting.GREEN + keyName + EnumChatFormatting.GRAY,
-                EnumChatFormatting.AQUA.toString() + (stack.getItemDamage() + 1) + EnumChatFormatting.GRAY,
-                EnumChatFormatting.AQUA.toString() + RING_COUNT + EnumChatFormatting.GRAY));
+                keyName,
+                formatNumber(stack.getItemDamage() + 1),
+                formatNumber(RING_COUNT)));
         if (Mods.NoHotbarNeeded.isLoaded()) {
             String nohotbarneededKeybind = KeybindUtils
                 .getKeyDisplayNameWithMouse(KeyboardEventHandler.INSTANCE.keyBinding);

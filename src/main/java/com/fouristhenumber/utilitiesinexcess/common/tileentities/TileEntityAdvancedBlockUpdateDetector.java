@@ -34,11 +34,14 @@ public class TileEntityAdvancedBlockUpdateDetector extends TileEntity {
             return;
         }
 
-        if (isProvidingPower && pulseTimer > 0) {
+        if (isProvidingPower) {
             pulseTimer--;
-            isProvidingPower = false;
-            updateBlockState();
-            worldObj.notifyBlocksOfNeighborChange(xCoord, yCoord, zCoord, getBlockType());
+            if (pulseTimer <= 0) {
+                isProvidingPower = false;
+                updateBlockState();
+                worldObj.notifyBlocksOfNeighborChange(xCoord, yCoord, zCoord, getBlockType());
+            }
+            return;
         }
 
         for (int i = 0; i < ForgeDirection.VALID_DIRECTIONS.length; i++) {
@@ -152,7 +155,7 @@ public class TileEntityAdvancedBlockUpdateDetector extends TileEntity {
     private void sendRedstonePulse() {
         if (!isProvidingPower) {
             isProvidingPower = true;
-            pulseTimer++;
+            pulseTimer = 2;
             updateBlockState();
             worldObj.notifyBlocksOfNeighborChange(xCoord, yCoord, zCoord, getBlockType());
             worldObj.scheduleBlockUpdate(xCoord, yCoord, zCoord, getBlockType(), 1);

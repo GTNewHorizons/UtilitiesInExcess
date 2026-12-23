@@ -41,6 +41,7 @@ public abstract class TileEntityBaseGeneratorWithItemFuel extends TileEntityBase
     @Override
     public void setInventorySlotContents(int slot, ItemStack stack) {
         fuelStack = stack;
+        this.markDirty();
     }
 
     @Override
@@ -76,7 +77,7 @@ public abstract class TileEntityBaseGeneratorWithItemFuel extends TileEntityBase
 
     @Override
     public ItemStack decrStackSize(int slot, int count) {
-        if (fuelStack != null) {
+        if (fuelStack != null && count > 0) {
             ItemStack stack;
             if (fuelStack.stackSize <= count) {
                 stack = fuelStack;
@@ -87,6 +88,7 @@ public abstract class TileEntityBaseGeneratorWithItemFuel extends TileEntityBase
                     fuelStack = null;
                 }
             }
+            this.markDirty();
             return stack;
         }
         return null;

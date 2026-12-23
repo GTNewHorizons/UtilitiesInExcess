@@ -42,7 +42,9 @@ public class NodeGui {
                         .marginBottom(-15)));
 
         panel.child(
-            IKey.dynamic(searchText::getStringValue)
+            IKey.dynamic(
+                () -> StatCollector
+                    .translateToLocalFormatted("uie.gui.text.node.search_location", searchText.getStringValue()))
                 .asWidget()
                 .marginTop(20)
                 .horizontalCenter());
