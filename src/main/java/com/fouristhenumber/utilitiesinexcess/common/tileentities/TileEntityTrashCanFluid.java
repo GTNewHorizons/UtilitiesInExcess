@@ -31,20 +31,22 @@ import com.fouristhenumber.utilitiesinexcess.UtilitiesInExcess;
 public class TileEntityTrashCanFluid extends TileEntity
     implements IGuiHolder<PosGuiData>, ISidedInventory, IFluidHandler {
 
-    public final ItemStack[] mInventory;
+    public final ItemStack[] inventory;
     private final ItemStackHandler inventoryHandler;
 
     public final int INPUT_SLOT = 0;
     public final int OUTPUT_SLOT = 1;
 
     public TileEntityTrashCanFluid() {
-        mInventory = new ItemStack[] { null, null };
-        inventoryHandler = new ItemStackHandler(mInventory) {
+        inventory = new ItemStack[] { null, null };
+        inventoryHandler = new ItemStackHandler(inventory) {
 
             @Override
             protected void onContentsChanged(int slot) {
+                TileEntityTrashCanFluid.this.markDirty();
+
                 ItemStack inputStack = this.getStackInSlot(INPUT_SLOT);
-                if (inputStack == null || !isValidItemInput(inputStack)) return;
+                if (!isValidItemInput(inputStack)) return;
 
                 ItemStack drainedStack = FluidContainerRegistry.drainFluidContainer(inputStack);
                 if (drainedStack == null) return;
@@ -58,7 +60,7 @@ public class TileEntityTrashCanFluid extends TileEntity
                 if (outputStack == null) {
                     inserted = inputStack.stackSize;
                     drainedStack.stackSize = inserted;
-                    mInventory[OUTPUT_SLOT] = drainedStack;
+                    inventory[OUTPUT_SLOT] = drainedStack;
                 } else {
                     // Make sure we don't insert more than stackLimit
                     // aka, outputStack.stackSize += stackLimit - outputStack.stackSize <= stackLimit
@@ -68,7 +70,7 @@ public class TileEntityTrashCanFluid extends TileEntity
                 }
                 inputStack.stackSize -= inserted;
                 if (inputStack.stackSize <= 0) {
-                    mInventory[INPUT_SLOT] = null;
+                    inventory[INPUT_SLOT] = null;
                 }
             }
         };
@@ -114,14 +116,14 @@ public class TileEntityTrashCanFluid extends TileEntity
     @Override
     public void writeToNBT(NBTTagCompound compound) {
         super.writeToNBT(compound);
-        ItemStack stackIn = mInventory[INPUT_SLOT];
+        ItemStack stackIn = inventory[INPUT_SLOT];
         if (stackIn != null) {
             NBTTagCompound slotIn = new NBTTagCompound();
             stackIn.writeToNBT(slotIn);
             compound.setTag("slotIn", slotIn);
         }
 
-        ItemStack stackOut = mInventory[OUTPUT_SLOT];
+        ItemStack stackOut = inventory[OUTPUT_SLOT];
         if (stackOut != null) {
             NBTTagCompound slotOut = new NBTTagCompound();
             stackOut.writeToNBT(slotOut);
@@ -135,12 +137,12 @@ public class TileEntityTrashCanFluid extends TileEntity
         if (compound.hasKey("slotIn")) {
             ItemStack slotIn = new ItemStack(Items.feather, 1);
             slotIn.readFromNBT(compound.getCompoundTag("slotIn"));
-            mInventory[INPUT_SLOT] = slotIn;
+            inventory[INPUT_SLOT] = slotIn;
         }
         if (compound.hasKey("slotOut")) {
             ItemStack slotOut = new ItemStack(Items.feather, 1);
             slotOut.readFromNBT(compound.getCompoundTag("slotOut"));
-            mInventory[OUTPUT_SLOT] = slotOut;
+            inventory[OUTPUT_SLOT] = slotOut;
         }
     }
 
