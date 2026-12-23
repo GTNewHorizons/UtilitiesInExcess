@@ -81,6 +81,8 @@ uie.nei.infopage.solar_generator.1=Generates power from the sun! Makes more powe
 uie.nei.infopage.redstone_generator.1=Generates RF by heating redstone to extreme temperatures in lava. More efficient than a lava generator.
 uie.nei.infopage.potion_generator.1=Generates RF from potions. The more complex the potion is (the more steps involved in making it) the more RF/t it generates.
 uie.nei.infopage.golden_bag.1=A fancy bag which can carry a double chest's worth of items. Right click to open.
+uie.nei.infopage.nina.1=A carried block buffer. Right-click a block to place the selected block, right-click the air to open it. Sneak + scroll or middle-click a block to choose which block it places.
+uie.nei.infopage.nina.2=From Mk II, extra blocks above a set amount can be voided when picked up.
 uie.nei.infopage.xray_glasses.1=These stylish spectacles highlight similar blocks that are adjacent to the one you are looking at, even through walls. Spot entire ore veins with ease!
 uie.nei.infopage.ender_locus.1=The Ender Locus is a simple machine that draws Flux Energy from nearby Convergence Crystals in order to complete recipes. The Ender Locus operates faster for each Convergence Crystal in a {uie:ender_locus_range} block sphere around it.
 uie.nei.infopage.ender_lotus_seed.1=This strange plant is native to The End and its seeds can occasionally be found in dungeons. It grows incredibly slowly (faster on endstone and even faster on endspark) but eventually produces ender pearls. 
@@ -583,6 +585,9 @@ item.fire_battery.name=Fire Battery
 
 item.glove.name=Glove
 item.golden_bag.name=Golden Bag of Holding
+item.nina.mk1.name=N.I.N.A. Mk I
+item.nina.mk2.name=N.I.N.A. Mk II
+item.nina.mk3.name=N.I.N.A. Mk III
 item.xray_glasses.name=X-Ray Glasses
 item.ender_lotus_seed.name=Ender-Lotus Seed
 item.chunchunmaru.name=Chunchunmaru
@@ -648,6 +653,22 @@ uie.desc.item.paint_roller.3=[§a%s§7] Dyeable blocks to copy color
 uie.desc.item.paint_roller.nohotbarneeded=[§a%s§7] Edit from inventory
 
 uie.desc.item.golden_bag.nohotbarneeded=[§a%s§7] Open from inventory
+uie.desc.item.nina=No Inventory Needed Anymore
+uie.desc.item.nina.storage=%s block types, up to %s each
+uie.desc.item.nina.selected=Placing: %s (%s)
+uie.nina.empty=Empty
+uie.nina.notFound=No N.I.N.A. in your inventory
+uie.nina.lastSaved=Last %s saved (Save last block is on)
+uie.nina.slot.count=%s / %s
+uie.nina.on=On
+uie.nina.off=Off
+uie.nina.keep.on=Keep %s, void the rest when picked up
+uie.nina.keep.off=Keep: off (picked-up extras go to your inventory)
+uie.nina.keep.help=Left-click: more, right-click: less
+uie.nina.setting.pickup=Pick up blocks
+uie.nina.setting.pickup.desc=When you pick up a block this N.I.N.A. already holds, it goes in here instead of your inventory.
+uie.nina.setting.saveLast=Save last block
+uie.nina.setting.saveLast.desc=Never place the last block of a slot, so the slot and its keep setting stay.
 
 ### Item aliases
 item.heavenly_ring_magic.aliases=Angel Ring
@@ -912,6 +933,10 @@ death.attack.inverted_ingot=%1$s's insides were inverted!
 ### Keys
 uie.key.categories.uie=Utilities in Excess
 uie.key.glove=Activate Glove
+uie.key.nina.next=N.I.N.A.: next block
+uie.key.nina.previous=N.I.N.A.: previous block
+uie.key.nina.open=N.I.N.A.: open
+uie.key.nina.hud=N.I.N.A.: show/hide HUD
 
 uie.key.rclick=Right-Click
 uie.key.lclick=Left-Click

@@ -161,6 +161,9 @@ public class IMCForNEI {
 
         sendInfoPage("<utilitiesinexcess:golden_bag>", "uie.nei.infopage.golden_bag.1");
 
+        sendInfoPage("<utilitiesinexcess:nina>", "uie.nei.infopage.nina.1");
+        sendInfoPage("<utilitiesinexcess:nina>", "uie.nei.infopage.nina.2");
+
         sendInfoPage(
             "<utilitiesinexcess:low_temperature_furnace_generator>,<utilitiesinexcess:low_temperature_furnace_substation>,<utilitiesinexcess:low_temperature_furnace_powerplant>",
             "uie.nei.infopage.low_temperature_furnace_generator.1");

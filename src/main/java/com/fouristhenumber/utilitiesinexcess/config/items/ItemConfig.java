@@ -72,6 +72,10 @@ public class ItemConfig {
 
     @Config.DefaultBoolean(true)
     @Config.RequiresMcRestart
+    public static boolean enableNina;
+
+    @Config.DefaultBoolean(true)
+    @Config.RequiresMcRestart
     public static boolean enableXRayGlasses;
 
     @Config.DefaultBoolean(true)
