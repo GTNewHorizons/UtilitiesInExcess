@@ -247,12 +247,22 @@ public class TileEntitySmartPump extends LoadableTE implements IEnergyReceiver, 
         if (resource == null || !resource.isFluidEqual(tank.getFluid())) {
             return null;
         }
-        return tank.drain(resource.amount, doDrain);
+        final FluidStack drained = tank.drain(resource.amount, doDrain);
+
+        if (doDrain && drained != null && drained.amount > 0) {
+            this.markDirty();
+        }
+        return drained;
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-        return tank.drain(maxDrain, doDrain);
+        final FluidStack drained = tank.drain(maxDrain, doDrain);
+
+        if (doDrain && drained != null && drained.amount > 0) {
+            this.markDirty();
+        }
+        return drained;
     }
 
     @Override

@@ -1513,7 +1513,12 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
         for (FluidTank tank : fluidStorage) {
             if (resource != null && resource.isFluidEqual(tank.getFluid())) {
-                return tank.drain(resource.amount, doDrain);
+                final FluidStack drained = tank.drain(resource.amount, doDrain);
+
+                if (doDrain && drained != null && drained.amount > 0) {
+                    this.markDirty();
+                }
+                return drained;
             }
         }
         return null;
@@ -1523,7 +1528,12 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
         for (FluidTank tank : fluidStorage) {
             if (tank.getFluidAmount() > 0) {
-                return tank.drain(maxDrain, doDrain);
+                final FluidStack drained = tank.drain(maxDrain, doDrain);
+
+                if (doDrain && drained != null && drained.amount > 0) {
+                    this.markDirty();
+                }
+                return drained;
             }
         }
         return null;
