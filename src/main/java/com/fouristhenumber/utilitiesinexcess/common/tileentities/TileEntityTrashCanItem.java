@@ -77,7 +77,7 @@ public class TileEntityTrashCanItem extends TileEntity implements IGuiHolder<Pos
 
     @Override
     public String getInventoryName() {
-        return StatCollector.translateToLocal("uie.gui.title.trash_can");
+        return "uie.gui.title.trash_can";
     }
 
     @Override

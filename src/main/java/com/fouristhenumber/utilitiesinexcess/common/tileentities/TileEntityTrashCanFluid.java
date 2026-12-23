@@ -174,7 +174,7 @@ public class TileEntityTrashCanFluid extends TileEntity
 
     @Override
     public String getInventoryName() {
-        return StatCollector.translateToLocal("tile.trash_can_fluid.name");
+        return "tile.trash_can_fluid.name";
     }
 
     @Override
