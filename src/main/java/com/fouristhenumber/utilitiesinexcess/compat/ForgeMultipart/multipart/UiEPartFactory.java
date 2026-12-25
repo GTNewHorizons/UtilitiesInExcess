@@ -71,12 +71,14 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
         for (int i = 0; i < transferPartNames.length; i++) {
             partMap.put(transferPartNames[i], i);
         }
+        partMap.put(GigaTorchPart.name, 0);
 
         if (!Mods.ExtraUtilities.isLoaded() && OtherConfig.enableWorldConversion) {
             legacyAliases.put("extrautils:pipeJacket", PipeJacketPart.name);
             legacyAliases.put("extrautils:sphere", SpherePart.name);
             legacyAliases.put("extrautils:fence", FencePart.name);
             legacyAliases.put("extrautils:wall", WallPart.name);
+            legacyAliases.put("XU|MagnumTorch", GigaTorchPart.name);
         }
 
         Set<String> namesToRegister = new HashSet<>();
@@ -94,7 +96,7 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
         return legacyAliases.getOrDefault(name, name);
     }
 
-    public static UiEMultipart createUEMultiPart(int meta, int material, String name) {
+    public static TMultiPart createUEMultiPart(int meta, int material, String name) {
         return switch (name) {
             case (FencePart.name) -> new FencePart(material, meta);
             case (WallPart.name) -> new WallPart(material, meta);
@@ -104,11 +106,12 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
             case ("utilitiesinexcess:transfer_pipe") -> new PipePart(meta);
             case ("utilitiesinexcess:transfer_node_energy") -> new EnergyNodePart(meta);
             case (PipeJacketPart.name) -> new PipeJacketPart(material);
+            case GigaTorchPart.name -> new GigaTorchPart();
             default -> null;
         };
     }
 
-    public static UiEMultipart createUEMultiPart(MCDataInput packet, String name) {
+    public static TMultiPart createUEMultiPart(MCDataInput packet, String name) {
         return switch (name) {
             case (FencePart.name) -> new FencePart(packet);
             case (WallPart.name) -> new WallPart(packet);
@@ -118,6 +121,7 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
             case ("utilitiesinexcess:transfer_pipe") -> new PipePart(packet);
             case ("utilitiesinexcess:transfer_node_energy") -> new EnergyNodePart(packet);
             case (PipeJacketPart.name) -> new PipeJacketPart(packet);
+            case GigaTorchPart.name -> new GigaTorchPart();
             default -> null;
         };
     }
@@ -127,7 +131,7 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
     public TMultiPart createPart(String name, NBTTagCompound nbt) {
         LegacyPartMigration.Plan plan = LegacyPartMigration.plan(name, nbt);
         if (plan != null) {
-            UiEMultipart part = createUEMultiPart(plan.uieMeta, 0, plan.uieName);
+            TMultiPart part = createUEMultiPart(plan.uieMeta, 0, plan.uieName);
             if (part instanceof LogicComponentBasePart logicPart) {
                 logicPart.setLegacyPlan(plan);
             }
@@ -150,7 +154,7 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
     }
 
     // Transfer parts have no material
-    private static UiEMultipart createFromNBT(NBTTagCompound nbt, String name) {
+    private static TMultiPart createFromNBT(NBTTagCompound nbt, String name) {
         int material = nbt.hasKey("mat") ? MicroMaterialRegistry.materialID(nbt.getString("mat")) : 0;
         return createUEMultiPart(nbt.getInteger("side"), material, name);
     }
