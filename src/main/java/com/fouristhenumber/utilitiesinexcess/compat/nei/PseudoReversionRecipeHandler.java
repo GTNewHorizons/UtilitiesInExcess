@@ -12,6 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.fouristhenumber.utilitiesinexcess.ModItems;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemInversionSigilActive;
 import com.fouristhenumber.utilitiesinexcess.config.items.InversionConfig;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.PositionedStack;
@@ -126,7 +127,9 @@ public class PseudoReversionRecipeHandler extends TemplateRecipeHandler {
             GuiDraw.drawString(StatCollector.translateToLocalFormatted(group.label), 5, y, 0x404040, false);
             y += 10;
             GuiDraw.drawString(
-                StatCollector.translateToLocalFormatted("uie.nei.text.pseudo_reversion.requires", group.required()),
+                StatCollector.translateToLocalFormatted(
+                    "uie.nei.text.pseudo_reversion.requires",
+                    NumberFormatUtil.formatNumber(group.required())),
                 5,
                 y,
                 0x404040,

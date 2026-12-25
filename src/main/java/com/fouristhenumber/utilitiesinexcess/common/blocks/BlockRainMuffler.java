@@ -21,6 +21,7 @@ import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityRainM
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
 import com.fouristhenumber.utilitiesinexcess.network.PacketHandler;
 import com.fouristhenumber.utilitiesinexcess.network.client.PacketRainMuffledSync;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 public class BlockRainMuffler extends BlockContainer {
 
@@ -87,7 +88,7 @@ public class BlockRainMuffler extends BlockContainer {
             tooltip.add(
                 StatCollector.translateToLocalFormatted(
                     "uie.desc.tile.rain_muffler.range",
-                    BlockConfig.mufflers.rainMufflerRange));
+                    NumberFormatUtil.formatNumber(BlockConfig.mufflers.rainMufflerRange)));
         }
     }
 }

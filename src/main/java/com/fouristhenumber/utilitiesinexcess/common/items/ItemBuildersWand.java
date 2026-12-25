@@ -29,6 +29,7 @@ import com.fouristhenumber.utilitiesinexcess.utils.BuildersWandUtils;
 import com.fouristhenumber.utilitiesinexcess.utils.BuildersWandUtils.WandAxisMode;
 import com.gtnewhorizon.gtnhlib.api.ITranslucentItem;
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -48,8 +49,9 @@ public class ItemBuildersWand extends Item implements ITranslucentItem {
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean p_77624_4_) {
         tooltip.add(
-            EnumChatFormatting.AQUA
-                + StatCollector.translateToLocalFormatted("uie.desc.item.builders_wand.1", this.buildLimit));
+            EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted(
+                "uie.desc.item.builders_wand.1",
+                NumberFormatUtil.formatNumber(this.buildLimit)));
         super.addInformation(stack, player, tooltip, p_77624_4_);
     }
 

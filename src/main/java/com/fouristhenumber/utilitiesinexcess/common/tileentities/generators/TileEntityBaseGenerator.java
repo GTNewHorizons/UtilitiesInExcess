@@ -1,6 +1,6 @@
 package com.fouristhenumber.utilitiesinexcess.common.tileentities.generators;
 
-import static com.fouristhenumber.utilitiesinexcess.utils.UIEUtils.formatNumber;
+import static com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil.formatNumber;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -235,19 +235,20 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
 
         if (showBurnTime()) panel.child(
             IKey.dynamic(
-                () -> (burnSyncer.getIntValue() / 1200)
-                    + StatCollector.translateToLocal("uie.common.time.minutes_abbreviation")
-                    + " "
-                    + (burnSyncer.getIntValue() % 1200) / 20
-                    + StatCollector.translateToLocal("uie.common.time.seconds_abbreviation"))
+                () -> StatCollector.translateToLocalFormatted(
+                    "uie.common.time.minutes_seconds",
+                    formatNumber(burnSyncer.getIntValue() / 1200),
+                    formatNumber((burnSyncer.getIntValue() % 1200) / 20)))
                 .asWidget()
                 .pos(10, 50));
 
         if (showGenerationRate()) panel.child(IKey.dynamic(() -> {
             int curValue = multSyncer.getIntValue() * rftSyncer.getIntValue();
 
-            return (curValue > 0 ? EnumChatFormatting.DARK_GREEN + "+" : "") + curValue
-                + StatCollector.translateToLocal("uie.gui.text.ender_locus.energy-tick");
+            String rate = StatCollector.translateToLocalFormatted(
+                "uie.gui.text.generator.rate",
+                (curValue > 0 ? "+" : "") + formatNumber(curValue));
+            return curValue > 0 ? EnumChatFormatting.DARK_GREEN + rate : rate;
         })
             .asWidget()
             .pos(10, 62));

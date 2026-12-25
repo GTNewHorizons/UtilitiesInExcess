@@ -43,6 +43,7 @@ import com.fouristhenumber.utilitiesinexcess.api.EnderLocusRegistry;
 import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.compat.nei.EnderLocusRecipeHandler;
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import codechicken.nei.NEIClientConfig;
 import codechicken.nei.recipe.GuiCraftingRecipe;
@@ -62,6 +63,8 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
     private int crystals = 0;
 
     private static final int recipeCost = 20_000;
+    /** How far the locus and its crystals look for each other. */
+    public static final int CRYSTAL_RANGE = 9;
 
     @Override
     public void updateEntity() {
@@ -107,7 +110,7 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
             xCoord,
             yCoord,
             zCoord,
-            9,
+            CRYSTAL_RANGE,
             ModBlocks.CONVERGENCE_CRYSTAL.get());
         crystals = positions.size();
     }
@@ -152,8 +155,9 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
 
         panel.child(
             IKey.dynamic(
-                () -> StatCollector
-                    .translateToLocalFormatted("uie.gui.text.ender_locus.flux_strength", connected.getStringValue()))
+                () -> StatCollector.translateToLocalFormatted(
+                    "uie.gui.text.ender_locus.flux_strength",
+                    NumberFormatUtil.formatNumber(connected.getIntValue())))
                 .asWidget()
                 .marginTop(70)
                 .horizontalCenter());
@@ -175,6 +179,7 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
         // Progress bar
         panel.child(
             new ProgressWidgetNEI().texture(PROGRESS_ARROW, 20)
+                .size(20)
                 .value(new DoubleSyncValue(() -> (double) craftingSyncer.getIntValue() / recipeCost))
                 .marginTop(33)
                 .marginLeft(97));

@@ -20,6 +20,7 @@ import net.minecraft.world.World;
 
 import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.VoidQuarryUpgradeManager.TieredVoidQuarryUpgrade;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.VoidQuarryUpgradeManager.VoidQuarryUpgrade;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -98,12 +99,15 @@ public class BlockVoidQuarryUpgrade extends Block {
         public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean bool) {
             VoidQuarryUpgrade upgrade = VoidQuarryUpgrade.VALUES[stack.getItemDamage()];
             tooltip.add(
-                StatCollector.translateToLocalFormatted("uie.desc.tile.void_quarry_upgrade.energy", upgrade.getCost()));
+                StatCollector.translateToLocalFormatted(
+                    "uie.desc.tile.void_quarry_upgrade.energy",
+                    NumberFormatUtil.formatNumber(upgrade.getCost())));
             if (!upgrade.isBoolean() && upgrade.getTierGroup()
                 .equals(TieredVoidQuarryUpgrade.SPEED.getBaseName())) {
                 tooltip.add(
-                    StatCollector
-                        .translateToLocalFormatted("uie.desc.tile.void_quarry_upgrade.speed", upgrade.getValue()));
+                    StatCollector.translateToLocalFormatted(
+                        "uie.desc.tile.void_quarry_upgrade.speed",
+                        NumberFormatUtil.formatNumber(upgrade.getValue())));
             }
         }
     }

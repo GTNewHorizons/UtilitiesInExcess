@@ -2,41 +2,45 @@ package com.fouristhenumber.utilitiesinexcess.transfer.upgrade;
 
 import static net.minecraft.block.BlockDispenser.dispenseBehaviorRegistry;
 
+import java.util.Locale;
+
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.util.RegistryDefaulted;
+import net.minecraft.util.StatCollector;
 
 import com.fouristhenumber.utilitiesinexcess.utils.OreDictionaryUtils;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import cofh.api.energy.IEnergyContainerItem;
 
 public enum AdvancedFilterMode {
 
-    DEFAULT("Default.exe", "Does nothing") {
+    DEFAULT("Default.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return true;
         }
     },
-    BLOCKS("Blocks.exe", "Filters Blocks") {
+    BLOCKS("Blocks.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack.getItem() instanceof ItemBlock;
         }
     },
-    ITEMS("Items.exe", "Filters Items") {
+    ITEMS("Items.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return !(stack.getItem() instanceof ItemBlock);
         }
     },
-    HASSUBTYPES("HasSubTypes.exe", "Filters items that have subtypes e.g. wool, or have Meta Items") {
+    HASSUBTYPES("HasSubTypes.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -48,70 +52,70 @@ public enum AdvancedFilterMode {
                 .getHasSubtypes();
         }
     },
-    STACKSIZE1("StackSize1.exe", "Filters items that have a maximum stack size of 1") {
+    STACKSIZE1("StackSize1.exe", 1) {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack.getMaxStackSize() == 1;
         }
     },
-    STACKSIZE64("StackSize64.exe", "Filters items that have a maximum stack size of 64") {
+    STACKSIZE64("StackSize64.exe", 64) {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack.getMaxStackSize() == 64;
         }
     },
-    OREDICTORE("OreDictOre.exe", "Filters items that are ore dictionaried to Ore") {
+    OREDICTORE("OreDictOre.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return OreDictionaryUtils.IsDictUnder(stack, "ore");
         }
     },
-    OREDICTINGOT("OreDictIngot.exe", "Filters items that are ore dictionaried to Ingot") {
+    OREDICTINGOT("OreDictIngot.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return OreDictionaryUtils.IsDictUnder(stack, "ingot");
         }
     },
-    OREDICTNUGGET("OreDictNugget.exe", "Filters items that are ore dictionaried to Nugget") {
+    OREDICTNUGGET("OreDictNugget.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return OreDictionaryUtils.IsDictUnder(stack, "nugget");
         }
     },
-    OREDICTBLOCK("OreDictBlock.exe", "Filters items that are ore dictionaried to resource Blocks") {
+    OREDICTBLOCK("OreDictBlock.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return OreDictionaryUtils.IsDictUnder(stack, "block");
         }
     },
-    OREDICTGEM("OreDictGem.exe", "Filters items that are ore dictionaried to Gem") {
+    OREDICTGEM("OreDictGem.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return OreDictionaryUtils.IsDictUnder(stack, "gem");
         }
     },
-    OREDICTDUST("OreDictDust.exe", "Filters items that are ore dictionaried to Dust") {
+    OREDICTDUST("OreDictDust.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return OreDictionaryUtils.IsDictUnder(stack, "dust");
         }
     },
-    ENERGYITEM("EnergyItem.exe", "Filters items that can contain RF energy") {
+    ENERGYITEM("EnergyItem.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack.getItem() instanceof IEnergyContainerItem;
         }
     },
-    ENERGYITEMEMPTY("EnergyItemEmpty.exe", "Filters items that can contain RF energy and are empty") {
+    ENERGYITEMEMPTY("EnergyItemEmpty.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -121,8 +125,7 @@ public enum AdvancedFilterMode {
             return false;
         }
     },
-    ENERGYITEMLESSTHAN50("EnergyItem<50.exe",
-        "Filters items that can contain RF energy and contain less than 50% energy") {
+    ENERGYITEMLESSTHAN50("EnergyItem<50.exe", 50) {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -132,7 +135,7 @@ public enum AdvancedFilterMode {
             return false;
         }
     },
-    ENERGYITEMFULL("EnergyItemFull.exe", "Filters items that can contain RF energy and are full of energy") {
+    ENERGYITEMFULL("EnergyItemFull.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -142,14 +145,14 @@ public enum AdvancedFilterMode {
             return false;
         }
     },
-    FOOD("Food.exe", "Filters food items") {
+    FOOD("Food.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack != null && stack.getItem() instanceof ItemFood;
         }
     },
-    SMELTABLE("Smeltable.exe", "Filters items that are smeltable") {
+    SMELTABLE("Smeltable.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -157,14 +160,14 @@ public enum AdvancedFilterMode {
                 .getSmeltingResult(stack) != null;
         }
     },
-    ENCHANTED("Enchanted.exe", "Filters items that are enchanted") {
+    ENCHANTED("Enchanted.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack != null && stack.isItemEnchanted();
         }
     },
-    ENCHANTABLE("Enchantable.exe", "Filters items that can be enchanted") {
+    ENCHANTABLE("Enchantable.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -175,7 +178,7 @@ public enum AdvancedFilterMode {
             return false;
         }
     },
-    HASCONTAINERITEM("HasContainerItem.exe", "Filters items that have a container, e.g. water buckets") {
+    HASCONTAINERITEM("HasContainerItem.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -186,21 +189,21 @@ public enum AdvancedFilterMode {
             return false;
         }
     },
-    HASDURABILITYBARSHOWN("HasDurabilityBarShow.exe", "Filters items that have a durability bar that can be seen") {
+    HASDURABILITYBARSHOWN("HasDurabilityBarShow.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack != null && stack.isItemStackDamageable() && stack.getItemDamage() != 0;
         }
     },
-    HASDURABILITYBARFULL("HasDurabilityBarFull.exe", "Filters items that have a durability bar and aren't damaged") {
+    HASDURABILITYBARFULL("HasDurabilityBarFull.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack != null && stack.isItemStackDamageable() && stack.getItemDamage() == 0;
         }
     },
-    DURABILITYBARLESSTHAN90("DurabilityBar<90.exe", "Filters items with less than 90% durability") {
+    DURABILITYBARLESSTHAN90("DurabilityBar<90.exe", 90) {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -208,7 +211,7 @@ public enum AdvancedFilterMode {
             return d >= 0 && d < 0.90f;
         }
     },
-    DURABILITYBARLESSTHAN50("DurabilityBar<50.exe", "Filters items with less than 50% durability") {
+    DURABILITYBARLESSTHAN50("DurabilityBar<50.exe", 50) {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -216,7 +219,7 @@ public enum AdvancedFilterMode {
             return d >= 0 && d < 0.50f;
         }
     },
-    DURABILITYBARLESSTHAN10("DurabilityBar<10.exe", "Filters items with less than 10% durability") {
+    DURABILITYBARLESSTHAN10("DurabilityBar<10.exe", 10) {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -224,21 +227,21 @@ public enum AdvancedFilterMode {
             return d >= 0 && d < 0.10f;
         }
     },
-    DURABLITYBAREMPTY("DurabilityBarEmpty.exe", "Filters items that are at max damage") {
+    DURABLITYBAREMPTY("DurabilityBarEmpty.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack != null && stack.isItemStackDamageable() && stack.getItemDamage() >= stack.getMaxDamage();
         }
     },
-    HASDISPLAYNAME("HasDisplayName.exe", "Filters items with unique display text such as named items") {
+    HASDISPLAYNAME("HasDisplayName.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return stack.hasDisplayName();
         }
     },
-    REPAIRABLE("Repairable.exe", "Filters items that are repairable in an anvil") {
+    REPAIRABLE("Repairable.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -249,14 +252,14 @@ public enum AdvancedFilterMode {
             return item.isRepairable() && item.isDamageable();
         }
     },
-    HASDISPENSERBEHAVIOR("HasDispenserBehavior.exe", "Filters items that have unique usages in dispensers") {
+    HASDISPENSERBEHAVIOR("HasDispenserBehavior.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
             return ((RegistryDefaulted) dispenseBehaviorRegistry).containsKey(stack.getItem());
         }
     },
-    PLANTABLE("Plantable.exe", "Filters items that are plantable on the ground or tilled soil") {
+    PLANTABLE("Plantable.exe") {
 
         @Override
         public boolean matches(ItemStack stack) {
@@ -269,11 +272,18 @@ public enum AdvancedFilterMode {
 
     // I've added a description for these filter modes because personally it took me so long
     // to figure some of them out I can assume most players have no idea. Some I still can't figureout.
-    private final String description;
+    private final String descriptionKey;
+    // The threshold a mode's description shows, null for modes without one
+    private final Integer descriptionArg;
 
-    AdvancedFilterMode(String label, String description) {
+    AdvancedFilterMode(String label) {
+        this(label, null);
+    }
+
+    AdvancedFilterMode(String label, Integer descriptionArg) {
         this.label = label;
-        this.description = description;
+        this.descriptionKey = "uie.transfer.advanced_filter." + name().toLowerCase(Locale.ROOT) + ".desc";
+        this.descriptionArg = descriptionArg;
     }
 
     public String getLabel() {
@@ -281,7 +291,8 @@ public enum AdvancedFilterMode {
     }
 
     public String getDescription() {
-        return description;
+        if (descriptionArg == null) return StatCollector.translateToLocal(descriptionKey);
+        return StatCollector.translateToLocalFormatted(descriptionKey, NumberFormatUtil.formatNumber(descriptionArg));
     }
 
     public static int getAdvFilterMode(ItemStack stack) {

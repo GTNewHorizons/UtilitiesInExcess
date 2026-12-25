@@ -41,6 +41,8 @@ public class NEIConfig implements IConfigureNEI {
 
     @Override
     public void loadConfig() {
+        NEIInfoTokens.register();
+
         if (ENDER_LOCUS) {
             EnderLocusRecipeHandler enderLocusRecipeHandler = new EnderLocusRecipeHandler();
 

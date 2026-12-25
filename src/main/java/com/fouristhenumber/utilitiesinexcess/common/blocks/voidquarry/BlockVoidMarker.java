@@ -11,14 +11,14 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ChatComponentText;
-import net.minecraft.util.StatCollector;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityVoidMarker;
 import com.fouristhenumber.utilitiesinexcess.utils.DirectionUtil;
+import com.gtnewhorizon.gtnhlib.chat.customcomponents.ChatComponentNumber;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -74,13 +74,12 @@ public class BlockVoidMarker extends BlockContainer {
             if (player.isSneaking()) {
                 int newCuboidSize = marker.increaseCuboidSize();
                 player.addChatComponentMessage(
-                    new ChatComponentText(
-                        String.format(
-                            StatCollector.translateToLocal("uie.gui.text.quarry.marker_mode.2.3"),
-                            newCuboidSize)));
+                    new ChatComponentTranslation(
+                        "uie.gui.text.quarry.marker_mode.2.3",
+                        new ChatComponentNumber(newCuboidSize)));
             } else {
                 marker.rotateMode();
-                player.addChatComponentMessage(new ChatComponentText(marker.getMode()));
+                player.addChatComponentMessage(marker.getMode());
             }
             return true;
         }

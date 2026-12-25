@@ -16,6 +16,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -105,7 +107,7 @@ public class BlockCompressed extends Block {
             tooltip.add(
                 StatCollector.translateToLocalFormatted(
                     getUnlocalizedName() + ".desc",
-                    (long) Math.pow(9, stack.getItemDamage() + 1)));
+                    NumberFormatUtil.formatNumber(Math.pow(9, stack.getItemDamage() + 1))));
         }
     }
 

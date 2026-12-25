@@ -1,6 +1,6 @@
 package com.fouristhenumber.utilitiesinexcess.compat.mui.cabinet;
 
-import static com.fouristhenumber.utilitiesinexcess.utils.UIEUtils.formatNumber;
+import static com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil.formatNumber;
 
 import net.minecraft.util.StatCollector;
 

@@ -84,7 +84,7 @@ public class BlockVoidQuarry extends BlockContainer {
                     return true;
                 }
             }
-            player.addChatComponentMessage(new ChatComponentText(quarry.getState()));
+            player.addChatComponentMessage(quarry.getState());
         }
         return true;
     }

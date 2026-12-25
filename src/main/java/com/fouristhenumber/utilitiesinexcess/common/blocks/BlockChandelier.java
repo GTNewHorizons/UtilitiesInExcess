@@ -21,6 +21,7 @@ import net.minecraft.world.World;
 
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityChandelier;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -137,7 +138,7 @@ public class BlockChandelier extends BlockContainer {
             tooltip.add(
                 StatCollector.translateToLocalFormatted(
                     "uie.desc.tile.chandelier.0",
-                    BlockConfig.chandelier.chandelierLightRange));
+                    NumberFormatUtil.formatNumber(BlockConfig.chandelier.chandelierLightRange)));
         }
 
         @Override

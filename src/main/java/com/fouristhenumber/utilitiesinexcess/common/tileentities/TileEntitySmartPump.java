@@ -1,5 +1,7 @@
 package com.fouristhenumber.utilitiesinexcess.common.tileentities;
 
+import java.util.Arrays;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
@@ -45,6 +47,12 @@ public class TileEntitySmartPump extends LoadableTE implements IEnergyReceiver, 
         { -3, -1 }, { -4, 0 }, { -3, 1 }, { -2, 2 }, { -1, 3 }, { 0, 5 }, { 1, 4 }, { 2, 3 }, { 3, 2 }, { 4, 1 },
         { 5, 0 }, { 4, -1 }, { 3, -2 }, { 2, -3 }, { 1, -4 }, { 0, -5 }, { -1, -4 }, { -2, -3 }, { -3, -2 }, { -4, -1 },
         { -5, 0 }, { -4, 1 }, { -3, 2 }, { -2, 3 }, { -1, 4 } };
+
+    /** How many chunks out the pump's diamond of chunks reaches. */
+    public static final int CHUNK_RADIUS = Arrays.stream(CHUNK_OFFSETS)
+        .mapToInt(offset -> Math.abs(offset[0]) + Math.abs(offset[1]))
+        .max()
+        .getAsInt();
 
     @Override
     public boolean keepsItselfLoaded() {
@@ -239,12 +247,22 @@ public class TileEntitySmartPump extends LoadableTE implements IEnergyReceiver, 
         if (resource == null || !resource.isFluidEqual(tank.getFluid())) {
             return null;
         }
-        return tank.drain(resource.amount, doDrain);
+        final FluidStack drained = tank.drain(resource.amount, doDrain);
+
+        if (doDrain && drained != null && drained.amount > 0) {
+            this.markDirty();
+        }
+        return drained;
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
-        return tank.drain(maxDrain, doDrain);
+        final FluidStack drained = tank.drain(maxDrain, doDrain);
+
+        if (doDrain && drained != null && drained.amount > 0) {
+            this.markDirty();
+        }
+        return drained;
     }
 
     @Override

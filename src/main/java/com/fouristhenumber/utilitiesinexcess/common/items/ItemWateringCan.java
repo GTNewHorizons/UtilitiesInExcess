@@ -35,6 +35,7 @@ import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.network.PacketHandler;
 import com.fouristhenumber.utilitiesinexcess.network.client.ParticlePacket;
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.relauncher.Side;
@@ -328,8 +329,10 @@ public class ItemWateringCan extends Item {
     public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean advanced) {
         int range = (this.range * 2 + 1);
         tooltip.add(
-            EnumChatFormatting.AQUA
-                + StatCollector.translateToLocalFormatted("uie.desc.item.watering_can.area", range, range));
+            EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted(
+                "uie.desc.item.watering_can.area",
+                NumberFormatUtil.formatNumber(range),
+                NumberFormatUtil.formatNumber(range)));
     }
 
     public boolean isActive(ItemStack stack) {

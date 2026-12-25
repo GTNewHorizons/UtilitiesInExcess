@@ -42,8 +42,12 @@ import com.fouristhenumber.utilitiesinexcess.compat.mui.tradingpost.VillagerColu
 import com.fouristhenumber.utilitiesinexcess.compat.mui.tradingpost.VillagerEntityDisplay;
 import com.fouristhenumber.utilitiesinexcess.compat.mui.tradingpost.VillagerWidget;
 import com.gtnewhorizon.gtnhlib.client.VillagerNames;
+import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 
 public class TileEntityTradingPost extends TileEntity implements IGuiHolder<PosGuiData> {
+
+    /** How far out, in blocks, the post finds villagers. */
+    public static final int TRADE_RANGE = 32;
 
     public static ArrayList<VillagerColumn> villagerColumns;
 
@@ -83,6 +87,7 @@ public class TileEntityTradingPost extends TileEntity implements IGuiHolder<PosG
         }
 
         List<IMerchant> merchants = getMerchants();
+        int merchantCount = merchants.size();
         int i = 0;
         for (IMerchant merchant : merchants) {
             VillagerWidget villagerTrades = new VillagerWidget(
@@ -115,8 +120,9 @@ public class TileEntityTradingPost extends TileEntity implements IGuiHolder<PosG
                 .paddingRight(2)
                 .tooltipBuilder(TileEntityTradingPost::buildHelpToolTip));
         topRow.child(
-            IKey.str(
-                StatCollector.translateToLocalFormatted("uie.gui.text.trading_post.villager_count", merchants.size()))
+            IKey.lang(
+                "uie.gui.text.trading_post.villager_count",
+                () -> new Object[] { NumberFormatUtil.formatNumber(merchantCount) })
                 .asWidget()
                 .left(14)
                 .top(4));
@@ -160,7 +166,7 @@ public class TileEntityTradingPost extends TileEntity implements IGuiHolder<PosG
     public List<IMerchant> getMerchants() {
         // Baby villagers shouldn't trade :P
         AxisAlignedBB boundingBox = getBlockType().getCollisionBoundingBoxFromPool(worldObj, xCoord, yCoord, zCoord)
-            .expand(32, this.worldObj.getHeight(), 32);
+            .expand(TRADE_RANGE, this.worldObj.getHeight(), TRADE_RANGE);
         return this.worldObj.selectEntitiesWithinAABB(IMerchant.class, boundingBox, entity -> {
             if (entity instanceof EntityAgeable ageable) return ageable.getGrowingAge() >= 0;
             return true;
