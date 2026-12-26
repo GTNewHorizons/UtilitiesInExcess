@@ -36,7 +36,6 @@ import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart.Tra
 import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart.Transfer.TransferNodePart;
 import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.config.OtherConfig;
-import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
 import com.fouristhenumber.utilitiesinexcess.network.PacketHandler;
 import com.fouristhenumber.utilitiesinexcess.network.client.PacketFMPPlaceBlock;
 import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
@@ -73,23 +72,18 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
         for (int i = 0; i < transferPartNames.length; i++) {
             partMap.put(transferPartNames[i], i);
         }
-        if (BlockConfig.gigaTorch.enableGigaTorch) {
-            partMap.put(GigaTorchPart.name, 0);
-        }
-
         if (!Mods.ExtraUtilities.isLoaded() && OtherConfig.enableWorldConversion) {
             legacyAliases.put("extrautils:pipeJacket", PipeJacketPart.name);
             legacyAliases.put("extrautils:sphere", SpherePart.name);
             legacyAliases.put("extrautils:fence", FencePart.name);
             legacyAliases.put("extrautils:wall", WallPart.name);
-            if (BlockConfig.gigaTorch.enableGigaTorch) {
-                legacyAliases.put("XU|MagnumTorch", GigaTorchPart.name);
-            }
+            legacyAliases.put("XU|MagnumTorch", GigaTorchPart.name);
         }
 
         Set<String> namesToRegister = new HashSet<>();
         namesToRegister.addAll(partMap.keySet());
         namesToRegister.addAll(legacyAliases.keySet());
+        namesToRegister.add(GigaTorchPart.name);
         if (!Mods.ExtraUtilities.isLoaded() && OtherConfig.enableWorldConversion) {
             namesToRegister.addAll(LegacyPartMigration.legacyIds());
         }
