@@ -22,7 +22,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class GigaTorchPart extends McBlockPart implements JsonModeledPart {
 
-    public static Cuboid6 bounds = new Cuboid6(0.375F, 0.0F, 0.375F, 0.625F, 0.75F, 0.625F);
+    private static final Cuboid6 bounds = new Cuboid6(0.375F, 0.0F, 0.375F, 0.625F, 0.75F, 0.625F);
     public static final String name = "ue_gigatorch";
 
     @Override

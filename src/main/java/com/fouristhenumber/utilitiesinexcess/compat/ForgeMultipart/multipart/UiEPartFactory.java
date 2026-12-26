@@ -245,7 +245,7 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
                         .ordinal() << 1));
             } else if (held.getItem() instanceof ItemBlockGigaTorch item) {
                 itemBlock = Block.getBlockFromItem(item);
-                part = new GigaTorchPart();
+                part = getPartByBlock(itemBlock, held.getItemDamage());
             }
 
             if (part == null) {
