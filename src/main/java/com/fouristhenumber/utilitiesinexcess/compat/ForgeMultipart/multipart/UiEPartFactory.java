@@ -23,6 +23,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockGigaTorch.ItemBlockGigaTorch;
 import com.fouristhenumber.utilitiesinexcess.common.items.BaseTransferItemBlock;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemPipe;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.TileEntityNetworkComponentBase;
@@ -35,6 +36,7 @@ import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart.Tra
 import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart.Transfer.TransferNodePart;
 import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.config.OtherConfig;
+import com.fouristhenumber.utilitiesinexcess.config.blocks.BlockConfig;
 import com.fouristhenumber.utilitiesinexcess.network.PacketHandler;
 import com.fouristhenumber.utilitiesinexcess.network.client.PacketFMPPlaceBlock;
 import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
@@ -71,14 +73,18 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
         for (int i = 0; i < transferPartNames.length; i++) {
             partMap.put(transferPartNames[i], i);
         }
-        partMap.put(GigaTorchPart.name, 0);
+        if (BlockConfig.gigaTorch.enableGigaTorch) {
+            partMap.put(GigaTorchPart.name, 0);
+        }
 
         if (!Mods.ExtraUtilities.isLoaded() && OtherConfig.enableWorldConversion) {
             legacyAliases.put("extrautils:pipeJacket", PipeJacketPart.name);
             legacyAliases.put("extrautils:sphere", SpherePart.name);
             legacyAliases.put("extrautils:fence", FencePart.name);
             legacyAliases.put("extrautils:wall", WallPart.name);
-            legacyAliases.put("XU|MagnumTorch", GigaTorchPart.name);
+            if (BlockConfig.gigaTorch.enableGigaTorch) {
+                legacyAliases.put("XU|MagnumTorch", GigaTorchPart.name);
+            }
         }
 
         Set<String> namesToRegister = new HashSet<>();
@@ -237,6 +243,9 @@ public class UiEPartFactory implements MultiPartRegistry.IPartFactory2, MultiPar
                     held.getItemDamage() | (ForgeDirection.getOrientation(hit.sideHit)
                         .getOpposite()
                         .ordinal() << 1));
+            } else if (held.getItem() instanceof ItemBlockGigaTorch item) {
+                itemBlock = Block.getBlockFromItem(item);
+                part = new GigaTorchPart();
             }
 
             if (part == null) {

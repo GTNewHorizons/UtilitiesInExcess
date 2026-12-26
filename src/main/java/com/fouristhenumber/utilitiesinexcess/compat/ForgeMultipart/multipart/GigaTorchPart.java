@@ -3,9 +3,9 @@ package com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart;
 import java.util.ArrayList;
 
 import net.minecraft.block.Block;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.UtilitiesInExcess;
@@ -17,6 +17,8 @@ import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 import codechicken.lib.vec.Cuboid6;
 import codechicken.multipart.JsonModeledPart;
 import codechicken.multipart.minecraft.McBlockPart;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 public class GigaTorchPart extends McBlockPart implements JsonModeledPart {
 
@@ -47,26 +49,42 @@ public class GigaTorchPart extends McBlockPart implements JsonModeledPart {
 
     @Override
     public void onWorldJoin() {
-        TileEntity tile = this.tile();
-        UtilitiesInExcess.proxy.mobSpawnBlockChecks.put(
-            tile.getWorldObj().provider.dimensionId,
-            tile.xCoord,
-            tile.yCoord,
-            tile.zCoord,
-            BlockConfig.gigaTorch.gigaTorchRange);
+        final World world = world();
+        if (world.isRemote) {
+            return;
+        }
+
+        UtilitiesInExcess.proxy.mobSpawnBlockChecks
+            .put(world.provider.dimensionId, x(), y(), z(), BlockConfig.gigaTorch.gigaTorchRange);
     }
 
     @Override
     public void onWorldSeparate() {
-        TileEntity tile = this.tile();
-        UtilitiesInExcess.proxy.mobSpawnBlockChecks
-            .remove(tile.getWorldObj().provider.dimensionId, tile.xCoord, tile.yCoord, tile.zCoord);
+        final World world = world();
+        if (world.isRemote) {
+            return;
+        }
+
+        UtilitiesInExcess.proxy.mobSpawnBlockChecks.remove(world.provider.dimensionId, x(), y(), z());
     }
 
     @Override
-    public IIcon getBrokenIcon(int side) {
+    public IIcon getBreakingIcon(Object subPart, int side) {
+        final int x = x();
+        final int y = y();
+        final int z = z();
         return ModelISBRH.INSTANCE.get()
-            .getParticleIcon(new BlockMetaOverrideWorld(world(), x(), y(), z(), 0, this.getBlock()), x(), y(), z());
+            .getParticleIcon(new BlockMetaOverrideWorld(world(), x, y, z, 0, this.getBlock()), x, y, z);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getBrokenIcon(int side) {
+        final int x = x();
+        final int y = y();
+        final int z = z();
+        return ModelISBRH.INSTANCE.get()
+            .getParticleIcon(new BlockMetaOverrideWorld(world(), x, y, z, 0, this.getBlock()), x, y, z);
     }
 
     @Override
