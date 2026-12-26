@@ -1,26 +1,423 @@
-# NEI item aliases
-item.heavenly_ring_magic.aliases=天使指环
-item.heavenly_ring_metal.aliases=天使指环
-item.heavenly_ring_fairy.aliases=天使指环
-item.heavenly_ring_dragon.aliases=天使指环
-item.heavenly_ring_feather.aliases=天使指环
-item.pseudo_reversion_sigil.aliases=分割徽章
-item.inversion_sigil_active.aliases=分割徽章
-item.inversion_sigil_inactive.aliases=分割徽章
-item.anti_gravity_shovel.aliases=侵蚀之铲
-item.mob_jar.aliases=黄金套索
-item.fire_battery.aliases=加热线圈
-item.block_analyzer.aliases=便携扫描仪
-item.xray_glasses.aliases=声呐护目镜
-item.inverted_ingot.aliases=不稳定金属锭
-item.inverted_ingot.stable.aliases=莫比乌斯"稳定/不稳定"锭
-item.chunchunmaru.aliases=鬼哭
+## Utilities In Excess - Chinese (CN) translation file
+
+#### Creative tab
+itemGroup.utilitiesinexcess=过剩实用设备
+
+#### Common phrases
+uie.common.time.minutes_seconds=%sm %ss
+uie.common.time.hms=%sh %sm %ss
+
+#### NEI
+### NEI handler title
+uie.nei.title.plugin=过剩实用设备 NEI 插件
+uie.nei.title.ender_locus=末影聚能台配方
+uie.nei.title.pseudo_reversion=伪复归仪式
+uie.nei.title.shaped_peaceful_crafting=和平模式有序合成
+
+### NEI handler text
+uie.nei.text.pseudo_reversion.label_north=北（火之嗣）
+uie.nei.text.pseudo_reversion.label_south=南（地之赐）
+uie.nei.text.pseudo_reversion.label_east=东（水之效）
+uie.nei.text.pseudo_reversion.label_west=西（风之鸣）
+
+uie.nei.text.pseudo_reversion.requires=需要 %s 种来自以下方位的不同物品：
+
+### NEI Infopage
+uie.nei.infopage.compressed.1=家里堆满了多余的方块？把它们压缩起来省点空间吧！可压缩方块最多可以连续压缩八次！
+uie.nei.infopage.heavenly_block.1=天堂方块可以放置在半空中，非常适合在空中建造。
+uie.nei.infopage.bedrockium.1=基岩（Bedrockium）是一种极其坚固的材料，得名于几乎不可摧毁的世界基石。它重得惊人，拿在手里会让你慢得像蜗牛爬。
+uie.nei.infopage.ethereal_glass.0=天域玻璃是完美的防僵尸门：它能挡住所有生物，却允许玩家穿过。潜行时，玩家会与该方块发生碰撞。超凡玻璃是带有连接纹理的变体方块。
+uie.nei.infopage.ethereal_glass.2=暗色天域玻璃的功能与天域玻璃相同，同样会阻挡生物、允许未潜行的玩家穿过，但它还会遮光。那你怎么透过它看东西？别问这么多！
+uie.nei.infopage.ethereal_glass.3=天域玻璃（反向）的功能与天域玻璃完全相反：生物可以穿过，而对未潜行的玩家则是实体。超凡玻璃（反向）是带有连接纹理的变体方块。
+uie.nei.infopage.ethereal_glass.5=暗色天域玻璃（反向）的功能与暗色天域玻璃完全相反：生物可以穿过，而对未潜行的玩家则是实体。它依然会遮挡所有光线。
+uie.nei.infopage.block_analyzer.1=对方块使用方块分析仪，可以读取关于“方块 ID”和“NBT 数据”的神秘信息。真奇怪……
+uie.nei.infopage.inverted_ingot.1=将钻石导入觉醒逆转符印中，就能把铁逆转成这种奇异且极不稳定的物质。许多强大的工具与物品都可经由逆转而诞生……
+uie.nei.infopage.inverted_ingot.2=制作逆转锭的过程相当危险。首先，它们只能在原版工作台上制作。一旦成形，你只有有限的时间来使用它们。
+uie.nei.infopage.inverted_ingot.3.implode=时间耗尽、离开工作台，或者将锭丢出，你的躯体便会骤然逆转并当场毙命。逆转锭不可堆叠。
+uie.nei.infopage.inverted_ingot.3.decay=时间耗尽、离开工作台，或者将锭丢出，它们就会内爆并衰变为稳定逆转粒。逆转锭不可堆叠。
+uie.nei.infopage.inverted_ingot.3.disappear=时间耗尽、离开工作台，或者将锭丢出，它们就会内爆，化为乌有。逆转锭不可堆叠。
+uie.nei.infopage.inverted_ingot_stable.1=逆转锭制作起来既危险又烦人。好在有两种方法可以稳定这一过程：用觉醒逆转符印逐个合成稳定逆转粒，或直接改用伪复归符印。
+uie.nei.infopage.inverted_ingot_stable.2=以这种方式制成的逆转锭永远不会内爆，可以堆叠，也能安全地从工作台中取出。
+uie.nei.infopage.inversion_sigil.1=逆转符印是一种强大的物品，可在地牢等结构中找到，也会由凋灵掉落。它用于制作逆转锭，但必须先通过黑暗仪式使其觉醒。
+uie.nei.infopage.inversion_sigil.2=潜行时对附魔台使用沉寂逆转符印可获得完成仪式的一些提示，也可以继续阅读以获取具体说明。
+uie.nei.infopage.inversion_sigil.3=将附魔台放置在户外草地上，确保上方视野开阔、能看见天空，用一圈红石粉将其围住，并等待午夜到来。确保附魔台处于完全黑暗之中，并在台上献祭一只活体生物。
+uie.nei.infopage.inversion_sigil.4=若仪式成功完成，闪电会劈中附魔台，将周围的草方块转化为能迅速召唤敌对生物的诅咒之土。准备好迎战吧！
+uie.nei.infopage.pseudo_reversion_sigil.1=伪复归符印是觉醒逆转符印的升级版，可合成永不内爆的稳定逆转锭。可惜它制作起来并不容易。对信标使用觉醒逆转符印可获得一些提示，或继续阅读以查看具体说明。
+uie.nei.infopage.pseudo_reversion_sigil.2=要搭建新仪式，需在末地放置一个信标，并从信标向外铺设由红石粉和线组成的螺旋。在四个正方向各放一个箱子，装入指定的物品。
+uie.nei.infopage.pseudo_reversion_sigil.3=最后，在螺旋内献祭一只铁傀儡来启动仪式，异界围攻就此开始……击败敌人并存活即可完成仪式。死亡或离开该维度都会取消仪式。
+uie.nei.infopage.builders_wand.1=这根建筑之杖旨在帮助持有者同时放置大量方块来辅助建造。注视方块时，线框会显示建筑之杖将放置方块的位置。按住疾跑或潜行可锁定建筑之杖的方向。
+uie.nei.infopage.builders_wand.2=若副手持有一块建筑方块，建筑之杖会优先放置该方块。
+uie.nei.infopage.builders_wand.3=若副手拿的不是方块而是泥铲，则会随机放置快捷栏中的方块。
+uie.nei.infopage.sating_axe.1=这把斧头蕴含强效回复魔法，持有即可恢复饥饿值。用它攻击会以消耗饥饿值为代价治疗被击中的目标——但这种治疗对亡灵生物是致命的。
+uie.nei.infopage.erasure_pickaxe.1=这把镐子刻有破坏符文，挖掘石头的速度是钻石镐的 {uie:erasure_pickaxe_speed} 倍。但挖掘其他方块时慢得离谱，且挖掉的方块会直接销毁而不掉落。
+uie.nei.infopage.anti_gravity_shovel.1=这把锹能解决重力方块的烦恼，挖掘时会一并摧毁该方块上方整列的沙子或沙砾。用它挖掘的方块会被直接摧毁而不会掉落。
+uie.nei.infopage.recall_shears.1=这把剪刀能以石质工具挖掘等级和速度破坏任何方块。潜行使用可瞬间破坏方块。破坏的方块会立刻传送进你的物品栏。
+uie.nei.infopage.liminal_sword.1=这柄剑带有部分虚体特性，会额外造成 {uie:liminal_sword_hearts} 颗心的穿甲魔法伤害。
+uie.nei.infopage.retrograde_hoe.1=这把锄头浸润了逆转魔法，使用时可以逆转作物的生长。它还能将泥土转化为草方块，将圆石转化为石头。
+uie.nei.infopage.mob_jar.1=看起来小巧却大有玄机的罐子，可容纳任何被动生物的灵魂。对生物使用即可捕获，再次使用即可释放。
+uie.nei.infopage.redstone_clock.1=精密校准的红石机构，每秒发出一次脉冲。通入红石信号时会关闭。
+uie.nei.infopage.smart_pump.1=智能泵是一种低卡顿的流体收集装置。将其直接放在流体方块上方并输入 RF，它便会开始抽走流体并以石头替换，且不会触发方块更新。
+uie.nei.infopage.smart_pump.2=抽取流体前，它会优先将流体输出到正上方的流体容器。智能泵以区块为单位，在半径为 {uie:smart_pump_radius} 个区块的菱形范围内作业。运行期间，智能泵会保持自身所在区块及当前作业区块持续加载。
+uie.nei.infopage.wood_spike.1=这种锥刺会伤害踩上去的实体，但不会将其杀死，而是留下最后一丝血量。
+uie.nei.infopage.iron_spike.1=铁锥刺会杀死踩上去的敌人，只掉落除“仅限玩家击杀”之外的战利品。
+uie.nei.infopage.gold_spike.1=金锥刺会杀死踩上去的敌人，掉落经验以及除“仅限玩家击杀”之外的战利品。
+uie.nei.infopage.diamond_spike.1=钻石锥刺会杀死踩上去的敌人，掉落经验以及“仅限玩家击杀”的战利品。
+uie.nei.infopage.heavenly_ring.1=在物品栏中时，赋予持有者创造模式飞行的能力。每种指环都有多种翅膀外观，手持使用即可切换不同外观！
+uie.nei.infopage.heavenly_ring.2=装备在饰品栏中时，赋予持有者创造模式飞行的能力。每种指环都有多种翅膀外观，手持使用即可切换不同外观！
+uie.nei.infopage.watering_can.1=润湿耕地并加速作物生长。潜行使用可切换自动模式。
+uie.nei.infopage.fire_battery.1=可用 RF 充能，储存的能量可用于驱动熔炉。
+uie.nei.infopage.glove.1=这只极其舒适的手套在持有时可模拟空手点击，省去清空物品栏格子的麻烦。合成所用的羊毛颜色决定了物品及其模型顶部和底部配色。
+uie.nei.infopage.glove.2=手套也可装备在饰品栏中。这样装备后，按住“激活手套”按键即可随时以空手点击。 
+uie.nei.infopage.low_temperature_furnace_generator.1=使用熔炉燃料发电。输出功率较低，但却是熔炉发电机中效率最高的。
+uie.nei.infopage.furnace_generator.1=使用熔炉燃料发电。
+uie.nei.infopage.high_temperature_furnace_generator.1=使用熔炉燃料发电。输出功率很高，但也是熔炉发电机中效率最低的。
+uie.nei.infopage.ender_generator.1=使用末影珍珠、末影之眼和末影莲种子发电。
+uie.nei.infopage.food_generator.1=使用食物发电。饥饿值越高的食物产出的 RF/t 越高，饱和度越高的食物燃烧越久。
+uie.nei.infopage.tnt_generator.1=利用 TNT 或火药的爆炸力发电，会在附近引发危险的爆炸。
+uie.nei.infopage.nether_star_generator.1=通过分解下界之星产生惊人的 RF。你真的舍得吗？
+uie.nei.infopage.pink_generator.1=使用最强大的颜色——粉红色——发电。它接受粉红色染料、羊毛，以及任何用粉红色染料或羊毛合成的物品。
+uie.nei.infopage.lava_generator.1=使用岩浆发电。
+uie.nei.infopage.solar_generator.1=借助阳光发电！太阳升得越高，发电量越大。发电时无法传输能量——红石信号可在传输模式与发电模式之间切换。
+uie.nei.infopage.redstone_generator.1=在岩浆中将红石加热到极高温度来发电，比岩浆发电机更高效。
+uie.nei.infopage.potion_generator.1=使用药水发电。药水越复杂（制作步骤越多），产出的 RF/t 就越高。
+uie.nei.infopage.golden_bag.1=一只精致的袋子，可装下相当于一个大箱子的物品。右键点击打开。
+uie.nei.infopage.xray_glasses.1=这副时髦的眼镜会高亮显示与你所注视方块相邻的同类方块，甚至能穿透墙壁，轻松定位整条矿脉！
+uie.nei.infopage.ender_locus.1=末影聚能台是一种简易机器，会从附近的汇聚水晶中汲取通量能量来完成配方。周围 {uie:ender_locus_range} 格球形范围内每多一颗汇聚水晶，末影聚能台的运行速度就更快一些。
+uie.nei.infopage.ender_lotus_seed.1=这种奇异植物原产于末地，其种子偶尔能在地牢中找到。它生长得极其缓慢（种在末地石上会快些，种在末地火花上更快），但最终会结出末影珍珠。 
+uie.nei.infopage.pacifists_bench.1=和平主义台座为和平模式获取生物掉落物提供了方案。只需把它放在装有剑的箱子旁，它便会慢慢收集生物掉落物。武器的魔咒会生效，同时根据击杀所需的命中次数消耗剑的耐久度。
+uie.nei.infopage.pacifists_bench.2=台座收集的生物掉落物取决于摆放位置（例如，要收集凋灵骷髅的掉落物，就必须将它放在下界要塞中）。
+uie.nei.infopage.block_update_detector.1=该装置会监视相邻方块，只要其中任意方块收到方块更新，就会发出一次红石脉冲。
+uie.nei.infopage.advanced.block_update_detector.1=与普通方块更新探测器一样，该方块在相邻方块更新时会发出红石脉冲；此外，即使没有方块更新，它也能对方块实体数据或元数据变化作出反应。潜行 + 右键点击高级探测器的任意一面，可开关该侧的扫描。
+uie.nei.infopage.drum.1=筒是简易的流体储罐，破坏后仍能保留其中的流体。 
+uie.nei.infopage.trash_can_item.1=快速销毁多余物品的好办法！它们去哪了？没人知道。
+uie.nei.infopage.trash_can_fluid.1=无底洞般排走多余流体！它们去哪了？没人知道。
+uie.nei.infopage.trash_can_energy.1=无痛处理多余 RF 的方式！它去哪了？没人知道。
+uie.nei.infopage.magic_wood.1=编织进该方块中的魔咒，赋予了它相当于五个书架的附魔加成！
+uie.nei.infopage.endspark.1=将附魔木头与末地之力结合，能让它变得更为强大，可为附魔台额外提升 {uie:endspark_bonus} 级附魔等级！ 
+uie.nei.infopage.cursed_earth.1=诅咒之土由逆转符印的觉醒仪式生成，它会迅速生成怪物、在黑暗中蔓延，并在强光下燃尽消散。其下方有诅咒之土时，刷怪笼会被大幅强化，即便附近没有玩家也会继续运作。
+uie.nei.infopage.blessed_earth.1=祝福之土可通过用逆行之锄逆转诅咒之土来制作。它会迅速生成被动生物，蔓延方式与诅咒之土类似。
+uie.nei.infopage.pure_love.1=这块充满感染力的方块会让附近的动物纷纷陷入爱河。可爱！
+uie.nei.infopage.marginally_maximised_chest.1=这个箱子只比普通箱子大了一丁点（并不足以多装任何物品）。它不会合成大箱子，即使上方有方块也能打开。
+uie.nei.infopage.significantly_shrunk_chest.1=这个迷你箱子只能装下一组物品。不太节省空间，但瞧它多可爱呀！
+uie.nei.infopage.radically_reduced_chest.1=这个箱子小到只能装下单个物品，也许你能给它找点用处？
+uie.nei.infopage.sound_muffler.1=这块方块宁静平和，能降低附近声音的音量。通入红石信号可将其关闭。
+uie.nei.infopage.rain_muffler.1=这块贴心的方块可屏蔽附近的天气音效。通入红石信号可将其关闭，右键点击还能全局开关天气音效。
+uie.nei.infopage.collector.1=拾取世界中的掉落物并存入其下方的容器。右键点击扩大范围，潜行 + 右键点击缩小范围。
+uie.nei.infopage.lapis_aetherius.1=以太光石是一种发光装饰方块，共有 16 种颜色。明亮饱满的色彩定能让你的基地脱颖而出！
+uie.nei.infopage.lapis_aetherius.2=它还有一种可染色的变体（虹彩之以太光石），可用滚筒刷染成任意颜色且保留发光特性。空手点击它还能开关发光。与其他可染色方块一样，它不使用方块实体。
+uie.nei.infopage.blackout_curtains.1=遮光帘没有碰撞箱，能阻挡大部分光线穿过。
+uie.nei.infopage.conveyor.1=一条简易传送带，会推动其上的任何东西，并尽量使其保持在方块中央。如果传送带把物品推到另一条传送带的侧面，物品会被向上推到那条传送带上。
+uie.nei.infopage.underworld_portal.1=深暗界维度危机四伏却又宝藏遍地。虽然地下矿藏丰富，但一旦离开光源太久，连黑暗本身都会开始伤害你！
+uie.nei.infopage.underworld_portal.2=某些区域的矿藏比寻常更密集，不过幽暗深处的居民可不欢迎你的到来。
+uie.nei.infopage.underworld_portal.3=夜视药水在这个维度几乎派不上用场，因为效果时长被大幅缩短。
+uie.nei.infopage.temporal_gate.1=当最后一颗星辰熄灭、宇宙中一切运动都停止之后，还会剩下什么？当然是大把可供你建造工厂和城市的空间啦！
+uie.nei.infopage.temporal_gate.2=这里不会刷出怪物来骚扰你，也不会下雨（除非你在配置中重新开启）。有的只是你，以及永无止境的永恒。
+uie.nei.infopage.temporal_gate.3=在其他任意维度右键点击传送门即可进入。在“时间尽头”右键点击传送门可返回来处，潜行 + 右键点击则返回主世界出生点。
+uie.nei.infopage.temporal_gate.4=你会出现在“时间尽头”最近放置的传送门处。若该传送门已不存在，则出现在最初进入位置下方的基岩层；若连基岩也不在了，平台会重新生成并替换挡路的一切。
+uie.nei.infopage.temporal_gate.5=§4§o天上那颗红星一直都在吗？
+uie.nei.infopage.chandelier.1=可阻止范围内自然刷怪的灯具，不影响刷怪笼。必须悬挂在方块下方。
+uie.nei.infopage.giga_torch.1=可阻止范围内自然刷怪的火把，不影响刷怪笼。
+uie.nei.infopage.trading_post.1=通过该方块，你一步都不用挪，就能与 {uie:trading_post_range} 格范围内的所有村民交易！只需点击列表中的交易即可。
+uie.nei.infopage.ticon_inverted=若匠魂工具的所有部件均由逆转材料制成，它将变得坚不可摧。
+uie.nei.infopage.ticon_magic_wood=使用魔法木部件制作的匠魂工具，每个部件都会额外获得一个强化槽。如果整把工具全部由魔法木部件制成，则改为直接获得 {uie:magic_wood_modifiers} 个强化槽！ 
+uie.nei.infopage.ticon_bedrockium=带有基岩部件的匠魂工具十分沉重，持有时会减慢使用者速度。
+uie.nei.infopage.true_greenscreen.0=对此方块截图（按 [§bF2§0]）时，它在图片中会完全透明，让你无需后期抠图就能拍下想要的画面。
+uie.nei.infopage.true_greenscreen.1=截图前可能需要先隐藏 HUD（默认按 [§bF1§0]）。\n该方块是带有特殊渲染的方块实体，使用完毕后请记得移除。
+uie.nei.infopage.void_quarry.1=虚空采石场可开采并收集大片区域的方块，并以圆石回填。它需要能量才能运行，物品从顶面输出。运行期间，采石场会保持自身所在区块及当前作业区块持续加载。
+uie.nei.infopage.void_quarry.2=虚空标记器用于划定虚空采石场的开采区域。右键点击可在三种边界配置模式间切换。边界设置完成后，右键点击虚空采石场即可开始作业。
+uie.nei.infopage.void_quarry.3=虚空采石场完成作业后，可通过红石信号在同一区域重新启动；它也会向红石比较器输出进度信号。
+uie.nei.infopage.void_marker.1=虚空标记器用于划定虚空采石场的工作区域，右键点击可循环切换三种模式。第一种（标准模式）只需在原点标记器相邻的两个角上再放两个标记器，即可定义矩形区域。
+uie.nei.infopage.void_marker.2=第二种模式只需单个标记器即可定义正方形，潜行 + 右键点击可调整边长。第三种模式可定义几乎任意形状：把任意数量的标记器首尾相接成闭合环（即只能 90° 转弯）。
+uie.nei.infopage.void_marker.3=还可以在采石场上方和下方各自目标高度放置标记器，以限定工作区域的上下 Y 边界；否则它会一直挖到基岩层。
+uie.nei.infopage.void_quarry_upgrade=虚空采石场升级可贴在采石场任意一面放置，为其添加额外功能或强化。
+uie.nei.infopage.void_quarry_upgrade.world_hole=世界空洞升级让虚空采石场不再用圆石回填挖空的方块。
+uie.nei.infopage.void_quarry_upgrade.silk_touch=精准采集升级让虚空采石场如同附带精准采集魔咒般收集掉落物（例如采集石头而非圆石）。
+uie.nei.infopage.void_quarry_upgrade.fluid_pump=流体泵升级让虚空采石场除方块外还能收集流体，并输出到任意相邻面上的流体容器。
+uie.nei.infopage.void_quarry_upgrade.speed=速度升级会提高虚空采石场的运行速度，同时也增加能耗。
+uie.nei.infopage.void_quarry_upgrade.fortune=时运升级让虚空采石场如同附带时运魔咒般获得额外掉落物，代价是消耗更多能量。
+uie.nei.infopage.filing_cabinet.1=文档柜是一种便捷的大容量存储方案，但有一定限制：普通文档柜只能存放同一种类、不同元数据/NBT 的物品。
+uie.nei.infopage.filing_cabinet.2=高级文档柜只能存放通常不可堆叠的物品，但不限制种类且拥有更多独立物品槽位。
+uie.nei.infopage.filing_cabinet.3=精英文档柜完全没有任何限制，但独立物品槽位数量最少。
+uie.nei.infopage.filing_cabinet.4=文档柜容量升级可提升任意文档柜的最大存储量。
+uie.nei.infopage.colored_blocks.dyeable=可染色方块可用滚筒刷染成任意颜色。现已采用全新改进的无方块实体配方！
+uie.nei.infopage.colored_blocks.ctm=该方块支持连接纹理！空手点击即可让它忽略颜色差异进行连接。
+uie.nei.infopage.colored_blocks.light=该方块会发光！空手点击可开关发光。
+uie.nei.infopage.colored_blocks.rotatable=该方块可以（非常轻微地）旋转（一次）！空手点击可将其旋转 90 度。
+uie.nei.infopage.paint_roller=这支超先进的滚筒刷可把任意过剩实用设备模组的可染色方块染成你想要的任何颜色。现已采用全新改进的无方块实体配方！
+
+### Nodes
+uie.nei.infopage.transfer_node_item.1=物品传输节点从相连容器收集物品并送入传输网络，找到相连容器后便会将物品推入。默认每秒最多可传输 {uie:item_node_rate} 个物品。
+uie.nei.infopage.transfer_node_fluid.1=流体传输节点从相连流体容器收集流体并送入传输网络，找到相连流体容器后便会将流体推入。默认每秒最多可传输 {uie:fluid_node_rate}。
+uie.nei.infopage.retrieval_node_item.1=物品检索节点从传输网络中的端点收集物品并存入相连容器。默认每秒最多可传输 {uie:item_node_rate} 个物品。
+uie.nei.infopage.retrieval_node_fluid.1=流体检索节点从传输网络中的端点收集流体并存入相连流体容器。默认每秒最多可传输 {uie:fluid_node_rate}。
+uie.nei.infopage.transfer_node_energy.1=能量传输节点向传输网络中的能量接收端输送能量。最多可储存 {uie:energy_node_capacity} RF，传输速率最高为 {uie:energy_node_transfer} RF/t。
+uie.nei.infopage.transfer_node_hyper_energy.1=升级版能量传输节点，可储存 {uie:hyper_energy_node_capacity} RF，传输速率最高为 {uie:hyper_energy_node_transfer} RF/t。
+
+### Pipes
+uie.nei.infopage.transfer_pipe.1=传输管道通过连接传输/检索节点、物品容器、流体容器和能量处理器构成传输网络。它自身不会搬运任何东西，必须配合节点才能发挥作用。
+uie.nei.infopage.crossover_pipe.1=交叉管道可让两条管道线路互不干扰地交叉通过。只有当相对的两侧都有连接对象时，交叉管道才会连通。
+uie.nei.infopage.filter_pipe.1=过滤管道根据 GUI 中设置的过滤项控制物品流向，可按方向允许物品通过。槽位接受物品、物品过滤器和高级物品过滤器。
+uie.nei.infopage.sorting_pipe.1=分类管道只允许将物品送入空容器或已存有该物品的容器。
+uie.nei.infopage.mod_sorting_pipe.1=模组分类管道与分类管道类似，但允许送入与容器中已有物品来自同一模组的任意物品（容器为空时则不限）。
+uie.nei.infopage.rationing_pipe.1=配给管道允许向容器送入物品，直到统计所有槽位后该物品总数达到 {uie:rationing_limit} 个为止。
+uie.nei.infopage.hyper_rationing_pipe.1=超级配给管道与配给管道类似，但每种物品在容器中只保留 1 个，非常适合给每样东西备上一份。
+uie.nei.infopage.energy_pipe.1=能量管道只允许能量通过，阻止物品与流体传输。
+uie.nei.infopage.energy_extraction_pipe.1=能量提取管道可将附近的能量源变成能量传输节点的供能源。网络中的节点会从与其接触的发电机或电池中提取能量。
+
+### Upgrades
+uie.nei.infopage.upgrade_speed.1=每个速度升级可为节点增加每秒 1 次操作，使其运行更快。在同一槽位叠加多个可叠加该加成。
+uie.nei.infopage.upgrade_stack.1=物品节点每次操作可搬运并传输一整组而非单个物品；流体节点每次操作抽取完整缓存（{uie:fluid_node_buffer}）而非 {uie:fluid_node_drain}。
+uie.nei.infopage.upgrade_filter.1=右键点击打开过滤器的 9 个幽灵槽位。安装了该升级的节点只拾取匹配的物品。与红石火把合成可反转匹配，与羊毛合成可忽略 NBT，与木棍合成可忽略元数据。过滤器可嵌套使用。
+uie.nei.infopage.upgrade_adv_filter.1=按属性而非按物品过滤：矿石、锭、食物、已附魔、耐久阈值、堆叠数量等。右键点击切换模式，潜行 + 右键点击返回。可像普通过滤器一样反转，也可放入物品过滤器中。
+uie.nei.infopage.upgrade_world_interaction.1=世界交互升级让节点根据朝向以不同方式与世界互动。叠加更多升级会以不同方式加快这些交互。
+uie.nei.infopage.upgrade_world_interaction.2=集水：让流体传输节点从相连的无限水源收集水。每次操作收集 {uie:water_per_operation}，每增加一个世界交互升级额外增加 {uie:water_per_upgrade}。
+uie.nei.infopage.upgrade_world_interaction.3=物品吸取：让未连接任何容器的物品传输节点拾取掉落物。吸取半径为正前方 1 格，每增加一个世界交互升级 +{uie:vacuum_range_per_upgrade} 格（最多 {uie:vacuum_max_upgrades} 个）。除非节点同时装有堆叠升级，否则每次只吸取 1 个物品。
+uie.nei.infopage.upgrade_world_interaction.4=圆石生成：让连接在有效刷石机中圆石方块上的物品传输节点自动产出圆石。每次操作产出 1 个圆石，每个世界交互升级额外 +1。
+uie.nei.infopage.upgrade_world_interaction.5=自动合成：让连接在合成台上的物品传输节点从合成台后方 3×3 排列的容器中抽取物品进行合成，容器位置与合成配方中的格子一一对应。 
+uie.nei.infopage.upgrade_search_depth.1=让节点的搜索器沿一条分支一路探到尽头再尝试下一条。默认情况下搜索器会随机游走。
+uie.nei.infopage.upgrade_search_breadth.1=让节点的搜索器逐层探索网络，先检查附近所有目标再向更远处延伸。默认情况下搜索器会随机游走。
+uie.nei.infopage.upgrade_search_round_robin.1=让节点每次动作后切换搜索器，把工作分摊到所有目标，而非逐个填满。
+uie.nei.infopage.upgrade_creative.1=装有该升级的节点可无限量传输它所搬运的任何东西。
+uie.nei.infopage.upgrade_ender_transmitter.1=右键点击设置频率。安装了该升级的能量传输节点还会跨维度向同频率的所有末影接收器无线发送能量。每个发信器会为每个收信器增加 {uie:ender_transmitter_speed} RF/t 的吞吐量，并有 {uie:ender_transmitter_loss}% 的能量损耗。
+uie.nei.infopage.upgrade_ender_receiver.1=右键点击设置频率。安装了该升级的能量传输节点可从同频率的末影发送器无线接收能量。有线连接优先于无线连接。
+
+#### Blocks
+ue_wall.name=%s墙
+ue_fence.name=%s栅栏
+ue_sphere.name=%s不可能之物
+ue_pipe_jacket.name=%s管道夹套
+
+tile.heavenly_block.name=天堂方块
+tile.bedrockium_block.name=基岩块
+tile.inverted_block.name=逆转块
+
+tile.compressed_cobblestone.0.name=压缩圆石
+tile.compressed_cobblestone.1.name=双重压缩圆石
+tile.compressed_cobblestone.2.name=三重压缩圆石
+tile.compressed_cobblestone.3.name=四重压缩圆石
+tile.compressed_cobblestone.4.name=五重压缩圆石
+tile.compressed_cobblestone.5.name=六重压缩圆石
+tile.compressed_cobblestone.6.name=七重压缩圆石
+tile.compressed_cobblestone.7.name=八重压缩圆石
+tile.compressed_cobblestone.desc=%s 圆石
+
+tile.compressed_dirt.0.name=压缩泥土
+tile.compressed_dirt.1.name=双重压缩泥土
+tile.compressed_dirt.2.name=三重压缩泥土
+tile.compressed_dirt.3.name=四重压缩泥土
+tile.compressed_dirt.4.name=五重压缩泥土
+tile.compressed_dirt.5.name=六重压缩泥土
+tile.compressed_dirt.6.name=七重压缩泥土
+tile.compressed_dirt.7.name=八重压缩泥土
+tile.compressed_dirt.desc=%s 泥土
+
+tile.compressed_sand.0.name=压缩沙子
+tile.compressed_sand.1.name=双重压缩沙子
+tile.compressed_sand.2.name=三重压缩沙子
+tile.compressed_sand.3.name=四重压缩沙子
+tile.compressed_sand.4.name=五重压缩沙子
+tile.compressed_sand.5.name=六重压缩沙子
+tile.compressed_sand.6.name=七重压缩沙子
+tile.compressed_sand.7.name=八重压缩沙子
+tile.compressed_sand.desc=%s 沙子
+
+tile.compressed_gravel.0.name=压缩沙砾
+tile.compressed_gravel.1.name=双重压缩沙砾
+tile.compressed_gravel.2.name=三重压缩沙砾
+tile.compressed_gravel.3.name=四重压缩沙砾
+tile.compressed_gravel.4.name=五重压缩沙砾
+tile.compressed_gravel.5.name=六重压缩沙砾
+tile.compressed_gravel.6.name=七重压缩沙砾
+tile.compressed_gravel.7.name=八重压缩沙砾
+tile.compressed_gravel.desc=%s 沙砾
+
+tile.ethereal_glass.0.name=天域玻璃
+tile.ethereal_glass.1.name=超凡玻璃
+tile.ethereal_glass.2.name=暗色天域玻璃
+tile.ethereal_glass.3.name=天域玻璃（反向）
+tile.ethereal_glass.4.name=超凡玻璃（反向）
+tile.ethereal_glass.5.name=暗色天域玻璃（反向）
+
+tile.decorative_glass.0.name=平滑玻璃
+tile.decorative_glass.1.name=包边玻璃
+tile.decorative_glass.2.name=砖纹玻璃
+tile.decorative_glass.3.name=苦力怕玻璃
+tile.decorative_glass.4.name=鎏金玻璃
+tile.decorative_glass.5.name=黑曜石玻璃
+tile.decorative_glass.6.name=漩涡玻璃
+tile.decorative_glass.7.name=发光玻璃
+tile.decorative_glass.8.name=爱心玻璃
+tile.decorative_glass.9.name=方格玻璃
+tile.decorative_glass.10.name=暗色玻璃
+tile.decorative_glass.11.name=强化暗色玻璃
+tile.decorative_glass.12.name=菱格玻璃
+
+tile.decorative_block.0.name=钻石蚀刻计算矩阵
+tile.decorative_block.1.name=掺沙末地石
+tile.decorative_block.2.name=焦黑石英
+tile.decorative_block.3.name=含沙玻璃
+tile.decorative_block.4.name=霜冻石头
+tile.decorative_block.5.name=末影浸染黑曜石
+tile.decorative_block.6.name=沙砾砖块
+tile.decorative_block.7.name=镶边石砖
+tile.decorative_block.8.name=边框石头
+tile.decorative_block.9.name=边框石头（备选）
+tile.decorative_block.10.name=沙砾路
+tile.decorative_block.11.name=錾制显赫之石
+
+tile.smart_pump.name=智能泵
+tile.smart_pump.waila.working=正在抽取：%s
+tile.smart_pump.waila.finished=抽取完成
+
+tile.wood_spike.name=木锥刺
+tile.iron_spike.name=铁锥刺
+tile.gold_spike.name=金锥刺
+tile.diamond_spike.name=钻石锥刺
+
+tile.furnace_generator.name=熔炉发电机
+tile.furnace_substation.name=熔炉变电站
+tile.furnace_powerplant.name=熔炉发电厂
+
+tile.high_temperature_furnace_generator.name=高温熔炉发电机
+tile.high_temperature_furnace_substation.name=高温熔炉变电站
+tile.high_temperature_furnace_powerplant.name=高温熔炉发电厂
+
+tile.ender_generator.name=末影发电机
+tile.ender_substation.name=末影变电站
+tile.ender_powerplant.name=末影发电厂
+
+tile.food_generator.name=食物发电机
+tile.food_substation.name=食物变电站
+tile.food_powerplant.name=食物发电厂
+
+tile.tnt_generator.name=TNT发电机
+tile.tnt_substation.name=TNT变电站
+tile.tnt_powerplant.name=TNT发电厂
+
+tile.nether_star_generator.name=下界之星发电机
+tile.nether_star_substation.name=下界之星变电站
+tile.nether_star_powerplant.name=下界之星发电厂
+
+tile.pink_generator.name=粉红发电机
+tile.pink_substation.name=粉红变电站
+tile.pink_powerplant.name=粉红发电厂
+
+tile.lava_generator.name=岩浆发电机
+tile.lava_substation.name=岩浆变电站
+tile.lava_powerplant.name=岩浆发电厂
+
+tile.solar_generator.name=太阳能发电机
+tile.solar_substation.name=太阳能变电站
+tile.solar_powerplant.name=太阳能发电厂
+
+tile.redstone_generator.name=红石发电机
+tile.redstone_substation.name=红石变电站
+tile.redstone_powerplant.name=红石发电厂
+
+tile.potion_generator.name=药水发电机
+tile.potion_substation.name=药水变电站
+tile.potion_powerplant.name=药水发电厂
+
+tile.low_temperature_furnace_generator.name=低温熔炉发电机
+tile.low_temperature_furnace_substation.name=低温熔炉变电站
+tile.low_temperature_furnace_powerplant.name=低温熔炉发电厂
+
+tile.lapis_aetherius.0.name=耀白之以太光石（白色）
+tile.lapis_aetherius.1.name=焰橙之以太光石（橙色）
+tile.lapis_aetherius.2.name=玫红之以太光石（品红色）
+tile.lapis_aetherius.3.name=蔚蓝之以太光石（淡蓝色）
+tile.lapis_aetherius.4.name=曜金之以太光石（黄色）
+tile.lapis_aetherius.5.name=嫩绿之以太光石（黄绿色）
+tile.lapis_aetherius.6.name=樱粉之以太光石（粉红色）
+tile.lapis_aetherius.7.name=苍灰之以太光石（灰色）
+tile.lapis_aetherius.8.name=银灰之以太光石（淡灰色）
+tile.lapis_aetherius.9.name=水青之以太光石（青色）
+tile.lapis_aetherius.10.name=堇紫之以太光石（紫色）
+tile.lapis_aetherius.11.name=沧蓝之以太光石（蓝色）
+tile.lapis_aetherius.12.name=焦褐之以太光石（棕色）
+tile.lapis_aetherius.13.name=幽翠之以太光石（深绿色）
+tile.lapis_aetherius.14.name=赤红之以太光石（红色）
+tile.lapis_aetherius.15.name=黯黑之以太光石（黑色）
+tile.lapis_aetherius_dyeable.name=虹彩之以太光石（可染色）
+tile.collector.name=收集器
+tile.blackout_curtains.name=遮光帘
+tile.conveyor.name=传送带
+tile.underworld_portal.name=通往深暗界的传送门
+tile.temporal_gate.name=时间之门
+tile.chandelier.0.name=吊灯
+tile.chandelier.1.name=古朴吊灯
+tile.chandelier.2.name=红石吊灯
+tile.chandelier.3.name=灵魂吊灯
+tile.giga_torch.name=巨型火把
+tile.trading_post.name=贸易站
+tile.true_greenscreen.name=真・绿幕™
+
+tile.void_quarry.name=虚空采石场
+tile.void_marker.name=虚空标记器
+tile.void_quarry_upgrade.0.name=虚空采石场世界空洞升级
+tile.void_quarry_upgrade.1.name=虚空采石场精准采集升级
+tile.void_quarry_upgrade.2.name=虚空采石场流体泵升级
+tile.void_quarry_upgrade.3.name=虚空采石场速度 I升级
+tile.void_quarry_upgrade.4.name=虚空采石场速度 II升级
+tile.void_quarry_upgrade.5.name=虚空采石场速度 III升级
+tile.void_quarry_upgrade.6.name=虚空采石场时运 I升级
+tile.void_quarry_upgrade.7.name=虚空采石场时运 II升级
+tile.void_quarry_upgrade.8.name=虚空采石场时运 III升级
+
+uie.colored_blocks.color.0=彩色%s（白色）
+uie.colored_blocks.color.1=彩色%s（橙色）
+uie.colored_blocks.color.2=彩色%s（品红色）
+uie.colored_blocks.color.3=彩色%s（淡蓝色）
+uie.colored_blocks.color.4=彩色%s（黄色）
+uie.colored_blocks.color.5=彩色%s（黄绿色）
+uie.colored_blocks.color.6=彩色%s（粉红色）
+uie.colored_blocks.color.7=彩色%s（灰色）
+uie.colored_blocks.color.8=彩色%s（淡灰色）
+uie.colored_blocks.color.9=彩色%s（青色）
+uie.colored_blocks.color.10=彩色%s（紫色）
+uie.colored_blocks.color.11=彩色%s（蓝色）
+uie.colored_blocks.color.12=彩色%s（棕色）
+uie.colored_blocks.color.13=彩色%s（深绿色）
+uie.colored_blocks.color.14=彩色%s（红色）
+uie.colored_blocks.color.15=彩色%s（黑色）
+uie.colored_blocks.color.dyeable=染色%s
+
+tile.filing_cabinet.basic.name=文档柜
+tile.filing_cabinet.advanced.name=高级文档柜
+tile.filing_cabinet.elite.name=精英文档柜
+
+tile.redstone_clock.name=红石钟
+
+tile.trash_can_item.name=垃圾桶（物品）
+tile.trash_can_fluid.name=垃圾桶（流体）
+tile.trash_can_energy.name=垃圾桶（能量）
+
+tile.ender_locus.name=末影聚能台
+tile.convergence_crystal.name=汇聚水晶
+tile.ender_lotus.name=末影莲
+tile.pacifists_bench.name=和平主义台座
+tile.block_update_detector.name=方块更新探测器
+tile.advanced_block_update_detector.name=高级方块更新探测器
+tile.drum.name=筒
+tile.bedrockium_drum.name=基岩筒
+tile.magic_wood.name=魔法木头
+tile.endspark.name=末地火花
+tile.cursed_earth.name=诅咒之土
+tile.cursed_earth.blessed.name=祝福之土
+tile.pure_love.name=纯爱方块
+tile.marginally_maximised_chest.name=略微变大的箱子
+tile.significantly_shrunk_chest.name=显著缩小的箱子
+tile.radically_reduced_chest.name=彻底缩减的箱子
+tile.sound_muffler.name=消音器
+tile.rain_muffler.name=雨声消音器
+
+### Block aliases
 tile.heavenly_block.aliases=天使方块
-tile.marginally_maximised_chest.aliases=微型箱
+tile.marginally_maximised_chest.aliases=稍大的箱子
 tile.radically_reduced_chest.aliases=迷你箱
 tile.significantly_shrunk_chest.aliases=迷你箱
 tile.underworld_portal.aliases=漆黑之门
-tile.temporal_gate.aliases=传送门:深渊世界
+tile.temporal_gate.aliases=传送门：深渊世界
 tile.endspark.aliases=末影之核
 tile.inverted_block.aliases=不稳定金属方块
 tile.magic_wood.aliases=魔法木头
@@ -38,23 +435,542 @@ tile.collector.aliases=末影收集器
 tile.low_temperature_furnace_powerplant.aliases=生存者发电机
 tile.low_temperature_furnace_substation.aliases=生存者发电机
 tile.low_temperature_furnace_generator.aliases=生存者发电机
-tile.lapis_aetherius.0.aliases=苍雪之纯色光屏(白)
-tile.lapis_aetherius.1.aliases=橘夕之纯色光屏(橙)
-tile.lapis_aetherius.2.aliases=晶朱之纯色光屏(品红)
-tile.lapis_aetherius.3.aliases=碧空之纯色光屏(浅蓝)
-tile.lapis_aetherius.4.aliases=金华之纯色光屏(黄)
-tile.lapis_aetherius.5.aliases=茂林之纯色光屏(绿)
-tile.lapis_aetherius.6.aliases=豆蔻之纯色光屏(粉)
-tile.lapis_aetherius.7.aliases=烬余之纯色光屏(灰)
-tile.lapis_aetherius.8.aliases=辉铁之纯色光屏(浅灰)
-tile.lapis_aetherius.9.aliases=阳春之纯色光屏(青)
-tile.lapis_aetherius.10.aliases=黯霞之纯色光屏(紫)
-tile.lapis_aetherius.11.aliases=蔚水之纯色光屏(蓝)
-tile.lapis_aetherius.12.aliases=陶野之纯色光屏(棕)
-tile.lapis_aetherius.13.aliases=阴毒之纯色光屏(深绿)
-tile.lapis_aetherius.14.aliases=赤梦之纯色光屏(红)
-tile.lapis_aetherius.15.aliases=永夜之纯色光屏(黑)
+tile.lapis_aetherius.0.aliases=苍雪之纯色光屏（白）
+tile.lapis_aetherius.1.aliases=橘夕之纯色光屏（橙）
+tile.lapis_aetherius.2.aliases=晶朱之纯色光屏（品红）
+tile.lapis_aetherius.3.aliases=碧空之纯色光屏（淡蓝）
+tile.lapis_aetherius.4.aliases=金华之纯色光屏（黄）
+tile.lapis_aetherius.5.aliases=金华之纯色光屏（绿）
+tile.lapis_aetherius.6.aliases=豆蔻之纯色光屏（粉）
+tile.lapis_aetherius.7.aliases=烬余之纯色光屏（灰）
+tile.lapis_aetherius.8.aliases=辉铁之纯色光屏（浅灰）
+tile.lapis_aetherius.9.aliases=阳春之纯色光屏（青）
+tile.lapis_aetherius.10.aliases=黯霞之纯色光屏（紫）
+tile.lapis_aetherius.11.aliases=蔚水之纯色光屏（蓝）
+tile.lapis_aetherius.12.aliases=陶野之纯色光屏（棕）
+tile.lapis_aetherius.13.aliases=阴毒之纯色光屏（深绿）
+tile.lapis_aetherius.14.aliases=赤梦之纯色光屏（红）
+tile.lapis_aetherius.15.aliases=永夜之纯色光屏（黑）
 tile.giga_torch.aliases=卓越火炬
 tile.pacifists_bench.aliases=和平之桌
+tile.ender_locus.aliases=QED（量子纠缠设备 Quantum Entanglement Device）
+
+tile.transfer_node_item.name=传输节点（物品）
+tile.transfer_node_fluid.name=传输节点（流体）
+tile.retrieval_node_item.name=检索节点（物品）
+tile.retrieval_node_fluid.name=检索节点（流体）
+tile.transfer_node_energy.name=传输节点（能量）
+tile.transfer_node_hyper_energy.name=传输节点（超级能量）
+tile.transfer_pipe.name=传输管道
+tile.crossover_pipe.name=交叉管道
+tile.filter_pipe.name=过滤管道
+tile.sorting_pipe.name=分类管道
+tile.mod_sorting_pipe.name=模组分类管道
+tile.rationing_pipe.name=配给管道
+tile.hyper_rationing_pipe.name=超级配给管道
+tile.energy_pipe.name=能量管道
+tile.energy_extraction_pipe.name=能量提取管道
+
+### Blocks Description
+uie.desc.tile.drum.empty=空
+uie.desc.tile.drum.value=%s：%s / %s
+uie.desc.tile.cursed_earth.normal=快速生成敌对生物
+uie.desc.tile.cursed_earth.blessed=快速生成被动生物
+uie.desc.tile.pure_love.range=范围：%s
+uie.desc.tile.sound_muffler.range=范围：%s 格
+uie.desc.tile.sound_muffler.volume=音量：%s%%
+uie.desc.tile.rain_muffler.range=范围：%s 格
+uie.desc.tile.temporal_gate.0=通往“时间尽头”的传送门
+uie.desc.tile.chandelier.0=%s 格半径（方形）
+uie.desc.tile.giga_torch.0=%s 格半径（方形）
+
+uie.desc.tile.void_quarry_upgrade.energy=能耗：%sx
+uie.desc.tile.void_quarry_upgrade.speed=速度提升：%sx
+
+uie.desc.tile.filing_cabinet.contents=内容物：
+uie.desc.tile.filing_cabinet.total=总计：%s 物品
+uie.desc.tile.filing_cabinet.upgrades=+%s 容量升级
+
+uie.desc.filing_cabinet.basic=存放同一种物品的不同变体。
+uie.desc.filing_cabinet.advanced=存放不可堆叠的物品。
+uie.desc.filing_cabinet.elite=存放任意物品。
+
+uie.desc.block_colored_light=发光已关闭
+uie.desc.block_colored_ctm=可与任意颜色连接
+
+#### Items
+item.block_analyzer.name=方块分析仪
+
+item.inverted_ingot.name=逆转锭
+item.inverted_ingot.stable.name=稳定逆转锭
+item.inverted_ingot.quasi_normalized.name=准常态逆转锭
+
+item.inverted_nugget.name=稳定逆转粒
+item.bedrockium_ingot.name=基岩锭
+
+item.inversion_sigil_inactive.name=沉寂逆转符印
+item.inversion_sigil_active.name=觉醒逆转符印
+item.pseudo_reversion_sigil.name=伪复归符印
+
+item.builders_wand.name=建筑之杖
+item.sating_axe.name=饱腹之斧
+item.erasure_pickaxe.name=抹除之镐
+item.anti_gravity_shovel.name=反重力锹
+item.recall_shears.name=召回剪刀
+item.liminal_sword.name=阈限之剑
+item.retrograde_hoe.name=逆行之锄
+
+item.mob_jar.name=生物罐
+
+item.disabled_item.name=已禁用物品 '%s'
+
+item.heavenly_ring_feather.name=天堂指环（轻羽）
+item.heavenly_ring_dragon.name=天堂指环（巨龙）
+item.heavenly_ring_fairy.name=天堂指环（精灵）
+item.heavenly_ring_metal.name=天堂指环（金属）
+item.heavenly_ring_magic.name=天堂指环（魔法）
+
+item.heavenly_ring_feather.type.0=迷你
+item.heavenly_ring_feather.type.1=天使
+item.heavenly_ring_feather.type.2=风暴
+item.heavenly_ring_feather.type.3=不死鸟
+item.heavenly_ring_feather.type.4=天鹅
+item.heavenly_ring_feather.type.5=渡鸦
+item.heavenly_ring_feather.type.6=猎鹰
+item.heavenly_ring_feather.type.7=金刚鹦鹉
+
+item.heavenly_ring_dragon.type.0=红
+item.heavenly_ring_dragon.type.1=黑檀
+item.heavenly_ring_dragon.type.2=鎏金
+item.heavenly_ring_dragon.type.3=利维坦
+item.heavenly_ring_dragon.type.4=绿
+item.heavenly_ring_dragon.type.5=花
+item.heavenly_ring_dragon.type.6=紫
+item.heavenly_ring_dragon.type.7=月
+
+item.heavenly_ring_fairy.type.0=彩虹
+item.heavenly_ring_fairy.type.1=小精灵
+item.heavenly_ring_fairy.type.2=帝王蝶
+item.heavenly_ring_fairy.type.3=月神蛾
+item.heavenly_ring_fairy.type.4=秋色
+item.heavenly_ring_fairy.type.5=黑光
+item.heavenly_ring_fairy.type.6=宝石蜂
+item.heavenly_ring_fairy.type.7=叶片
+
+item.heavenly_ring_magic.type.0=隐形
+item.heavenly_ring_magic.type.1=寒冰
+item.heavenly_ring_magic.type.2=烈焰
+item.heavenly_ring_magic.type.3=闪电
+item.heavenly_ring_magic.type.4=末地
+item.heavenly_ring_magic.type.5=等离子
+item.heavenly_ring_magic.type.6=噼啪电弧
+item.heavenly_ring_magic.type.7=果冻
+
+item.heavenly_ring_metal.type.0=黄金
+item.heavenly_ring_metal.type.1=白银
+item.heavenly_ring_metal.type.2=赤铜
+item.heavenly_ring_metal.type.3=玻璃
+item.heavenly_ring_metal.type.4=霓虹刃
+item.heavenly_ring_metal.type.5=纳米科技
+item.heavenly_ring_metal.type.6=蜉蝣
+item.heavenly_ring_metal.type.7=蒸汽朋克
+
+item.watering_can_basic.name=基础洒水壶
+item.watering_can_advanced.name=高级洒水壶
+item.watering_can_elite.name=精英洒水壶
+
+item.fire_battery.name=火焰电池
+
+item.glove.name=手套
+item.golden_bag.name=镶金手提袋
+item.xray_glasses.name=透视眼镜
+item.ender_lotus_seed.name=末影莲种子
+item.chunchunmaru.name=啾啾丸
+
+item.capacity_upgrade.name=文档柜容量升级
+
+item.paint_roller.name=滚筒刷
+
+item.transfer_upgrade_speed.name=速度升级
+item.transfer_upgrade_filter.name=物品过滤器
+item.transfer_upgrade_world_interaction.name=世界交互升级
+item.transfer_upgrade_stack.name=堆叠升级
+item.transfer_upgrade_creative.name=创造模式升级
+item.transfer_upgrade_ender_transmitter.name=末影发送器
+item.transfer_upgrade_ender_receiver.name=末影接收器
+item.transfer_upgrade_search_depth.name=深度优先搜索升级
+item.transfer_upgrade_search_breadth.name=广度优先搜索升级
+item.transfer_upgrade_search_round_robin.name=伪轮询升级
+item.transfer_upgrade_adv_filter.name=高级物品过滤器
+
+### Item Description
+uie.desc.item.inverted_ingot.1=这块锭正在迅速衰变……
+uie.desc.item.inverted_ingot.2=将在 %s 秒后内爆！
+uie.desc.item.inverted_ingot.3=若被丢出或工作台被关闭，也会内爆。
+uie.desc.item.inverted_ingot.4=无法堆叠。
+uie.desc.item.inverted_ingot.5=无法在原版工作台之外合成。
+uie.desc.item.inverted_ingot.c=创造模式生成，不会内爆。
+uie.desc.item.inverted_ingot.quasi_normalized=这块锭蕴含额外潜能，不会内爆。
+
+uie.desc.item.inverted_ingot.stable=这块锭已经稳定，不会内爆。
+uie.desc.item.inversion_sigil_active.uses=剩余使用次数：%s
+
+uie.desc.item.mob_jar.full=内含：§f%s
+uie.desc.item.mob_jar.empty=空
+
+uie.desc.item.heavenly_ring.1=§7当前：§f%s
+uie.desc.item.heavenly_ring.2=§7[§a%s§7] 切换翅膀（§b%s§7/§b%s§7）
+uie.desc.item.heavenly_ring.nohotbarneeded=[§a%s§7] 在物品栏中切换
+
+uie.desc.item.watering_can.activated=已启用（切换）
+uie.desc.item.watering_can.deactivated=已停用（切换）
+uie.desc.item.watering_can.area=范围：%sx%s
+
+uie.desc.item.fire_battery.1=RF %s / %s
+
+uie.desc.item.glove.1=§b按 §r[§6%s§r]§b 激活。
+uie.desc.item.glove.2=§9+%s 微风投射
+uie.desc.item.glove.3=§7§o附注：微风投射没有任何实际作用。
+
+uie.desc.item.chunchunmaru.1=这名字真的超帅
+
+uie.desc.item.capacity_upgrade.1=存储上限：+%s
+uie.desc.item.capacity_upgrade.2=升级上限：%s
+
+uie.desc.item.unbreakable=不毁
+
+uie.desc.item.builders_wand.1=一次最多可放置 %s 个方块
+
+uie.desc.item.paint_roller.0=[§a%s§7] 点击可染色方块进行染色
+uie.desc.item.paint_roller.1=[§a%s§7] 点击空气选择十六进制颜色
+uie.desc.item.paint_roller.2=[§a潜行 §7+ §a%s§7] 使用直线模式
+uie.desc.item.paint_roller.3=[§a%s§7] 点击可染色方块取色
+uie.desc.item.paint_roller.nohotbarneeded=[§a%s§7] 在物品栏中编辑
+
+uie.desc.item.golden_bag.nohotbarneeded=[§a%s§7] 在物品栏中打开
+
+### Item aliases
+item.heavenly_ring_magic.aliases=天使指环
+item.heavenly_ring_metal.aliases=天使指环
+item.heavenly_ring_fairy.aliases=天使指环
+item.heavenly_ring_dragon.aliases=天使指环
+item.heavenly_ring_feather.aliases=天使指环
+item.builders_wand.aliases=建筑之杖
+item.pseudo_reversion_sigil.aliases=分割徽章
+item.inversion_sigil_active.aliases=分割徽章
+item.inversion_sigil_inactive.aliases=分割徽章
+item.anti_gravity_shovel.aliases=侵蚀之铲
+item.mob_jar.aliases=黄金套索
+item.fire_battery.aliases=加热线圈
+item.block_analyzer.aliases=便携扫描仪
+item.xray_glasses.aliases=声呐护目镜
+item.inverted_ingot.aliases=不稳定金属锭
+item.inverted_ingot.stable.aliases=莫比乌斯"稳定/不稳定"锭
+item.chunchunmaru.aliases=鬼哭
 item.ender_lotus_seed.aliases=末影百合种子
-tile.ender_locus.aliases=QED(量子纠缠设备Quantum Entanglement Device)
+
+#### Elements
+### Materials
+material.bedrockium_uie=基岩
+material.bedrockium_uie.ability=沉重
+material.magical_wood=魔法木
+material.magical_wood.ability=魔法可塑
+material.inverted=逆转
+material.inverted.ability=完全逆转
+
+### Gui
+## Gui Titles
+uie.gui.title.trash_can=垃圾桶
+uie.gui.title.trash_can_fluid=垃圾桶（流体）
+uie.gui.title.paint_roller=选择颜色：
+uie.gui.title.item_transfer_node.name=物品传输节点
+uie.gui.title.item_retrieval_node.name=物品检索节点
+uie.gui.title.fluid_transfer_node.name=流体传输节点
+uie.gui.title.fluid_retrieval_node.name=流体检索节点 
+uie.gui.title.energy_transfer_node.name=能量传输节点
+uie.gui.title.hyper_energy_transfer_node.name=超级能量传输节点
+
+gui.title.filter_pipe.name=过滤管道
+gui.title.filter.name=过滤器
+uie.transfer.advanced_filter.default.desc=无效果
+uie.transfer.advanced_filter.items.desc=筛选物品
+uie.transfer.advanced_filter.blocks.desc=筛选方块
+uie.transfer.advanced_filter.hassubtypes.desc=筛选具有子类型的物品（如羊毛）或含有元数据的物品
+uie.transfer.advanced_filter.stacksize1.desc=筛选最大堆叠数为 %s 的物品
+uie.transfer.advanced_filter.stacksize64.desc=筛选最大堆叠数为 %s 的物品
+uie.transfer.advanced_filter.oredictore.desc=筛选矿物辞典归类为 Ore 的物品
+uie.transfer.advanced_filter.oredictingot.desc=筛选矿物辞典归类为 Ingot 的物品
+uie.transfer.advanced_filter.oredictnugget.desc=筛选矿物辞典归类为 Nugget 的物品
+uie.transfer.advanced_filter.oredictgem.desc=筛选矿物辞典归类为 Gem 的物品
+uie.transfer.advanced_filter.oredictdust.desc=筛选矿物辞典归类为 Dust 的物品
+uie.transfer.advanced_filter.oredictblock.desc=筛选矿物辞典归类为 Block（资源方块）的物品
+uie.transfer.advanced_filter.energyitem.desc=筛选可储存 RF 能量的物品
+uie.transfer.advanced_filter.energyitemempty.desc=筛选可储存 RF 能量，且能量为空的物品
+uie.transfer.advanced_filter.energyitemlessthan50.desc=筛选可储存 RF 能量，且能量低于 %s%% 的物品
+uie.transfer.advanced_filter.energyitemfull.desc=筛选可储存 RF 能量，且已充满的物品
+uie.transfer.advanced_filter.food.desc=筛选食物
+uie.transfer.advanced_filter.smeltable.desc=筛选可熔炼的物品
+uie.transfer.advanced_filter.enchanted.desc=筛选已附魔的物品
+uie.transfer.advanced_filter.enchantable.desc=筛选可附魔的物品
+uie.transfer.advanced_filter.hascontaineritem.desc=筛选使用后会返还容器物品的物品，例如水桶
+uie.transfer.advanced_filter.hasdurabilitybarshown.desc=筛选有可见耐久条的物品
+uie.transfer.advanced_filter.hasdurabilitybarfull.desc=筛选有耐久条，且未受损的物品
+uie.transfer.advanced_filter.durabilitybarlessthan90.desc=筛选耐久度低于 %s%% 的物品
+uie.transfer.advanced_filter.durabilitybarlessthan50.desc=筛选耐久度低于 %s%% 的物品
+uie.transfer.advanced_filter.durabilitybarlessthan10.desc=筛选耐久度低于 %s%% 的物品
+uie.transfer.advanced_filter.durablitybarempty.desc=筛选已损坏到极限的物品
+uie.transfer.advanced_filter.hasdisplayname.desc=筛选带有自定义显示名称的物品
+uie.transfer.advanced_filter.repairable.desc=筛选可在铁砧中修复的物品
+uie.transfer.advanced_filter.hasdispenserbehavior.desc=筛选在发射器中有特殊用途的物品
+uie.transfer.advanced_filter.plantable.desc=筛选可种植在地面或耕地上的物品
+
+## Gui Strings
+uie.gui.text.generator.rate=%s RF/t
+uie.gui.text.ender_locus.flux_strength=通量强度：%s
+uie.gui.text.energy_node.holding=缓存：%s RF
+uie.gui.text.energy_node.powering=供能中：%s 个连接
+uie.gui.text.energy_node.search_location=搜索位置：
+uie.gui.text.node.search_location=搜索位置：%s
+
+uie.gui.text.trading_post.villager_count=找到 %s 名村民
+uie.gui.text.trading_post.search_hint=搜索……
+
+uie.gui.text.quarry.state.1=已停止
+uie.gui.text.quarry.state.2=等待流体空间
+uie.gui.text.quarry.state.3=等待物品空间
+uie.gui.text.quarry.state.4=等待能量
+uie.gui.text.quarry.state.5=受能量限制
+uie.gui.text.quarry.state.6=已完成
+uie.gui.text.quarry.state.7=运行中
+
+uie.gui.text.quarry.detail.1=采石场已停止。
+uie.gui.text.quarry.detail.2=采石场的流体存储已满。
+uie.gui.text.quarry.detail.3=采石场的物品存储已满。
+uie.gui.text.quarry.detail.4=采石场缺少能量。
+uie.gui.text.quarry.detail.5=采石场正在运行，但因能量不足而无法全速运转。
+uie.gui.text.quarry.detail.6.1=采石场开采 %s 个方块后完成作业%s
+uie.gui.text.quarry.detail.6.2=，仍缓存有 %s 个物品。
+uie.gui.text.quarry.detail.7.1=采石场当前作业位置为 (%s %s %s)，已开采/扫描 %s 个方块。%s
+uie.gui.text.quarry.detail.7.2=预计剩余时间：%s。
+
+uie.gui.text.quarry.scanmessage.1=发现末影标记围栏边界，正在设置从 (%s %s) 到 (%s %s) 的工作区域。预计需要 %s 步。
+uie.gui.text.quarry.scanmessage.2=发现由 %s 个标记器构成的末影标记围栏边界，正在设置复杂工作区域。预计需要 %s 步。
+uie.gui.text.quarry.scanmessage.3=位于 (%s %s %s) 的末影标记未能建立围栏边界。
+uie.gui.text.quarry.scanmessage.4=采石场周围未发现虚空标记器。
+uie.gui.text.quarry.scanmessage.5=标记链未完成，最后一个标记器位于 (%s %s %s)。
+
+uie.gui.text.quarry.marker_mode.1.1=矩形区域
+uie.gui.text.quarry.marker_mode.1.2=该标记器将根据链中前 3 个标记建立矩形围栏。
+uie.gui.text.quarry.marker_mode.2.1=立方体区域
+uie.gui.text.quarry.marker_mode.2.2=该标记器将建立边长为 %s 的立方体。潜行 + 右键点击可调整大小。
+uie.gui.text.quarry.marker_mode.2.3=已将立方体边长调整为 %s。
+uie.gui.text.quarry.marker_mode.3.1=直角多边形区域
+uie.gui.text.quarry.marker_mode.3.2=该标记器将建立由一圈标记器构成的任意大小与形状的直角多边形。
+
+uie.gui.text.cabinet.sort.title=排序方式
+uie.gui.text.cabinet.sort.name=按名称
+uie.gui.text.cabinet.sort.mod_id=按模组
+uie.gui.text.cabinet.sort.count=按数量
+uie.gui.text.cabinet.sort.ore_dict=按矿物辞典
+
+uie.gui.text.cabinet.scroll.title=滚动方向
+uie.gui.text.scroll.horizontal=横向
+uie.gui.text.scroll.vertical=纵向
+
+uie.gui.text.cabinet.slot_dir.title=槽位填充方向
+uie.gui.text.slot_dir.horizontal=横向
+uie.gui.text.slot_dir.vertical=纵向
+
+uie.gui.text.paint_roller.paintstripper=脱漆模式
+
+uie.gui.text.cancel=取消
+uie.gui.text.confirm=确认
+uie.gui.text.continue=继续
+
+## Gui Tooltips
+uie.gui.tooltip.generator.energy-max=RF：%s / %s
+
+uie.gui.tooltip.trading_post.help.0=§7交易操作：
+uie.gui.tooltip.trading_post.help.1=§6左键点击§7进行交易
+uie.gui.tooltip.trading_post.help.2=§6Shift + 左键点击§7交易一整组
+uie.gui.tooltip.trading_post.help.3=§6Alt + 左键点击§7收藏该交易
+uie.gui.tooltip.trading_post.help.4=§6右键点击§7高亮该村民
+uie.gui.tooltip.trading_post.help.5=你可以搜索：
+uie.gui.tooltip.trading_post.help.6=§7 - 物品名称
+uie.gui.tooltip.trading_post.help.7=§7    - 以 '%s' 或 '%s' 开头
+uie.gui.tooltip.trading_post.help.8=§7       可仅筛选买/卖交易
+uie.gui.tooltip.trading_post.help.9=§7       例如：'%s燧石' 将查找
+uie.gui.tooltip.trading_post.help.10=§7       所有出售燧石的交易
+uie.gui.tooltip.trading_post.help.11=§7 - 物品 Tooltip
+uie.gui.tooltip.trading_post.help.12=§7 - 村民职业
+uie.gui.tooltip.trading_post.help.13=§7 - 村民名牌名称
+
+uie.gui.tooltip.cabinet.storage=存储：%s / %s
+uie.gui.tooltip.cabinet.slot=槽位：%s / %s
+uie.gui.tooltip.cabinet.upgrades=升级：%s / %s
+uie.gui.tooltip.cabinet.search=搜索
+
+uie.gui.tooltip.paint_roller.help.0=§7方块颜色仅限 16 位，
+uie.gui.tooltip.paint_roller.help.1=§7也就是说十六进制颜色中
+uie.gui.tooltip.paint_roller.help.2=§7每个 RGB 分量都会向下取整
+uie.gui.tooltip.paint_roller.help.3=§7到最接近的 8 的倍数
+
+uie.gui.tooltip.paint_roller.help2.0=§7当你的滚筒刷旁边带有星号
+uie.gui.tooltip.paint_roller.help2.1=§7（就像现在这样），说明你
+uie.gui.tooltip.paint_roller.help2.2=§7是从一个带有额外功能的方块
+uie.gui.tooltip.paint_roller.help2.3=§7上复制的颜色，例如开关发光。
+uie.gui.tooltip.paint_roller.help2.4=§7你涂刷的任意带额外功能的
+uie.gui.tooltip.paint_roller.help2.5=§7可染色方块，其开关状态也会一并改变。
+uie.gui.tooltip.paint_roller.help2.6=§7
+uie.gui.tooltip.paint_roller.help2.7=§7冷知识：带开关的可染色方块
+uie.gui.tooltip.paint_roller.help2.8=§7之所以只能有 2 种状态，是因为
+uie.gui.tooltip.paint_roller.help2.9=§7储存颜色之后，它们实际上只剩
+uie.gui.tooltip.paint_roller.help2.10=§7一个比特位来存额外数据了。
+
+# These are the prefixes used in the search bar of the trading post
+# For example: searching "sell:emerald" will find all trades that sell emeralds
+# If you are translating this, please make sure it's something short
+uie.gui.tooltip.trading_post.search.buy_prefix=买：
+uie.gui.tooltip.trading_post.search.sell_prefix=卖：
+#
+
+## World conversion warning gui
+uie.world_conversion.warning_enabled.client=警告！！\n\n§aExtra Utilities§f 模组已被 §aUtilities in Excess§f 取代。\n点击“是”后，你世界中所有来自 Extra Utilities 的物品\n都将被替换为对应的 Utilities in Excess 物品。\n建议先备份该世界再继续。
+uie.world_conversion.warning_enabled.server=警告！！Extra Utilities 模组已被 Utilities in Excess 取代。输入 "/fml confirm" 后，你世界中所有来自 Extra Utilities 的物品都将被替换为对应的 Utilities in Excess 物品。建议先备份该世界再继续。
+uie.world_conversion.warning_disabled.client=警告！！\n\n§aExtra Utilities§f 模组已被移除，但 §aUtilities in Excess\n§4§l§n世界转换系统已禁用！！ §r如果继续，\n你世界中所有来自 Extra Utilities 的物品和方块都将被 §l永久删除§r。\n你可以在配置中启用 Utilities in Excess 的世界转换系统\n（需要 §aPostea§r 模组）
+uie.world_conversion.warning_disabled.server=警告！！Extra Utilities 模组已被移除，但 Utilities in Excess 世界转换系统已禁用！如果继续，你世界中所有来自 Extra Utilities 的物品和方块都将被永久删除。你可以在配置中启用 Utilities in Excess 的世界转换系统（需要 Postea 模组）。
+
+### Chat 
+uie.chat.quarry.finished=你位于 (%s %s %s)（DIM %s）的虚空采石场已完成作业。
+
+uie.chat.block_analyzer.header=-----方块分析-----
+uie.chat.block_analyzer.blockid=方块 ID：%s
+uie.chat.block_analyzer.blockmeta=方块元数据：%s
+uie.chat.block_analyzer.foundTE=-----发现方块实体 %s-----
+uie.chat.block_analyzer.nbttag=%s：%s
+uie.chat.block_analyzer.footer=-----分析完成-----
+
+uie.chat.inversion_ritual.header=逆转仪式：
+uie.chat.inversion_ritual.time= - 时机已到：%s
+uie.chat.inversion_ritual.redstone= - 红石圆环已绘制：%s
+uie.chat.inversion_ritual.grass= - 四周为自然泥土：%s
+uie.chat.inversion_ritual.darkness= - 周围无光：%s
+uie.chat.inversion_ritual.moon= - 能看见月亮：%s
+uie.chat.inversion_ritual.complete=仪式成功！逆转符印已转化。
+
+uie.chat.pseudo_reversion_ritual.header=伪复归仪式：
+uie.chat.pseudo_reversion_ritual.difficultyPeaceful= - 难度不正确：世界过于和平
+chat.pseudo_reversion_ritual.correctDimension= - 维度正确：✓ 
+uie.chat.pseudo_reversion_ritual.incorrectDimensionOverworld= - 维度不正确：自然泥土过多 
+uie.chat.pseudo_reversion_ritual.incorrectDimensionNether= - 维度不正确：过于炽热 
+uie.chat.pseudo_reversion_ritual.incorrectDimensionOther= - 维度不正确：过于异界
+uie.chat.pseudo_reversion_ritual.chestNorthContents= - 北侧箱子：%s
+uie.chat.pseudo_reversion_ritual.chestEastContents= - 东侧箱子：%s
+uie.chat.pseudo_reversion_ritual.chestSouthContents= - 南侧箱子：%s
+uie.chat.pseudo_reversion_ritual.chestWestContents= - 西侧箱子：%s
+uie.chat.pseudo_reversion_ritual.spiral= - 红石与线螺旋布置正确：%s
+uie.chat.pseudo_reversion_ritual.complete=祝你好运。活下来是关键……
+uie.chat.pseudo_reversion_ritual.ready=执行仪式
+uie.chat.pseudo_reversion_ritual.death=很遗憾，你过早死亡，仪式功亏一篑……
+uie.chat.pseudo_reversion_ritual.leftEnd=很遗憾，你突然离开，仪式功亏一篑……
+uie.chat.pseudo_reversion_ritual.onequarter=你坚持住了，但还有很长的路要走。已击杀 %s 只生物。
+uie.chat.pseudo_reversion_ritual.twoquarters=已经过半了，你能撑住吗？已击杀 %s 只生物。
+uie.chat.pseudo_reversion_ritual.threequarters=快完成了，别松劲！已击杀 %s 只生物。
+uie.chat.pseudo_reversion_ritual.victory=你证明了自己，作为奖励，符印已焕然一新。好好珍惜它吧。
+
+uie.chat.heavenly_ring_modify=指环外观现已变为 %s。
+
+uie.chat.advanced_block_update_detector.toggle=%s 面扫描状态：%s。
+
+uie.chat.rain_muffler.global_enable=你屏蔽了对雨声的感知
+uie.chat.rain_muffler.global_disable=你开始察觉到雨声
+
+uie.chat.collector.range=范围：%s 格
+
+uie.chat.portal.blocked=§5§o传送门熄灭了……也许另一端被堵住了，或者根本不存在？
+
+uie.chat.underworld.safe=§5§o你不再感到被窥视。
+uie.chat.underworld.aggressive=§5§o你感到一阵毛骨悚然。有什么东西不欢迎你留在这里。
+
+### Attributes
+attribute.name.utilitiesinexcess.magic_damage=魔法伤害
+
+### WAILA 
+uie.waila.quarry.state=状态：%s
+uie.waila.marker.state=模式：%s
+uie.waila.timeleft.state=预计剩余时间：%s
+
+uie.waila.generators.fuel=燃料：%sx %s
+
+uie.waila.rain_muffler.global_enabled=雨声已静音
+uie.waila.rain_muffler.global_disabled=雨声已取消静音
+
+### Death messages
+death.attack.underworld-ghost=%1$s 不怕黑。
+death.attack.inverted_ingot=%1$s 的内脏被翻了个面！
+
+### Keys
+uie.key.categories.uie=过剩实用设备（Utilities in Excess）
+uie.key.glove=激活手套
+
+uie.key.rclick=右键点击
+uie.key.lclick=左键点击
+uie.key.mclick=中键点击
+
+#### Config
+uie.config.blocks=方块
+#uie.config.title.blocks.tooltip=
+uie.config.blocks.spikes=锥刺
+#uie.config.blocks.spikes.tooltip=
+uie.config.blocks.cursed_earth=诅咒之土/祝福之土
+#uie.config.blocks.cursed_earth.tooltip=
+uie.config.blocks.muffler=消音器
+#uie.config.blocks.muffler.tooltip=
+uie.config.blocks.chandelier=吊灯
+#uie.config.blocks.chandelier.tooltip=
+uie.config.blocks.giga_torch=巨型火把
+#uie.config.blocks.giga_torch.tooltip=
+uie.config.blocks.smart_pump=智能泵
+#uie.config.blocks.smart_pump.tooltip=
+uie.config.blocks.void_quarry=虚空采石场
+#uie.config.blocks.void_quarry.tooltip=
+uie.config.blocks.pure_love=纯爱方块
+#uie.config.blocks.pure_love.tooltip=
+uie.config.blocks.pacifists_bench=和平主义台座
+#uie.config.blocks.pacifists_bench.tooltip=
+uie.config.blocks.ender_lotus=末地莲
+#uie.config.blocks.ender_lotus.tooltip=
+uie.config.blocks.colored_blocks=彩色方块
+#uie.config.blocks.colored_blocks.tooltip=
+uie.config.blocks.filing_cabinets=文档柜
+#uie.config.blocks.filing_cabinets.tooltip=
+uie.config.generators=发电机
+#uie.config.generators.tooltip=
+uie.config.dimensions=维度
+#uie.config.dimensions.tooltip=
+uie.config.dimension.underworld=深暗界
+#uie.config.dimension.underworld.tooltip=
+uie.config.dimension.end_of_time=时间尽头
+#uie.config.dimension.end_of_time.tooltip=
+uie.config.items=物品
+#uie.config.items.tooltip=
+uie.config.items.inverted_tools=逆转工具
+#uie.config.items.inverted_tools.tooltip=
+uie.config.items.inversion=逆转仪式
+#uie.config.items.inversion.tooltip=
+uie.config.items.heavenly_rings=天堂指环
+#uie.config.items.heavenly_rings.tooltip=
+uie.config.items.watering_can=洒水壶
+#uie.config.items.watering_can.tooltip=
+uie.config.items.watering_can_tier=洒水壶等级
+#uie.config.items.watering_can_tier.tooltip=
+uie.config.items.watering_can_flowering=洒水壶生花
+#uie.config.items.watering_can_flowering.tooltip=
+uie.config.items.builders_wands=建筑之杖
+#uie.config.items.builders_wands.tooltip=
+uie.config.items.transfer=传输节点
+#uie.config.items.transfer.tooltip=
+uie.config.other=其他
+#uie.config.other.tooltip=
+uie.config.recipes=配方
+#uie.config.recipes.tooltip=
