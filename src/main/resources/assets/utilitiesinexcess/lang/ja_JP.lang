@@ -4,8 +4,8 @@
 itemGroup.utilitiesinexcess=Utilities in Excess
 
 #### Common phrases
-uie.common.time.minutes_abbreviation=分
-uie.common.time.seconds_abbreviation=秒
+uie.common.time.minutes_seconds=%s分%s秒
+uie.common.time.hms=%s時間%s分%s秒
 
 #### NEI
 ### NEI handler title
@@ -49,15 +49,15 @@ uie.nei.infopage.builders_wand.1=この杖は、多数のブロックを同時�
 uie.nei.infopage.builders_wand.2=オフハンドに建築ブロックを持っている場合、杖は代わりにそのブロックを設置しようとします。
 uie.nei.infopage.builders_wand.3=ブロックの代わりにコテ（Trowel）を持っている場合、ホットバーからランダムなブロックが設置されます。
 uie.nei.infopage.sating_axe.1=この斧には強力な回復魔力が込められており、手に持っている間は持ち主の満腹度を回復します。この斧で攻撃すると満腹度を消費して相手を回復させますが、その治癒はアンデッドには致命的なダメージとなります。
-uie.nei.infopage.erasure_pickaxe.1=このツルハシには破壊のルーンが刻まれており、石をダイヤモンドのツルハシの5倍の速さで採掘できます。しかしそれ以外の採掘は極めて遅く、掘ったブロックはドロップせずに消滅します。
+uie.nei.infopage.erasure_pickaxe.1=このツルハシには破壊のルーンが刻まれており、石をダイヤモンドのツルハシの{uie:erasure_pickaxe_speed}倍の速さで採掘できます。しかしそれ以外の採掘は極めて遅く、掘ったブロックはドロップせずに消滅します。
 uie.nei.infopage.anti_gravity_shovel.1=このショベルは、掘ったブロックの上にある砂や砂利の柱をすべて破壊することで落下ブロックの煩わしさを解消します。これで掘ったブロックはドロップせずに消滅します。
 uie.nei.infopage.recall_shears.1=このハサミは石ツール相当の採掘レベルと速度であらゆるブロックを破壊できます。スニークしながら使用するとブロックを即座に破壊します。破壊したブロックは即座にインベントリへテレポートされます。
-uie.nei.infopage.liminal_sword.1=この剣は部分的に霊的であり、防具を貫通する魔法ダメージをハート3個分追加で与えます。
+uie.nei.infopage.liminal_sword.1=この剣は部分的に霊的であり、防具を貫通する魔法ダメージをハート{uie:liminal_sword_hearts}個分追加で与えます。
 uie.nei.infopage.retrograde_hoe.1=このクワには反転の魔力が染み込んでおり、使用すると作物の成長を逆行させられます。また、土を草ブロックに、丸石を石へと変換します。
 uie.nei.infopage.mob_jar.1=見た目以上に小さな瓶ですが、あらゆる友好Mobの魂を収めることができます。使用するとMobを捕獲し、もう一度使用すると解放します。
 uie.nei.infopage.redstone_clock.1=精密に調整されたレッドストーン装置で、1秒ごとにパルス信号を出力します。レッドストーン信号を与えると停止します。
 uie.nei.infopage.smart_pump.1=スマートポンプは、ワールド内の液体を低負荷で汲み上げる装置です。液体ブロックの真上に設置してRFを供給すると、ブロック更新を発生させずに液体を回収し石へ置き換えます。
-uie.nei.infopage.smart_pump.2=汲み上げる前に、真上にあるタンクへ液体を出力しようとします。ポンプは半径5チャンクのひし形範囲をチャンク単位で処理します。稼働中は自身のチャンクと現在作業中のチャンクを読み込み続けます。
+uie.nei.infopage.smart_pump.2=汲み上げる前に、真上にあるタンクへ液体を出力しようとします。ポンプは半径{uie:smart_pump_radius}チャンクのひし形範囲をチャンク単位で処理します。稼働中は自身のチャンクと現在作業中のチャンクを読み込み続けます。
 uie.nei.infopage.wood_spike.1=このスパイクは上を歩いたものにダメージを与えますが、トドメは刺さず最小体力で残します。
 uie.nei.infopage.iron_spike.1=鉄のスパイクは上を歩いた敵を倒し、「プレイヤー撃破限定」以外のドロップのみを落とします。
 uie.nei.infopage.gold_spike.1=金のスパイクは上を歩いた敵を倒し、経験値と「プレイヤー撃破限定」以外のドロップを落とします。
@@ -82,7 +82,7 @@ uie.nei.infopage.redstone_generator.1=溶岩の中でレッドストーンを超
 uie.nei.infopage.potion_generator.1=ポーションからRFを発電します。複雑なポーション（醸造工程が多いもの）ほど多くのRF/tを発電します。
 uie.nei.infopage.golden_bag.1=ラージチェスト分のアイテムを持ち運べる豪華なバッグ。右クリックで開きます。
 uie.nei.infopage.xray_glasses.1=このおしゃれなメガネは、見ているブロックに隣接する同種ブロックを壁越しでもハイライト表示します。鉱脈全体を楽々見つけられます！
-uie.nei.infopage.ender_locus.1=エンダー焦点は、周囲の収束クリスタルからフラックスエネルギーを引き出してレシピを完了させるシンプルな機械です。半径9ブロックの球内にある収束クリスタルが多いほど高速に動作します。
+uie.nei.infopage.ender_locus.1=エンダー焦点は、周囲の収束クリスタルからフラックスエネルギーを引き出してレシピを完了させるシンプルな機械です。半径{uie:ender_locus_range}ブロックの球内にある収束クリスタルが多いほど高速に動作します。
 uie.nei.infopage.ender_lotus_seed.1=この奇妙な植物はジ・エンド原産で、種は稀にダンジョンでも見つかります。成長は極めて遅いですが（エンドストーン上では速く、エンドスパーク上ではさらに速くなります）、やがてエンダーパールを実らせます。
 uie.nei.infopage.pacifists_bench.1=平和主義者の作業台は、ピースフルモードでMobドロップを入手する手段を提供します。剣を入れたチェストの隣に置くだけで、少しずつMobドロップを集めてくれます。エンチャントも適用され、Mobを倒すのに必要な攻撃回数に応じて剣の耐久値が減ります。
 uie.nei.infopage.pacifists_bench.2=作業台は設置した場所に応じたMobドロップを集めます（たとえばウィザースケルトンのドロップを得るにはネザー要塞に設置する必要があります）。
@@ -93,7 +93,7 @@ uie.nei.infopage.trash_can_item.1=不要なアイテムを手軽に消去する�
 uie.nei.infopage.trash_can_fluid.1=不要な液体を際限なく流し去る排水口！どこへ行くのか？誰も知りません。
 uie.nei.infopage.trash_can_energy.1=不要なRFを苦もなく処分する方法！どこへ行くのか？誰も知りません。
 uie.nei.infopage.magic_wood.1=このブロックに織り込まれたエンチャントにより、本棚5個分のエンチャント力を発揮します！
-uie.nei.infopage.endspark.1=エンチャントされた木材にジ・エンドの力を組み合わせることでさらに強力になり、エンチャントテーブルを20レベル分強化します！
+uie.nei.infopage.endspark.1=エンチャントされた木材にジ・エンドの力を組み合わせることでさらに強力になり、エンチャントテーブルを{uie:endspark_bonus}レベル分強化します！
 uie.nei.infopage.cursed_earth.1=呪われた土壌は反転のシジルの覚醒儀式によって生まれます。モンスターを急速にスポーンさせ、暗闇で広がり、明るい光の中で燃え尽きます。モンスタースポナーの下に呪われた土壌を置くと超強化され、プレイヤーが近くにいなくても稼働し続けます。
 uie.nei.infopage.blessed_earth.1=祝福された土壌は、呪われた土壌を逆行のクワで反転させることで生まれます。友好Mobを急速にスポーンさせ、呪われた土壌と同様に広がります。
 uie.nei.infopage.pure_love.1=この伝染するほど前向きなブロックは、近くの動物たちを恋に落とします。かわいい！
@@ -117,9 +117,9 @@ uie.nei.infopage.temporal_gate.4=時の最果てで最後に設置したポー�
 uie.nei.infopage.temporal_gate.5=§4§o空のあの赤い星は、ずっと前からあそこにあっただろうか？
 uie.nei.infopage.chandelier.1=範囲内の自然なMobスポーンを防ぐ照明。スポナーには影響しません。ブロックの下に吊るす必要があります。
 uie.nei.infopage.giga_torch.1=範囲内の自然なMobスポーンを防ぐトーチ。スポナーには影響しません。
-uie.nei.infopage.trading_post.1=半径32ブロック以内にいるすべての村人との取引を1か所で行えるブロックです！一覧から取引をクリックするだけで交換できます。
+uie.nei.infopage.trading_post.1=半径{uie:trading_post_range}ブロック以内にいるすべての村人との取引を1か所で行えるブロックです！一覧から取引をクリックするだけで交換できます。
 uie.nei.infopage.ticon_inverted=Tinkers' Constructのツールをすべて反転パーツで作ると、不壊になります。
-uie.nei.infopage.ticon_magic_wood=魔法の原木パーツを使ったTinkers' Constructのツールは、パーツ1つごとに追加のモディファイアを1つ得ます。すべてのパーツを魔法の原木で作った場合、代わりに固定で8つのモディファイアを得ます！
+uie.nei.infopage.ticon_magic_wood=魔法の原木パーツを使ったTinkers' Constructのツールは、パーツ1つごとに追加のモディファイアを1つ得ます。すべてのパーツを魔法の原木で作った場合、代わりに固定で{uie:magic_wood_modifiers}つのモディファイアを得ます！
 uie.nei.infopage.ticon_bedrockium=ベッドロッキウムのパーツを使ったTinkers' Constructのツールは重く、手に持っている間は持ち主の移動速度を低下させます。
 uie.nei.infopage.true_greenscreen.0=このブロックを（[§bF2§0]で）スクリーンショット撮影すると、画像内で完全に透明になるため、後から背景を切り抜かずに被写体を撮影できます。
 uie.nei.infopage.true_greenscreen.1=撮影前に（デフォルトでは[§bF1§0]で）HUDを非表示にする必要がある場合があります。\nこのブロックは描画負荷の高いTileEntityです。使い終わったら撤去してください。
@@ -146,12 +146,12 @@ uie.nei.infopage.colored_blocks.rotatable=このブロックは（ごくわず�
 uie.nei.infopage.paint_roller=この超高度なペイントローラーは、Utilities in Excessのあらゆる染色可能ブロックを好きな色に染められます。TileEntity不要の新しい改良レシピになりました！
 
 ### Nodes
-uie.nei.infopage.transfer_node_item.1=搬送ノード (アイテム) は接続されたインベントリからアイテムを回収して搬送ネットワークへ流し、接続先のインベントリが見つかると搬入します。デフォルトでは毎秒最大2個のアイテムを運べます。
-uie.nei.infopage.transfer_node_fluid.1=搬送ノード (液体) は接続された液体タンクから液体を回収して搬送ネットワークへ流し、接続先のタンクが見つかると搬入します。デフォルトでは毎秒最大400mBを運べます。
-uie.nei.infopage.retrieval_node_item.1=回収ノード (アイテム) は搬送ネットワーク上の末端からアイテムを回収し、接続されたインベントリへ搬入します。デフォルトでは毎秒最大2個のアイテムを運べます。
-uie.nei.infopage.retrieval_node_fluid.1=回収ノード (液体) は搬送ネットワーク上の末端から液体を回収し、接続された液体タンクへ搬入します。デフォルトでは毎秒最大400mBを運べます。
-uie.nei.infopage.transfer_node_energy.1=搬送ノード (エネルギー) は搬送ネットワーク上のエネルギー受信機へ電力を送ります。最大10,000 RFを蓄電し、最大10,000 RF/tで送電できます。
-uie.nei.infopage.transfer_node_hyper_energy.1=搬送ノード (エネルギー) の上位版で、1,000,000 RFを蓄電し、最大25,000 RF/tで送電できます。
+uie.nei.infopage.transfer_node_item.1=搬送ノード (アイテム) は接続されたインベントリからアイテムを回収して搬送ネットワークへ流し、接続先のインベントリが見つかると搬入します。デフォルトでは毎秒最大{uie:item_node_rate}個のアイテムを運べます。
+uie.nei.infopage.transfer_node_fluid.1=搬送ノード (液体) は接続された液体タンクから液体を回収して搬送ネットワークへ流し、接続先のタンクが見つかると搬入します。デフォルトでは毎秒最大{uie:fluid_node_rate}を運べます。
+uie.nei.infopage.retrieval_node_item.1=回収ノード (アイテム) は搬送ネットワーク上の末端からアイテムを回収し、接続されたインベントリへ搬入します。デフォルトでは毎秒最大{uie:item_node_rate}個のアイテムを運べます。
+uie.nei.infopage.retrieval_node_fluid.1=回収ノード (液体) は搬送ネットワーク上の末端から液体を回収し、接続された液体タンクへ搬入します。デフォルトでは毎秒最大{uie:fluid_node_rate}を運べます。
+uie.nei.infopage.transfer_node_energy.1=搬送ノード (エネルギー) は搬送ネットワーク上のエネルギー受信機へ電力を送ります。最大{uie:energy_node_capacity} RFを蓄電し、最大{uie:energy_node_transfer} RF/tで送電できます。
+uie.nei.infopage.transfer_node_hyper_energy.1=搬送ノード (エネルギー) の上位版で、{uie:hyper_energy_node_capacity} RFを蓄電し、最大{uie:hyper_energy_node_transfer} RF/tで送電できます。
 
 ### Pipes
 uie.nei.infopage.transfer_pipe.1=搬送パイプは搬送／回収ノード、アイテムインベントリ、液体タンク、エネルギー機器を繋いで搬送ネットワークを構成します。パイプ単体では何も運べず、機能させるにはノードが必要です。
@@ -159,26 +159,26 @@ uie.nei.infopage.crossover_pipe.1=クロスオーバーパイプを使うと、2
 uie.nei.infopage.filter_pipe.1=フィルターパイプはアイテムの進行方向を制御し、GUIで設定したフィルターに応じて各方向への通過を許可します。スロットにはアイテム、アイテムフィルター、高度なアイテムフィルターを入れられます。
 uie.nei.infopage.sorting_pipe.1=分類パイプは、空のインベントリか、すでに同じアイテムが入っているインベントリにのみアイテムの搬入を許可します。
 uie.nei.infopage.mod_sorting_pipe.1=Mod別分類パイプは分類パイプと同様に動作しますが、インベントリ内にすでにあるアイテムと同じModのアイテムなら何でも受け入れます（空の場合は何でも受け入れます）。
-uie.nei.infopage.rationing_pipe.1=制限パイプは、インベントリ内の全スロット合計で64個に達するまで、そのアイテムの搬入を許可します。
+uie.nei.infopage.rationing_pipe.1=制限パイプは、インベントリ内の全スロット合計で{uie:rationing_limit}個に達するまで、そのアイテムの搬入を許可します。
 uie.nei.infopage.hyper_rationing_pipe.1=過剰制限パイプは制限パイプと同様に動作しますが、各種類のアイテムをインベントリに1個だけ保持します。あらゆるアイテムを1個ずつ常備しておくのに便利です。
 uie.nei.infopage.energy_pipe.1=エネルギーパイプはエネルギーのみを通過させ、アイテムや液体の輸送を遮断します。
 uie.nei.infopage.energy_extraction_pipe.1=エネルギー抽出パイプは、近くの電源を搬送ノード (エネルギー) の供給源に変えます。ネットワーク上のノードは、これに接している発電機や蓄電池から電力を引き出します。
 
 ### Upgrades
 uie.nei.infopage.upgrade_speed.1=スピードアップグレード1個ごとにノードの動作回数が毎秒1回増え、処理が高速化します。1スロットに複数スタックすると効果が累積します。
-uie.nei.infopage.upgrade_stack.1=アイテムノードは1回の動作で1個ではなく1スタック丸ごと運べるようになります。液体ノードは1回の動作で200mBではなくバッファ全量（8000mB）を引き出します。
+uie.nei.infopage.upgrade_stack.1=アイテムノードは1回の動作で1個ではなく1スタック丸ごと運べるようになります。液体ノードは1回の動作で{uie:fluid_node_drain}ではなくバッファ全量（{uie:fluid_node_buffer}）を引き出します。
 uie.nei.infopage.upgrade_filter.1=右クリックで9個のゴーストスロットを持つフィルター画面を開きます。これを装着したノードは条件に一致するアイテムのみを回収します。レッドストーントーチとクラフトで反転、羊毛でNBT無視、棒でメタデータ無視にできます。フィルターは入れ子にできます。
 uie.nei.infopage.upgrade_adv_filter.1=個別アイテムではなく性質でフィルタリングします（鉱石、インゴット、食料、エンチャント済み、耐久値しきい値、スタック数など多数）。右クリックでモードを順送り、スニーク右クリックで戻します。通常のフィルター同様に反転でき、アイテムフィルターの中にも入れられます。
 uie.nei.infopage.upgrade_world_interaction.1=ワールド相互作用アップグレードを装着すると、ノードが面している対象に応じて様々な相互作用を行えるようになります。追加でスタックするとそれぞれの処理が加速します。
-uie.nei.infopage.upgrade_world_interaction.2=水回収: 搬送ノード (液体) が隣接する無限水源から水を回収できるようになります。1回の動作で1000mB回収し、ワールド相互作用アップグレードを1個追加するごとに+500mB増えます。
-uie.nei.infopage.upgrade_world_interaction.3=アイテム吸引: 搬送ノード (アイテム) が何にも接続されていない場合、ドロップアイテムを回収できるようになります。回収範囲はノード前方1ブロックに加え、ワールド相互作用アップグレード1個ごとに+0.5ブロック（最大13個まで）。スタックアップグレードがない限り1個ずつ回収します。
+uie.nei.infopage.upgrade_world_interaction.2=水回収: 搬送ノード (液体) が隣接する無限水源から水を回収できるようになります。1回の動作で{uie:water_per_operation}回収し、ワールド相互作用アップグレードを1個追加するごとに+{uie:water_per_upgrade}増えます。
+uie.nei.infopage.upgrade_world_interaction.3=アイテム吸引: 搬送ノード (アイテム) が何にも接続されていない場合、ドロップアイテムを回収できるようになります。回収範囲はノード前方1ブロックに加え、ワールド相互作用アップグレード1個ごとに+{uie:vacuum_range_per_upgrade}ブロック（最大{uie:vacuum_max_upgrades}個まで）。スタックアップグレードがない限り1個ずつ回収します。
 uie.nei.infopage.upgrade_world_interaction.4=丸石生成: 正しい丸石製造機構成の丸石に接続された搬送ノード (アイテム) が自動で丸石を生成します。1回の動作で1個生成し、ワールド相互作用アップグレード1個ごとに+1個増えます。
 uie.nei.infopage.upgrade_world_interaction.5=自動クラフト: 作業台に接続された搬送ノード (アイテム) が、作業台の背後に3x3で配置されたインベントリ群から素材を引き出してクラフトを行います。各インベントリの位置はクラフトレシピのスロット位置に対応します。
 uie.nei.infopage.upgrade_search_depth.1=ノードの探索機がネットワークの1つの分岐を末端まで探索してから次へ進むようになります。デフォルトではランダムに探索します。
 uie.nei.infopage.upgrade_search_breadth.1=ノードの探索機がネットワークを距離順に階層ごと探索し、遠くへ行く前に近くの接続先をすべて確認するようになります。デフォルトではランダムに探索します。
 uie.nei.infopage.upgrade_search_round_robin.1=ノードが1回の動作ごとに探索機を次へ進め、1か所を満タンにするのではなくすべての搬入先へ均等に配分するようになります。
 uie.nei.infopage.upgrade_creative.1=このアップグレードを装着したノードは、輸送対象を無限に複製して搬送します。
-uie.nei.infopage.upgrade_ender_transmitter.1=右クリックで周波数を設定します。これを装着した搬送ノード (エネルギー) は、ディメンションを越えて同じ周波数のすべてのエンダー受信機へ無線送電します。送信機1個につき受信機あたり250 RF/tのスループットが追加され、10%のエネルギーが損失します。
+uie.nei.infopage.upgrade_ender_transmitter.1=右クリックで周波数を設定します。これを装着した搬送ノード (エネルギー) は、ディメンションを越えて同じ周波数のすべてのエンダー受信機へ無線送電します。送信機1個につき受信機あたり{uie:ender_transmitter_speed} RF/tのスループットが追加され、{uie:ender_transmitter_loss}%のエネルギーが損失します。
 uie.nei.infopage.upgrade_ender_receiver.1=右クリックで周波数を設定します。これを装着した搬送ノード (エネルギー) は、同じ周波数のエンダー送信機から無線受電します。有線接続が無線より優先されます。
 
 #### Blocks
@@ -199,7 +199,7 @@ tile.compressed_cobblestone.4.name=5重圧縮丸石
 tile.compressed_cobblestone.5.name=6重圧縮丸石
 tile.compressed_cobblestone.6.name=7重圧縮丸石
 tile.compressed_cobblestone.7.name=8重圧縮丸石
-tile.compressed_cobblestone.desc=丸石 %,d個
+tile.compressed_cobblestone.desc=丸石 %s個
 
 tile.compressed_dirt.0.name=圧縮土
 tile.compressed_dirt.1.name=2重圧縮土
@@ -209,7 +209,7 @@ tile.compressed_dirt.4.name=5重圧縮土
 tile.compressed_dirt.5.name=6重圧縮土
 tile.compressed_dirt.6.name=7重圧縮土
 tile.compressed_dirt.7.name=8重圧縮土
-tile.compressed_dirt.desc=土 %,d個
+tile.compressed_dirt.desc=土 %s個
 
 tile.compressed_sand.0.name=圧縮砂
 tile.compressed_sand.1.name=2重圧縮砂
@@ -219,7 +219,7 @@ tile.compressed_sand.4.name=5重圧縮砂
 tile.compressed_sand.5.name=6重圧縮砂
 tile.compressed_sand.6.name=7重圧縮砂
 tile.compressed_sand.7.name=8重圧縮砂
-tile.compressed_sand.desc=砂 %,d個
+tile.compressed_sand.desc=砂 %s個
 
 tile.compressed_gravel.0.name=圧縮砂利
 tile.compressed_gravel.1.name=2重圧縮砂利
@@ -229,7 +229,7 @@ tile.compressed_gravel.4.name=5重圧縮砂利
 tile.compressed_gravel.5.name=6重圧縮砂利
 tile.compressed_gravel.6.name=7重圧縮砂利
 tile.compressed_gravel.7.name=8重圧縮砂利
-tile.compressed_gravel.desc=砂利 %,d個
+tile.compressed_gravel.desc=砂利 %s個
 
 tile.ethereal_glass.0.name=天上のガラス
 tile.ethereal_glass.1.name=神聖なガラス
@@ -476,20 +476,20 @@ uie.desc.tile.drum.empty=空
 uie.desc.tile.drum.value=%s: %s / %s
 uie.desc.tile.cursed_earth.normal=Mobを急速にスポーンさせる
 uie.desc.tile.cursed_earth.blessed=友好Mobを急速にスポーンさせる
-uie.desc.tile.pure_love.range=範囲: %d
+uie.desc.tile.pure_love.range=範囲: %s
 uie.desc.tile.sound_muffler.range=範囲: %sブロック
 uie.desc.tile.sound_muffler.volume=音量: %s%%
 uie.desc.tile.rain_muffler.range=範囲: %sブロック
 uie.desc.tile.temporal_gate.0=時の最果てへのポータル
-uie.desc.tile.chandelier.0=半径%dブロック (正方形)
-uie.desc.tile.giga_torch.0=半径%dブロック (正方形)
+uie.desc.tile.chandelier.0=半径%sブロック (正方形)
+uie.desc.tile.giga_torch.0=半径%sブロック (正方形)
 
 uie.desc.tile.void_quarry_upgrade.energy=エネルギー消費: %s倍
 uie.desc.tile.void_quarry_upgrade.speed=速度上昇: %s倍
 
 uie.desc.tile.filing_cabinet.contents=内容物:
-uie.desc.tile.filing_cabinet.total=合計: %d個
-uie.desc.tile.filing_cabinet.upgrades=容量アップグレード +%d
+uie.desc.tile.filing_cabinet.total=合計: %s個
+uie.desc.tile.filing_cabinet.upgrades=容量アップグレード +%s
 
 uie.desc.filing_cabinet.basic=1種類のアイテムのバリエーションを収納。
 uie.desc.filing_cabinet.advanced=スタック不可アイテムを収納。
@@ -618,18 +618,18 @@ uie.desc.item.inversion_sigil_active.uses=残り使用回数: %s
 uie.desc.item.mob_jar.full=中身: §f%s
 uie.desc.item.mob_jar.empty=空
 
-uie.desc.item.heavenly_ring.1=現在: %s
-uie.desc.item.heavenly_ring.2=[%s]で翼を切り替え (%s/%s)
+uie.desc.item.heavenly_ring.1=§7現在: §f%s
+uie.desc.item.heavenly_ring.2=§7[§a%s§7]で翼を切り替え (§b%s§7/§b%s§7)
 uie.desc.item.heavenly_ring.nohotbarneeded=[§a%s§7] インベントリから切り替え
 
 uie.desc.item.watering_can.activated=自動モード: ON (切替)
 uie.desc.item.watering_can.deactivated=自動モード: OFF (切替)
-uie.desc.item.watering_can.area=範囲: %dx%d
+uie.desc.item.watering_can.area=範囲: %sx%s
 
 uie.desc.item.fire_battery.1=RF %s / %s
 
 uie.desc.item.glove.1=§r[§6%s§r]§bを押して有効化
-uie.desc.item.glove.2=§9+2,147,483,647 そよ風投影
+uie.desc.item.glove.2=§9+%s そよ風投影
 uie.desc.item.glove.3=§7§o追伸: そよ風投影には何の効果もありません。
 
 uie.desc.item.chunchunmaru.1=すごくかっこいい名前だ
@@ -692,12 +692,47 @@ uie.gui.title.hyper_energy_transfer_node.name=搬送ノード (過剰エネル�
 
 gui.title.filter_pipe.name=フィルターパイプ
 gui.title.filter.name=フィルター
+uie.transfer.advanced_filter.default.desc=何もしない
+uie.transfer.advanced_filter.items.desc=アイテムをフィルタリング
+uie.transfer.advanced_filter.blocks.desc=ブロックをフィルタリング
+uie.transfer.advanced_filter.hassubtypes.desc=羊毛などのサブタイプやメタアイテムを持つアイテムをフィルタリング
+uie.transfer.advanced_filter.stacksize1.desc=最大スタック数が%sのアイテムをフィルタリング
+uie.transfer.advanced_filter.stacksize64.desc=最大スタック数が%sのアイテムをフィルタリング
+uie.transfer.advanced_filter.oredictore.desc=鉱石辞書で鉱石 (Ore) に登録されたアイテムをフィルタリング
+uie.transfer.advanced_filter.oredictingot.desc=鉱石辞書でインゴット (Ingot) に登録されたアイテムをフィルタリング
+uie.transfer.advanced_filter.oredictnugget.desc=鉱石辞書で塊 (Nugget) に登録されたアイテムをフィルタリング
+uie.transfer.advanced_filter.oredictgem.desc=鉱石辞書で宝石 (Gem) に登録されたアイテムをフィルタリング
+uie.transfer.advanced_filter.oredictdust.desc=鉱石辞書で粉 (Dust) に登録されたアイテムをフィルタリング
+uie.transfer.advanced_filter.oredictblock.desc=鉱石辞書で資源ブロック (Block) に登録されたアイテムをフィルタリング
+uie.transfer.advanced_filter.energyitem.desc=RFエネルギーを蓄電できるアイテムをフィルタリング
+uie.transfer.advanced_filter.energyitemempty.desc=RFエネルギーを蓄電でき、空のアイテムをフィルタリング
+uie.transfer.advanced_filter.energyitemlessthan50.desc=RFエネルギーを蓄電でき、残量が%s%%未満のアイテムをフィルタリング
+uie.transfer.advanced_filter.energyitemfull.desc=RFエネルギーを蓄電でき、満充電のアイテムをフィルタリング
+uie.transfer.advanced_filter.food.desc=食料アイテムをフィルタリング
+uie.transfer.advanced_filter.smeltable.desc=精錬可能なアイテムをフィルタリング
+uie.transfer.advanced_filter.enchanted.desc=エンチャント済みのアイテムをフィルタリング
+uie.transfer.advanced_filter.enchantable.desc=エンチャント可能なアイテムをフィルタリング
+uie.transfer.advanced_filter.hascontaineritem.desc=水入りバケツなど容器アイテムを持つアイテムをフィルタリング
+uie.transfer.advanced_filter.hasdurabilitybarshown.desc=耐久値バーが表示されているアイテムをフィルタリング
+uie.transfer.advanced_filter.hasdurabilitybarfull.desc=耐久値バーを持ち、消耗していないアイテムをフィルタリング
+uie.transfer.advanced_filter.durabilitybarlessthan90.desc=耐久値が%s%%未満のアイテムをフィルタリング
+uie.transfer.advanced_filter.durabilitybarlessthan50.desc=耐久値が%s%%未満のアイテムをフィルタリング
+uie.transfer.advanced_filter.durabilitybarlessthan10.desc=耐久値が%s%%未満のアイテムをフィルタリング
+uie.transfer.advanced_filter.durablitybarempty.desc=ダメージ値が最大のアイテムをフィルタリング
+uie.transfer.advanced_filter.hasdisplayname.desc=名付けられたアイテムなど固有の表示名を持つアイテムをフィルタリング
+uie.transfer.advanced_filter.repairable.desc=金床で修理可能なアイテムをフィルタリング
+uie.transfer.advanced_filter.hasdispenserbehavior.desc=ディスペンサーで固有の動作を持つアイテムをフィルタリング
+uie.transfer.advanced_filter.plantable.desc=地面や耕地に植えられるアイテムをフィルタリング
 
 ## Gui Strings
-uie.gui.text.ender_locus.energy-tick= RF/t
+uie.gui.text.generator.rate=%s RF/t
 uie.gui.text.ender_locus.flux_strength=フラックス強度: %s
+uie.gui.text.energy_node.holding=蓄電量: %s RF
+uie.gui.text.energy_node.powering=給電中: %s 接続
+uie.gui.text.energy_node.search_location=探索位置:
+uie.gui.text.node.search_location=探索位置: %s
 
-uie.gui.text.trading_post.villager_count=%,d人の村人を発見
+uie.gui.text.trading_post.villager_count=%s人の村人を発見
 uie.gui.text.trading_post.search_hint=検索...
 
 uie.gui.text.quarry.state.1=停止中
@@ -713,22 +748,22 @@ uie.gui.text.quarry.detail.2=クァーリーの液体バッファが満杯です
 uie.gui.text.quarry.detail.3=クァーリーのアイテムバッファが満杯です。
 uie.gui.text.quarry.detail.4=クァーリーのエネルギーが不足しています。
 uie.gui.text.quarry.detail.5=クァーリーは稼働中ですが、エネルギー不足のため最高速度で動作していません。
-uie.gui.text.quarry.detail.6.1=クァーリーは%dブロックを採掘して完了しました%s
-uie.gui.text.quarry.detail.6.2=（残り%d個のアイテムを保持中）
-uie.gui.text.quarry.detail.7.1=クァーリーは現在 (%d %d %d) で稼働中。採掘/スキャン済み: %dブロック。%s
+uie.gui.text.quarry.detail.6.1=クァーリーは%sブロックを採掘して完了しました%s
+uie.gui.text.quarry.detail.6.2=（残り%s個のアイテムを保持中）
+uie.gui.text.quarry.detail.7.1=クァーリーは現在 (%s %s %s) で稼働中。採掘/スキャン済み: %sブロック。%s
 uie.gui.text.quarry.detail.7.2= 推定残り時間: %s。
 
-uie.gui.text.quarry.scanmessage.1=ボイドマーカーの境界を検出しました。(%d %d) から (%d %d) までの作業範囲を設定します。必要ステップ数: %d。
-uie.gui.text.quarry.scanmessage.2=%d個のボイドマーカーから境界を検出しました。複合的な作業範囲を設定します。必要ステップ数: %d。
-uie.gui.text.quarry.scanmessage.3=(%d %d %d) のボイドマーカーで境界を設定できませんでした。
+uie.gui.text.quarry.scanmessage.1=ボイドマーカーの境界を検出しました。(%s %s) から (%s %s) までの作業範囲を設定します。必要ステップ数: %s。
+uie.gui.text.quarry.scanmessage.2=%s個のボイドマーカーから境界を検出しました。複合的な作業範囲を設定します。必要ステップ数: %s。
+uie.gui.text.quarry.scanmessage.3=(%s %s %s) のボイドマーカーで境界を設定できませんでした。
 uie.gui.text.quarry.scanmessage.4=クァーリーの周囲にボイドマーカーが見つかりませんでした。
-uie.gui.text.quarry.scanmessage.5=マーカーの連結を完了できませんでした。最後のマーカー位置: (%d %d %d)。
+uie.gui.text.quarry.scanmessage.5=マーカーの連結を完了できませんでした。最後のマーカー位置: (%s %s %s)。
 
 uie.gui.text.quarry.marker_mode.1.1=長方形エリア
 uie.gui.text.quarry.marker_mode.1.2=連結した最初の3個のマーカーから長方形の境界を設定します。
 uie.gui.text.quarry.marker_mode.2.1=直方体エリア
-uie.gui.text.quarry.marker_mode.2.2=1辺%dブロックの直方体範囲を設定します。スニーク＋右クリックでサイズを調整できます。
-uie.gui.text.quarry.marker_mode.2.3=直方体サイズを%dに拡大しました。
+uie.gui.text.quarry.marker_mode.2.2=1辺%sブロックの直方体範囲を設定します。スニーク＋右クリックでサイズを調整できます。
+uie.gui.text.quarry.marker_mode.2.3=直方体サイズを%sに拡大しました。
 uie.gui.text.quarry.marker_mode.3.1=直角多角形エリア
 uie.gui.text.quarry.marker_mode.3.2=マーカーで閉じたループを作り、任意のサイズ・形状の直角多角形範囲を設定します。
 
@@ -772,7 +807,7 @@ uie.gui.tooltip.trading_post.help.13=§7 - 村人の名札
 
 uie.gui.tooltip.cabinet.storage=容量: %s / %s
 uie.gui.tooltip.cabinet.slot=スロット: %s / %s
-uie.gui.tooltip.cabinet.upgrades=アップグレード: %d / %d
+uie.gui.tooltip.cabinet.upgrades=アップグレード: %s / %s
 uie.gui.tooltip.cabinet.search=検索
 
 uie.gui.tooltip.paint_roller.help.0=§7ブロックの色は16ビットに制限されて
@@ -806,7 +841,7 @@ uie.world_conversion.warning_disabled.client=警告！！\n\n§aExtra Utilities�
 uie.world_conversion.warning_disabled.server=警告！！ Extra Utilities MODが削除されましたが、Utilities in Excess のワールド変換システムが無効になっています！このまま続行すると、ワールド内のすべてのExtra Utilitiesのアイテムとブロックが永久に削除されます。Utilities in Excess のワールド変換システムはコンフィグで有効化できます（Postea MODが必要です）。
 
 ### Chat 
-uie.chat.quarry.finished=(%d %d %d) (DIM %d) のボイドクァーリーが完了しました。
+uie.chat.quarry.finished=(%s %s %s) (DIM %s) のボイドクァーリーが完了しました。
 
 uie.chat.block_analyzer.header=-----ブロック解析-----
 uie.chat.block_analyzer.blockid=ブロックID: %s
@@ -865,7 +900,7 @@ uie.waila.quarry.state=状態: %s
 uie.waila.marker.state=モード: %s
 uie.waila.timeleft.state=推定残り時間: %s
 
-uie.waila.generators.fuel=燃料: %s
+uie.waila.generators.fuel=燃料: %sx %s
 
 uie.waila.rain_muffler.global_enabled=雨音ミュート中
 uie.waila.rain_muffler.global_disabled=雨音ミュート解除
