@@ -13,8 +13,10 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -58,6 +60,27 @@ public class BlockCollector extends BlockContainer implements IWailaDataProvider
     @Override
     public boolean isOpaqueCube() {
         return false;
+    }
+
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
+        setCollectorBounds(world.getBlockMetadata(x, y, z));
+    }
+
+    @Override
+    public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+        setBlockBoundsBasedOnState(world, x, y, z);
+        return super.getCollisionBoundingBoxFromPool(world, x, y, z);
+    }
+
+    private void setCollectorBounds(int meta) {
+        if (meta == 2 || meta == 3) {
+            setBlockBounds(2F / 16F, 2F / 16F, 0F, 14F / 16F, 14F / 16F, 1F);
+        } else if (meta == 4 || meta == 5) {
+            setBlockBounds(0F, 2F / 16F, 2F / 16F, 1F, 14F / 16F, 14F / 16F);
+        } else {
+            setBlockBounds(2F / 16F, 0F, 2F / 16F, 14F / 16F, 1F, 14F / 16F);
+        }
     }
 
     @Override
