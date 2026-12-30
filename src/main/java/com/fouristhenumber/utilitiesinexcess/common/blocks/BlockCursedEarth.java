@@ -13,13 +13,11 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
-import net.minecraft.util.StatCollector;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -106,7 +104,7 @@ public class BlockCursedEarth extends Block {
 
             Block block = world.getBlock(i, j, k);
 
-            if ((block == Blocks.grass || block == Blocks.dirt) && world.isAirBlock(i, j + 1, k)) {
+            if ((block == Blocks.grass || block == Blocks.dirt) && world.getBlockLightOpacity(i, j + 1, k) <= 2) {
                 world.setBlock(i, j, k, this);
             } else if (CursedEarthConfig.INSTANCE.volatileReaction) {
                 if ((blessed && block == ModBlocks.CURSED_EARTH.get())
@@ -215,20 +213,4 @@ public class BlockCursedEarth extends Block {
         return face == ForgeDirection.UP;
     }
 
-    public static class ItemBlockCursedEarth extends ItemBlock {
-
-        public ItemBlockCursedEarth(Block block) {
-            super(block);
-        }
-
-        @Override
-        public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean p_77624_4_) {
-            if (((BlockCursedEarth) field_150939_a).blessed) {
-                tooltip.add(StatCollector.translateToLocal("uie.desc.tile.cursed_earth.blessed"));
-            } else {
-                tooltip.add(StatCollector.translateToLocal("uie.desc.tile.cursed_earth.normal"));
-            }
-            super.addInformation(stack, player, tooltip, p_77624_4_);
-        }
-    }
 }
