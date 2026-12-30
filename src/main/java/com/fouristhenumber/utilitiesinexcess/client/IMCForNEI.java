@@ -97,6 +97,10 @@ public class IMCForNEI {
 
         sendInfoPage("<utilitiesinexcess:conveyor>", "uie.nei.infopage.conveyor.1");
 
+        sendInfoPage(
+            "<utilitiesinexcess:decorative_glass:10>,<utilitiesinexcess:decorative_glass:11>",
+            "uie.nei.infopage.decorative_glass.1");
+
         sendInfoPage("<utilitiesinexcess:marginally_maximised_chest>", "uie.nei.infopage.marginally_maximised_chest.1");
         sendInfoPage("<utilitiesinexcess:significantly_shrunk_chest>", "uie.nei.infopage.significantly_shrunk_chest.1");
         sendInfoPage("<utilitiesinexcess:radically_reduced_chest>", "uie.nei.infopage.radically_reduced_chest.1");
