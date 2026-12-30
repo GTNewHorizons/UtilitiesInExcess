@@ -153,6 +153,8 @@ public class BlockColored extends Block implements IUIERegistered {
     }
 
     public static int getRGBFromEIDMeta(int meta) {
+        if ((meta & 0x7FFF) == 0x7FFE) meta |= 1;
+
         int red = (meta >> 7) & 0b11111000;
         int green = (meta >> 2) & 0b11111000;
         int blue = (meta << 3) & 0b11111000;
@@ -171,7 +173,8 @@ public class BlockColored extends Block implements IUIERegistered {
         int green = (rgb >> 8) & 0xFF;
         int blue = rgb & 0xFF;
 
-        return ((red << 7) & 0b0_11111_00000_00000) | ((green << 2) & 0b0_00000_11111_00000) | (blue >> 3);
+        int meta = ((red << 7) & 0b0_11111_00000_00000) | ((green << 2) & 0b0_00000_11111_00000) | (blue >> 3);
+        return meta == 0x7FFF ? 0x7FFE : meta;
     }
 
     public static int getExtraMetaBit(int meta) {
@@ -449,7 +452,7 @@ public class BlockColored extends Block implements IUIERegistered {
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item itemIn, CreativeTabs tab, List<ItemStack> list) {
         if (allowDyingBlocks()) {
-            list.add(new ItemStack(itemIn, 1, 0b0_11111_11111_11111));
+            list.add(new ItemStack(itemIn, 1, 32766));
         } else {
             for (int i = 0; i < 16; ++i) {
                 list.add(new ItemStack(itemIn, 1, i));
