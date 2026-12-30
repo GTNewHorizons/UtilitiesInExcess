@@ -661,6 +661,11 @@ item.pseudo_reversion_sigil.aliases=Division Sigil
 item.inversion_sigil_active.aliases=Division Sigil
 item.inversion_sigil_inactive.aliases=Division Sigil
 item.anti_gravity_shovel.aliases=Erosion Shovel
+item.sating_axe.aliases=Healing Axe
+item.erasure_pickaxe.aliases=Destruction Pickaxe
+item.retrograde_hoe.aliases=Reversing Hoe
+item.liminal_sword.aliases=Etheric Sword
+item.recall_shears.aliases=Precision Shears
 item.mob_jar.aliases=Golden Lasso
 item.fire_battery.aliases=Heating Coil
 item.block_analyzer.aliases=Portable Scanner
@@ -881,7 +886,7 @@ uie.chat.pseudo_reversion_ritual.victory=You've proven yourself, and your sigil 
 
 uie.chat.heavenly_ring_modify=Ring appearance is now %s.
 
-uie.chat.advanced_block_update_detector.toggle=Side %s set to redstone output %s.
+uie.chat.advanced_block_update_detector.toggle=Side %s block update scanning set to %s.
 
 uie.chat.rain_muffler.global_enable=You dull your senses to the sound of the rain
 uie.chat.rain_muffler.global_disable=You become aware of the sound of the rain
