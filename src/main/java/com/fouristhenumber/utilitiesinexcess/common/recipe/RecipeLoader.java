@@ -1524,6 +1524,13 @@ public class RecipeLoader {
                         new ItemStack(Blocks.wool, 1, OreDictionary.WILDCARD_VALUE), new ItemStack(Items.string) },
                     ModItems.GLOVE.newItemStack()));
         }
+
+        if (ModItems.INVERSION_SIGIL_INACTIVE.isEnabled()) {
+            GameRegistry.addRecipe(new RecipeUnsigil());
+        }
+        if (ModItems.INVERSION_SIGIL_ACTIVE.isEnabled()) {
+            GameRegistry.addRecipe(new RecipeUnEnchanting());
+        }
     }
 
     private static void loadEnderLocusRecipes() {
