@@ -310,29 +310,6 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
             ItemStack result = CraftingManager.getInstance()
                 .findMatchingRecipe(craftingInventory, world);
 
-            // Vanilla recipes consume one item from each occupied grid slot, while custom recipes may
-            // explicitly require a larger stack. Find the smallest count each slot can use and still
-            // match, so the simulation and extraction agree on how many items the recipe consumes.
-            if (result != null) {
-                for (int i = 0; i < ingredients.length; i++) {
-                    ItemStack ingredient = ingredients[i];
-                    if (ingredient == null || ingredient.stackSize <= 1) continue;
-
-                    int originalSize = ingredient.stackSize;
-                    for (int required = 1; required <= originalSize; required++) {
-                        ingredient.stackSize = required;
-                        craftingInventory.setInventorySlotContents(i, ingredient.copy());
-                        if (CraftingManager.getInstance()
-                            .findMatchingRecipe(craftingInventory, world) != null) {
-                            break;
-                        }
-                    }
-                    ingredient.stackSize = craftingInventory.getStackInSlot(i).stackSize;
-                }
-                result = CraftingManager.getInstance()
-                    .findMatchingRecipe(craftingInventory, world);
-            }
-
             if (result != null) {
                 if (buffer != null) {
                     if (!ItemUtil.areStacksEqual(buffer, result)
