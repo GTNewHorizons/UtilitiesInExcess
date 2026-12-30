@@ -142,7 +142,12 @@ public class NEIConfig implements IConfigureNEI {
             new ItemStack(ModBlocks.LOW_TEMPERATURE_FURNACE_POWERPLANT.get()),
             new ItemStack(ModBlocks.COLLECTOR.get()),
 
+            new ItemStack(ModItems.SATING_AXE.get()),
+            new ItemStack(ModItems.ERASURE_PICKAXE.get()),
             new ItemStack(ModItems.ANTI_GRAVITY_SHOVEL.get()),
+            new ItemStack(ModItems.RETROGRADE_HOE.get()),
+            new ItemStack(ModItems.LIMINAL_SWORD.get()),
+            new ItemStack(ModItems.RECALL_SHEARS.get()),
             new ItemStack(ModItems.MOB_JAR.get()),
             new ItemStack(ModItems.INVERSION_SIGIL_INACTIVE.get()),
             ItemInversionSigilActive.getStack(),
