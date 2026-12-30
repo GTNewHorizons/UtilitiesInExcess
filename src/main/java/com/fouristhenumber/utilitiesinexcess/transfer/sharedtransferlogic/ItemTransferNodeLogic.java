@@ -292,7 +292,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
                             ImmutableItemStack stack = iterator.next();
 
                             if (stack != null && !stack.isEmpty()) {
-                                ingredients[craftingSlot] = stack.toStack();
+                                ingredients[craftingSlot] = stack.toStack(1);
                                 ingredientIterators[craftingSlot] = iterator;
                                 break;
                             }
@@ -322,7 +322,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
 
                 for (int i = 0; i < 9; i++) {
                     if (ingredientIterators[i] != null) {
-                        consumed[i] = ingredientIterators[i].extract(ingredients[i].stackSize, false);
+                        consumed[i] = ingredientIterators[i].extract(1, false);
 
                         if (consumed[i] == null) {
                             return;
