@@ -1,19 +1,27 @@
 package com.fouristhenumber.utilitiesinexcess.common.blocks;
 
+import static com.fouristhenumber.utilitiesinexcess.utils.UIEUtils.dropItemsFromIInventory;
+
 import java.util.List;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
 
+import com.cleanroommc.modularui.factory.GuiFactories;
+import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityCollector;
+import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.TransferUpgrade;
 import com.gtnewhorizon.gtnhlib.chat.customcomponents.ChatComponentNumber;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
@@ -58,6 +66,31 @@ public class BlockCollector extends BlockContainer implements IWailaDataProvider
     }
 
     @Override
+    public int onBlockPlaced(World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ, int meta) {
+        return side == ForgeDirection.UP.ordinal() ? 0
+            : side == ForgeDirection.DOWN.ordinal() ? 1
+                : ForgeDirection.getOrientation(side)
+                    .ordinal();
+    }
+
+    @Override
+    public int damageDropped(int meta) {
+        return 0;
+    }
+
+    @Override
+    public void breakBlock(World world, int x, int y, int z, Block blockBroken, int meta) {
+        TileEntity tile = world.getTileEntity(x, y, z);
+        if (!world.isRemote && tile instanceof TileEntityCollector collector) {
+            collector.stopCollecting();
+        }
+        if (!world.isRemote && tile instanceof IInventory inventory) {
+            dropItemsFromIInventory(0, inventory, world, x, y, z);
+        }
+        super.breakBlock(world, x, y, z, blockBroken, meta);
+    }
+
+    @Override
     public boolean onBlockActivated(World worldIn, int x, int y, int z, EntityPlayer player, int side, float subX,
         float subY, float subZ) {
         TileEntity tile = worldIn.getTileEntity(x, y, z);
@@ -65,11 +98,22 @@ public class BlockCollector extends BlockContainer implements IWailaDataProvider
             return true;
         }
 
-        collector.incrementSize(player);
-        if (!worldIn.isRemote) player.addChatMessage(
-            new ChatComponentTranslation("uie.chat.collector.range", new ChatComponentNumber(collector.getRange())));
-        collector.showBorderFor(40);
-        worldIn.markBlockForUpdate(x, y, z);
+        ItemStack held = player.getHeldItem();
+        boolean opensFilter = held != null && held.getItem() instanceof ItemTransferUpgrade
+            && (TransferUpgrade.getUpgrade(held) == TransferUpgrade.FILTER
+                || TransferUpgrade.getUpgrade(held) == TransferUpgrade.ADV_FILTER);
+        if (opensFilter) {
+            if (!worldIn.isRemote) GuiFactories.tileEntity()
+                .open(player, x, y, z);
+        } else {
+            collector.incrementSize(player);
+            if (!worldIn.isRemote) player.addChatMessage(
+                new ChatComponentTranslation(
+                    "uie.chat.collector.range",
+                    new ChatComponentNumber(collector.getRange())));
+            collector.showBorderFor(40);
+            worldIn.markBlockForUpdate(x, y, z);
+        }
         return true;
     }
 
