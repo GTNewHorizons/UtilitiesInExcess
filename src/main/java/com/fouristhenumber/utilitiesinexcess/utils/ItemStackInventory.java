@@ -39,6 +39,9 @@ public class ItemStackInventory implements IInventory {
 
             if (slot >= 0 && slot < this.size) {
                 filters[slot] = ItemStack.loadItemStackFromNBT(itemTag);
+                if (filters[slot] != null && filters[slot].stackSize > stackLimit) {
+                    filters[slot].stackSize = stackLimit;
+                }
             }
         }
     }
@@ -115,6 +118,10 @@ public class ItemStackInventory implements IInventory {
 
     @Override
     public void setInventorySlotContents(int index, ItemStack stack) {
+        if (stack != null) {
+            stack = stack.copy();
+            stack.stackSize = Math.min(stack.stackSize, stackLimit);
+        }
         filters[index] = stack;
         markDirty();
     }
