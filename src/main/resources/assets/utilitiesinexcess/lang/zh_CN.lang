@@ -474,8 +474,6 @@ tile.energy_extraction_pipe.name=能量提取管道
 ### Blocks Description
 uie.desc.tile.drum.empty=空
 uie.desc.tile.drum.value=%s：%s / %s
-uie.desc.tile.cursed_earth.normal=快速生成敌对生物
-uie.desc.tile.cursed_earth.blessed=快速生成被动生物
 uie.desc.tile.pure_love.range=范围：%s
 uie.desc.tile.sound_muffler.range=范围：%s 格
 uie.desc.tile.sound_muffler.volume=音量：%s%%

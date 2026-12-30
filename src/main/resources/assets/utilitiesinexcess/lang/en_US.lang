@@ -475,8 +475,6 @@ tile.energy_extraction_pipe.name=Energy Extraction Pipe
 ### Blocks Description
 uie.desc.tile.drum.empty=Empty
 uie.desc.tile.drum.value=%s: %s / %s
-uie.desc.tile.cursed_earth.normal=Spawns mobs aggressively
-uie.desc.tile.cursed_earth.blessed=Spawns passive mobs aggressively
 uie.desc.tile.pure_love.range=Range: %s
 uie.desc.tile.sound_muffler.range=Range: %s blocks
 uie.desc.tile.sound_muffler.volume=Volume: %s%%
