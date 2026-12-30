@@ -279,7 +279,11 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
             remainingEntries--;
             if (containedItem.getItem() instanceof ItemTransferUpgrade) {
                 if (TransferUpgrade.getUpgrade(containedItem) == TransferUpgrade.FILTER) {
-                    remainingEntries = parseFilterItem(logicalFilter, containedItem, childMode, depth + 1,
+                    remainingEntries = parseFilterItem(
+                        logicalFilter,
+                        containedItem,
+                        childMode,
+                        depth + 1,
                         remainingEntries);
                 } else if (TransferUpgrade.getUpgrade(containedItem) == TransferUpgrade.ADV_FILTER) {
                     int advMode = getAdvFilterMode(containedItem);
