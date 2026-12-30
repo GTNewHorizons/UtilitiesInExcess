@@ -110,6 +110,8 @@ public class ItemTransferUpgrade extends Item
 
     }
 
+    public static final int MAX_FILTER_DEPTH = 5;
+
     private static final IIcon[] ICONS = new IIcon[TransferUpgrade.VALUES.length];
 
     public ItemTransferUpgrade() {
@@ -298,11 +300,16 @@ public class ItemTransferUpgrade extends Item
 
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
-        addInformationHelper(stack, list, "", true);
+        addInformationHelper(stack, list, "", true, 0);
+    }
+
+    public void addInformationHelper(ItemStack stack, List list, String indent, boolean root) {
+        addInformationHelper(stack, list, indent, root, 0);
     }
 
     @SuppressWarnings("unchecked")
-    public void addInformationHelper(ItemStack stack, List list, String indent, boolean root) {
+    private void addInformationHelper(ItemStack stack, List list, String indent, boolean root, int depth) {
+        if (stack == null || stack.getItem() == null || depth >= MAX_FILTER_DEPTH) return;
         if (TransferUpgrade.getUpgrade(stack) == TransferUpgrade.FILTER) {
             if (stack.hasTagCompound()) {
                 int filterMode = FilterMode.getModesFromStack(stack);
@@ -323,22 +330,25 @@ public class ItemTransferUpgrade extends Item
 
                 if (stack.stackTagCompound.hasKey("Items")) {
                     NBTTagList tagList = stack.stackTagCompound.getTagList("Items", 10);
-                    for (int i = 0; i < tagList.tagCount(); i++) {
+                    int count = Math.min(tagList.tagCount(), getInventorySize());
+                    for (int i = 0; i < count; i++) {
                         NBTTagCompound itemTag = tagList.getCompoundTagAt(i);
                         ItemStack filteredStack = ItemStack.loadItemStackFromNBT(itemTag);
-                        if (filteredStack != null) {
-                            if (filteredStack.getItem() instanceof ItemTransferUpgrade) {
-                                if (filteredStack.getItemDamage() == TransferUpgrade.FILTER.ordinal()) {
-                                    list.add(indent + "  Item Filter");
-                                    addInformationHelper(filteredStack, list, indent + "  ", false);
-                                } else if (filteredStack.getItemDamage() == TransferUpgrade.ADV_FILTER.ordinal()) {
+                        if (filteredStack == null || filteredStack.getItem() == null) continue;
+                        if (filteredStack.getItem() instanceof ItemTransferUpgrade) {
+                            if (filteredStack.getItemDamage() == TransferUpgrade.FILTER.ordinal()) {
+                                list.add(indent + "  Item Filter");
+                                addInformationHelper(filteredStack, list, indent + "  ", false, depth + 1);
+                            } else if (filteredStack.getItemDamage() == TransferUpgrade.ADV_FILTER.ordinal()) {
+                                int advMode = getAdvFilterMode(filteredStack);
+                                if (advMode >= 0 && advMode < AdvancedFilterMode.values().length) {
                                     list.add(
                                         indent + "  AdvancedFilter: "
-                                            + AdvancedFilterMode.values()[getAdvFilterMode(filteredStack)].getLabel());
+                                            + AdvancedFilterMode.values()[advMode].getLabel());
                                 }
-                            } else {
-                                list.add(indent + "  " + filteredStack.getDisplayName());
                             }
+                        } else {
+                            list.add(indent + "  " + filteredStack.getDisplayName());
                         }
                     }
                 }

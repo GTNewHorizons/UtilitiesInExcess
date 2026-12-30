@@ -253,6 +253,15 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
     // On the other hand, metadata and NBT ignoring behaviors are propagated to children, but do not cancel each other
     // out.
     public static void parseFilterItem(ItemFilter logicalFilter, ItemStack filter, int parentMode) {
+        parseFilterItem(logicalFilter, filter, parentMode, 0, ItemStackInventory.MAX_STORED_ENTRIES);
+    }
+
+    private static int parseFilterItem(ItemFilter logicalFilter, ItemStack filter, int parentMode, int depth,
+        int remainingEntries) {
+        if (filter == null || filter.getItem() == null || depth >= ItemTransferUpgrade.MAX_FILTER_DEPTH) {
+            return remainingEntries;
+        }
+
         // This next block basically does the following: XOR bit 0, then OR bit 1 and 2.
         int extractedMode = parentMode & 0b110;
         int mode = getModesFromStack(filter) | extractedMode;
@@ -263,16 +272,20 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
 
         List<ItemStack> containedItems = getInventoryContentsFromStack(filter);
         if (containedItems == null) {
-            return;
+            return remainingEntries;
         }
         for (ItemStack containedItem : containedItems) {
+            if (remainingEntries == 0) return 0;
+            remainingEntries--;
             if (containedItem.getItem() instanceof ItemTransferUpgrade) {
                 if (TransferUpgrade.getUpgrade(containedItem) == TransferUpgrade.FILTER) {
-                    parseFilterItem(logicalFilter, containedItem, childMode);
+                    remainingEntries = parseFilterItem(logicalFilter, containedItem, childMode, depth + 1,
+                        remainingEntries);
                 } else if (TransferUpgrade.getUpgrade(containedItem) == TransferUpgrade.ADV_FILTER) {
-                    logicalFilter.addToPredicates(
-                        AdvancedFilterMode.values()[getAdvFilterMode(containedItem)]::matches,
-                        inverted);
+                    int advMode = getAdvFilterMode(containedItem);
+                    if (advMode >= 0 && advMode < AdvancedFilterMode.values().length) {
+                        logicalFilter.addToPredicates(AdvancedFilterMode.values()[advMode]::matches, inverted);
+                    }
                 }
             } else {
                 switch (mode & 0b110) {
@@ -295,6 +308,7 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
                 }
             }
         }
+        return remainingEntries;
     }
 
     public int getValidMask(ForgeDirection fromDirection, ItemStack stack) {
