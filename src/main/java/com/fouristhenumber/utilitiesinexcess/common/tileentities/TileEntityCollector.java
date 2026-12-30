@@ -127,6 +127,10 @@ public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGui
                 continue;
             }
 
+            if (!matchesFilter(item.getEntityItem())) {
+                continue;
+            }
+
             itemPositions.add(Vec3.createVectorHelper(item.posX, item.posY + 0.25, item.posZ));
         }
     }
@@ -140,24 +144,7 @@ public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGui
         if (worldObj.isRemote || item.isDead || !isInRange(item)) return false;
 
         ItemStack stack = item.getEntityItem();
-        if (stack == null || stack.getItem() == null) return false;
-
-        if (filter != null) {
-            if (TransferUpgrade.getUpgrade(filter) == TransferUpgrade.ADV_FILTER) {
-                int mode = AdvancedFilterMode.getAdvFilterMode(filter);
-                if (mode < 0 || mode >= AdvancedFilterMode.values().length) return false;
-                boolean matches = AdvancedFilterMode.values()[mode].matches(stack);
-                if (ItemTransferUpgrade.FilterMode.isInverted(filter)) matches = !matches;
-                if (!matches) return false;
-            } else {
-                if (!filterParsed) {
-                    parsedFilter = new ItemFilter();
-                    FilterPipeLogic.parseFilterItem(parsedFilter, filter, 0);
-                    filterParsed = true;
-                }
-                if (!parsedFilter.matches(stack)) return false;
-            }
-        }
+        if (!matchesFilter(stack)) return false;
 
         ForgeDirection facing = switch (worldObj.getBlockMetadata(xCoord, yCoord, zCoord)) {
             case 0 -> ForgeDirection.UP;
@@ -185,6 +172,25 @@ public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGui
         }
         stack.stackSize = leftover;
         return false;
+    }
+
+    private boolean matchesFilter(ItemStack stack) {
+        if (stack == null || stack.getItem() == null) return false;
+        if (filter == null) return true;
+
+        if (TransferUpgrade.getUpgrade(filter) == TransferUpgrade.ADV_FILTER) {
+            int mode = AdvancedFilterMode.getAdvFilterMode(filter);
+            if (mode < 0 || mode >= AdvancedFilterMode.values().length) return false;
+            boolean matches = AdvancedFilterMode.values()[mode].matches(stack);
+            return ItemTransferUpgrade.FilterMode.isInverted(filter) != matches;
+        }
+
+        if (!filterParsed) {
+            parsedFilter = new ItemFilter();
+            FilterPipeLogic.parseFilterItem(parsedFilter, filter, 0);
+            filterParsed = true;
+        }
+        return parsedFilter.matches(stack);
     }
 
     private AxisAlignedBB getRadiusAABB() {
