@@ -474,8 +474,6 @@ tile.energy_extraction_pipe.name=エネルギー抽出パイプ
 ### Blocks Description
 uie.desc.tile.drum.empty=空
 uie.desc.tile.drum.value=%s: %s / %s
-uie.desc.tile.cursed_earth.normal=Mobを急速にスポーンさせる
-uie.desc.tile.cursed_earth.blessed=友好Mobを急速にスポーンさせる
 uie.desc.tile.pure_love.range=範囲: %s
 uie.desc.tile.sound_muffler.range=範囲: %sブロック
 uie.desc.tile.sound_muffler.volume=音量: %s%%

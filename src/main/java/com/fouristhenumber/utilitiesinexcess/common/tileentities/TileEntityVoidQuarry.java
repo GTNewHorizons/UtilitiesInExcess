@@ -76,7 +76,7 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
 
     public static final double BASE_STEPS_PER_TICK = VoidQuarryConfig.INSTANCE.voidQuarryBaseSpeed;
     // Emptied every 2 ticks + some margin for more/less than one item per block
-    public static final int ITEM_BUFFER_CAPACITY = Math.max(5, (int) Math.ceil(BASE_STEPS_PER_TICK * 5));
+    public static final int ITEM_BUFFER_CAPACITY = Math.max(64, (int) Math.ceil(BASE_STEPS_PER_TICK * 16));
 
     // Headroom kept above each fluid tank's soft cap so a single block we already broke can always be stored without
     // loss. One vanilla fluid block is 1000 mB and fortune does not apply to fluids, so one block of overshoot fits.
