@@ -6,9 +6,6 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.fouristhenumber.utilitiesinexcess.ModItems;
 
-/**
- * Tool recipe that gives a stable enchanted result when a Mobius-quality ingot is used.
- */
 public class RecipeStableTool extends ShapedOreRecipe {
 
     private final ItemStack stableOutput;
@@ -31,7 +28,7 @@ public class RecipeStableTool extends ShapedOreRecipe {
             ItemStack stack = inv.getStackInSlot(i);
             if (stack != null && stack.getItem() == ModItems.INVERTED_INGOT.get()) {
                 int meta = stack.getItemDamage();
-                if (meta == 1 || meta == 2) return true;
+                if (meta == 2) return true;
             }
         }
         return false;
