@@ -4,6 +4,9 @@ import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.StatCollector;
 
+import com.fouristhenumber.utilitiesinexcess.compat.Mods;
+import com.fouristhenumber.utilitiesinexcess.compat.controlling.ControllingCompat;
+
 public class KeybindUtils {
 
     public static String getKeyDisplayNameWithMouse(KeyBinding keyBinding) {
@@ -16,10 +19,10 @@ public class KeybindUtils {
     }
 
     private static String getKeyDisplayName(KeyBinding keyBinding) {
-        // TODO: Uncomment once https://github.com/GTNewHorizons/Controlling/pull/22 is merged
-        // if (Mods.Controlling.isLoaded()) {
-        // return ControllingApi.getDisplayName(keyBinding);
-        // }
-        return GameSettings.getKeyDisplayString(keyBinding.getKeyCode());
+        final String keyName = GameSettings.getKeyDisplayString(keyBinding.getKeyCode());
+        if (!Mods.Controlling.isLoaded()) {
+            return keyName;
+        }
+        return ControllingCompat.getDisplayName(keyBinding, keyName);
     }
 }
