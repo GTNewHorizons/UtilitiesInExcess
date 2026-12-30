@@ -110,7 +110,7 @@ public class ItemTransferUpgrade extends Item
 
     }
 
-    public static final int MAX_FILTER_DEPTH = 5;
+    public static final int MAX_FILTER_DEPTH = 3;
 
     private static final IIcon[] ICONS = new IIcon[TransferUpgrade.VALUES.length];
 
