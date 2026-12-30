@@ -885,7 +885,7 @@ uie.chat.pseudo_reversion_ritual.victory=You've proven yourself, and your sigil 
 
 uie.chat.heavenly_ring_modify=Ring appearance is now %s.
 
-uie.chat.advanced_block_update_detector.toggle=Side %s set to redstone output %s.
+uie.chat.advanced_block_update_detector.toggle=Side %s block update scanning set to %s.
 
 uie.chat.rain_muffler.global_enable=You dull your senses to the sound of the rain
 uie.chat.rain_muffler.global_disable=You become aware of the sound of the rain
