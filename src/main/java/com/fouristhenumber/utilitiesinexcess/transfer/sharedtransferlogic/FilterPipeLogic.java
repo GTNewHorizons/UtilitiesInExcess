@@ -267,7 +267,7 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
         boolean inverted = isInverted(parentMode) ^ isInverted(mode);
 
         // Pass only matching-mode bits plus the effective inversion.
-        int childMode = mode | (inverted ? 0b001 : 0);
+        int childMode = (mode & 0b110) | (inverted ? 0b001 : 0);
 
         List<ItemStack> containedItems = getInventoryContentsFromStack(filter);
         if (containedItems == null) {
