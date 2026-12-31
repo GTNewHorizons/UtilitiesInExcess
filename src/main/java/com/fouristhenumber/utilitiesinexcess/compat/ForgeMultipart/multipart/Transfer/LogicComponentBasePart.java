@@ -82,6 +82,8 @@ public abstract class LogicComponentBasePart extends NetworkComponentBasePart im
     // Override this because why do extra allocations to drop things?
     @Override
     public void harvest(MovingObjectPosition hit, EntityPlayer player) {
+        getLogic().onRemoved();
+
         if (!player.capabilities.isCreativeMode) {
             logic.dropContents(world(), x(), y(), z());
             this.dropSelf(world(), x(), y(), z());

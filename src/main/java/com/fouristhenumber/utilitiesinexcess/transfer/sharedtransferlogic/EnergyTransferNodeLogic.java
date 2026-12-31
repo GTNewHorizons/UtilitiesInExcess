@@ -1,5 +1,6 @@
 package com.fouristhenumber.utilitiesinexcess.transfer.sharedtransferlogic;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.item.ItemStack;
@@ -283,7 +284,12 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
             }
         }
 
+        List<WirelessReceiverAddress> staleReceivers = new ArrayList<>();
         for (String frequency : pushingFrequencies.keySet()) {
+            if (remaining <= 0) {
+                break;
+            }
+
             Int2ObjectOpenHashMap<LongOpenHashSet> receiversByDim = WirelessNetworkManager
                 .getReceiversByFrequency(frequency);
 
@@ -293,8 +299,16 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
 
             int power = pushingFrequencies.getInt(frequency);
             for (int dim : receiversByDim.keySet()) {
+                if (remaining <= 0) {
+                    break;
+                }
+
                 LongOpenHashSet receivers = receiversByDim.get(dim);
                 for (long coord : receivers) {
+                    if (remaining <= 0) {
+                        break;
+                    }
+
                     World world = DimensionManager.getWorld(dim);
                     if (world == null) {
                         continue;
@@ -318,23 +332,23 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
                             }
                             remaining -= extracted;
                         }
-                        if (remaining <= 0) {
-                            if (changed) {
-                                host.markHostDirty();
-                            }
-                            return;
-                        }
                     } else {
-                        WirelessNetworkManager.deregisterReceiver(dim, x, y, z);
+                        staleReceivers.add(new WirelessReceiverAddress(dim, x, y, z));
                     }
                 }
             }
+        }
+
+        for (WirelessReceiverAddress receiver : staleReceivers) {
+            WirelessNetworkManager.deregisterReceiver(receiver.dimension(), receiver.x(), receiver.y(), receiver.z());
         }
 
         if (changed) {
             host.markHostDirty();
         }
     }
+
+    private record WirelessReceiverAddress(int dimension, int x, int y, int z) {}
 
     private static IWirelessNode getWirelessNode(World world, int x, int y, int z) {
         TileEntity te = world.getTileEntity(x, y, z);
@@ -417,13 +431,21 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
         super.resetUpgrades();
         this.walker.setStepper(new RandomStepper());
         this.isCreative = false;
-        if (host.getWorld() != null) {
-            WirelessNetworkManager
-                .deregisterReceiver(host.getWorld().provider.dimensionId, host.getX(), host.getY(), host.getZ());
-            WirelessNetworkManager
-                .deregisterTransmitter(host.getWorld().provider.dimensionId, host.getX(), host.getY(), host.getZ());
-        }
+        deregisterWirelessNodes();
         pushingFrequencies.clear();
+    }
+
+    @Override
+    public void onRemoved() {
+        deregisterWirelessNodes();
+    }
+
+    private void deregisterWirelessNodes() {
+        if (host.getWorld() != null) {
+            int dimension = host.getWorld().provider.dimensionId;
+            WirelessNetworkManager.deregisterReceiver(dimension, host.getX(), host.getY(), host.getZ());
+            WirelessNetworkManager.deregisterTransmitter(dimension, host.getX(), host.getY(), host.getZ());
+        }
     }
 
     @Override
