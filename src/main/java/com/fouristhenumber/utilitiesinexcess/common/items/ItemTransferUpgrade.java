@@ -207,7 +207,13 @@ public class ItemTransferUpgrade extends Item
         ModularPanel panel = new ModularPanel("panel").height(125);
         panel.bindPlayerInventory();
 
-        int usedSlot = data.getPlayer().inventory.currentItem;
+        int usedSlot = data.getSlotIndex();
+        ItemStack heldStack = data.getUsedItemStack();
+        EntityPlayer openingPlayer = data.getPlayer();
+        settings.canInteractWith(
+            player -> player == openingPlayer
+                && ItemStack.areItemStacksEqual(player.inventory.getStackInSlot(usedSlot), heldStack));
+
         if (data.getInventoryType() == InventoryTypes.PLAYER) {
             syncManager.bindPlayerInventory(
                 data.getPlayer(),
@@ -216,11 +222,7 @@ public class ItemTransferUpgrade extends Item
         }
 
         SlotGroup filterGroup = new SlotGroup("filter_slots", 1);
-        ItemStackInventory itemInventory;
-
-        ItemStack heldStack = data.getPlayer()
-            .getHeldItem();
-        itemInventory = new ItemStackInventory(heldStack, getInventorySize(), 1);
+        ItemStackInventory itemInventory = new ItemStackInventory(heldStack, getInventorySize(), 1);
 
         IItemHandler handler = new InvWrapper(itemInventory);
 
@@ -245,7 +247,8 @@ public class ItemTransferUpgrade extends Item
         }
 
         panel.child(flow);
-        syncManager.addCloseListener(itemInventory::writeInventoryToHeldStack);
+        syncManager.addCloseListener(
+            player -> itemInventory.writeInventoryToStack(player, usedSlot, heldStack));
 
         return panel;
     }
