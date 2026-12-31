@@ -6,8 +6,8 @@ import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.StructureStart;
 
 import com.fouristhenumber.utilitiesinexcess.common.dimensions.underworld.ChunkProviderUnderWorld;
-import com.fouristhenumber.utilitiesinexcess.common.worldgen.structure.StructureTemplate;
 import com.fouristhenumber.utilitiesinexcess.common.worldgen.structure.SinglePieceStructureStart;
+import com.fouristhenumber.utilitiesinexcess.common.worldgen.structure.StructureTemplate;
 import com.fouristhenumber.utilitiesinexcess.config.dimensions.UnderWorldConfig;
 import com.gtnewhorizon.gtnhlib.hash.Fnv1a64;
 
