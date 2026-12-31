@@ -19,7 +19,8 @@ public final class FilterNbtUtils {
 
     private static void trimDepth(ItemStack filter, int depth) {
         if (filter == null || filter.getItem() == null
-            || TransferUpgrade.getUpgrade(filter) != TransferUpgrade.FILTER || !filter.hasTagCompound()) {
+            || TransferUpgrade.getUpgrade(filter) != TransferUpgrade.FILTER
+            || !filter.hasTagCompound()) {
             return;
         }
 
