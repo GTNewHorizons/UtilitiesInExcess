@@ -34,9 +34,9 @@ public abstract class BaseNodeLogic extends NetworkLogic implements IUpgradeable
         if (logic instanceof BaseNodeLogic nodeLogic) {
             this.getWalker()
                 .initFromOtherWalker(nodeLogic.getWalker());
-            this.upgrades = nodeLogic.upgrades;
+            this.upgrades = nodeLogic.upgrades.copyFor(this);
         }
-        this.init = true;
+        this.init = false;
     }
 
     public void dropContents(World world, int x, int y, int z) {

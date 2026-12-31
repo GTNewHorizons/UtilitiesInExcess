@@ -28,6 +28,14 @@ public class UpgradeInventory implements IOnSlotChanged, IInventory {
         host = node;
     }
 
+    public UpgradeInventory copyFor(IUpgradeable newHost) {
+        UpgradeInventory copy = new UpgradeInventory(upgrades.length, newHost);
+        for (int i = 0; i < upgrades.length; i++) {
+            copy.upgrades[i] = upgrades[i] == null ? null : upgrades[i].copy();
+        }
+        return copy;
+    }
+
     public void clearInv() {
         if (upgrades == null) {
             return;
