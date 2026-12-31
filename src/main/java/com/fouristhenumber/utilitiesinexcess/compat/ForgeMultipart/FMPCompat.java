@@ -87,25 +87,26 @@ public class FMPCompat {
     }
 
     private static void registerMicroblock(ModBlocks block, int meta) {
-        if (block.isEnabled()) {
-            String blockName = GameRegistry.findUniqueIdentifierFor(block.get())
-                .toString();
-            MicroMaterialRegistry
-                .registerMaterial(new BlockMicroMaterial(block.get(), meta), applyMeta(blockName, meta));
-        }
+        if (!block.isEnabled()) return;
+        String blockName = GameRegistry.findUniqueIdentifierFor(block.get())
+            .toString();
+        MicroMaterialRegistry.registerMaterial(new BlockMicroMaterial(block.get(), meta), applyMeta(blockName, meta));
     }
 
     private static void registerMicroblock(ModBlocks block) {
+        if (!block.isEnabled()) return;
         registerMicroblock(block, 0);
     }
 
     private static void registerMicroblock(ModBlocks block, int min, int max) {
+        if (!block.isEnabled()) return;
         for (int m = min; m <= max; m++) {
             registerMicroblock(block, m);
         }
     }
 
     private static void registerRemap(String exuName, ModBlocks uieBlock) {
+        if (!uieBlock.isEnabled()) return;
         MicroMaterialRegistry.remapName(
             exuName,
             GameRegistry.findUniqueIdentifierFor(uieBlock.get())
@@ -113,6 +114,7 @@ public class FMPCompat {
     }
 
     private static void registerRemap(String exuName, ModBlocks uieBlock, int max) {
+        if (!uieBlock.isEnabled()) return;
         String blockName = GameRegistry.findUniqueIdentifierFor(uieBlock.get())
             .toString();
         for (int m = 0; m <= max; m++) {
@@ -121,6 +123,7 @@ public class FMPCompat {
     }
 
     private static void registerRemap(String exuName, ModBlocks uieBlock, int exuMeta, int uieMeta) {
+        if (!uieBlock.isEnabled()) return;
         MicroMaterialRegistry.remapName(
             applyMeta(exuName, exuMeta),
             applyMeta(
