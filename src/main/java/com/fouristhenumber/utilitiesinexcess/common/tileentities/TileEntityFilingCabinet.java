@@ -168,9 +168,13 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
 
     public void clearStoredData() {
         for (int slot = 0; slot < inventory.getSlots(); slot++) {
-            inventory.setStackInSlot(slot, null);
+            if (inventory.getStackInSlot(slot) != null) {
+                inventory.setStackInSlot(slot, null);
+            }
         }
-        upgradeInventory.setStackInSlot(0, null);
+        if (upgradeInventory.getStackInSlot(0) != null) {
+            upgradeInventory.setStackInSlot(0, null);
+        }
     }
 
     public void readFromItemStack(ItemStack stack) {
