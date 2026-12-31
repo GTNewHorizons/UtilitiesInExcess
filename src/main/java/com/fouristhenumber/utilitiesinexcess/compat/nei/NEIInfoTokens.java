@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockEndspark;
+import com.fouristhenumber.utilitiesinexcess.common.items.ItemTransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityEnderLocus;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntitySmartPump;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityTradingPost;
@@ -41,6 +42,7 @@ public final class NEIInfoTokens {
         VALUES.put("endspark_bonus", () -> formatNumber(BlockEndspark.ENCHANT_POWER_BONUS));
         VALUES.put("trading_post_range", () -> formatNumber(TileEntityTradingPost.TRADE_RANGE));
         VALUES.put("magic_wood_modifiers", () -> formatNumber(TinkersCompat.FULL_MAGIC_WOOD_MODIFIERS));
+        VALUES.put("filter_max_depth", () -> formatNumber(ItemTransferUpgrade.MAX_FILTER_DEPTH));
         VALUES.put("rationing_limit", () -> formatNumber(RationedInserter.RATIONING_LIMIT));
 
         // Nodes move one item, or one drain's worth of fluid, per action
