@@ -7,6 +7,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraftforge.common.util.ForgeDirection;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockSpike;
@@ -29,6 +30,10 @@ public class SpikeTransformation {
         BlockReplacementManager.registerIDResolver("ExtraUtilities:spike_base_diamond", id -> diamondSpikeId = id);
     }
 
+    public static int convertMeta(int oldMeta) {
+        return BlockSpike.getMetaFromFacing(ForgeDirection.getOrientation(oldMeta % 6));
+    }
+
     public static BlockInfo transform(NBTTagCompound _oldTag, World world, Chunk chunk) {
         int blockId = BlockAccessCompat.getBlockIDAtTE(_oldTag, chunk);
 
@@ -49,7 +54,8 @@ public class SpikeTransformation {
             return null;
         }
 
-        return new BlockInfo(block, 0, (oldTag) -> {
+        int newMeta = convertMeta(BlockAccessCompat.getBlockMetaAtTE(_oldTag, chunk));
+        return new BlockInfo(block, newMeta, (oldTag) -> {
             NBTTagCompound tag = PosteaUtilities.cleanseNBT("TileEntitySpikeUIE", oldTag);
 
             ItemStack fakeWeaponStack = new ItemStack(Item.getItemFromBlock(block));
