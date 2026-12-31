@@ -163,7 +163,7 @@ public class ItemStackInventory implements IInventory {
 
     @Override
     public boolean isItemValidForSlot(int index, ItemStack stack) {
-        return true;
+        return index >= 0 && index < filters.length && (stack == null || filters[index] == null);
     }
 
     public static ItemStack decrStackSizeInItemStackArray(int index, int count, ItemStack[] arr, IInventory inv) {

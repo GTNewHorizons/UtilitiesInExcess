@@ -139,10 +139,10 @@ public class PosteaTransforms {
         simpleBlockMapping("ExtraUtilities:peaceful_table_top", ModBlocks.PACIFISTS_BENCH);
         simpleBlockMapping("ExtraUtilities:cursedearthside", 0, ModBlocks.CURSED_EARTH);
         simpleBlockMapping("ExtraUtilities:cursedearthside", 2, ModBlocks.BLESSED_EARTH);
-        simpleBlockMapping("ExtraUtilities:spike_base_wood", ModBlocks.SPIKE_WOOD, 0);
-        simpleBlockMapping("ExtraUtilities:spike_base", ModBlocks.SPIKE_IRON, 0);
-        simpleBlockMapping("ExtraUtilities:spike_base_gold", ModBlocks.SPIKE_GOLD, 0);
-        simpleBlockMapping("ExtraUtilities:spike_base_diamond", ModBlocks.SPIKE_DIAMOND, 0);
+        spikeMapping("ExtraUtilities:spike_base_wood", ModBlocks.SPIKE_WOOD);
+        spikeMapping("ExtraUtilities:spike_base", ModBlocks.SPIKE_IRON);
+        spikeMapping("ExtraUtilities:spike_base_gold", ModBlocks.SPIKE_GOLD);
+        spikeMapping("ExtraUtilities:spike_base_diamond", ModBlocks.SPIKE_DIAMOND);
         simpleBlockMapping("ExtraUtilities:timer", ModBlocks.REDSTONE_CLOCK);
         simpleBlockMapping("ExtraUtilities:etherealglass", ModBlocks.ETHEREAL_GLASS);
         simpleBlockMapping("ExtraUtilities:enderThermicPump", ModBlocks.SMART_PUMP);
@@ -456,6 +456,16 @@ public class PosteaTransforms {
     private static void simpleBlockMapping(String oldId, int oldMeta, ModBlocks target, int newMeta) {
         if (!target.isEnabled()) return;
         BlockReplacementManager.addSimpleReplacement(oldId, oldMeta, target.get(), newMeta);
+    }
+
+    private static void spikeMapping(String oldId, ModBlocks target) {
+        if (!target.isEnabled()) return;
+        // This mapping is for the itemstack
+        simpleBlockMapping(oldId, target, 0);
+        for (int oldMeta = 0; oldMeta < 16; oldMeta++) {
+            BlockReplacementManager
+                .addSimpleReplacement(oldId, oldMeta, target.get(), SpikeTransformation.convertMeta(oldMeta), true);
+        }
     }
 
     private static void coloredBlockMapping(String oldId, ModBlocks target) {

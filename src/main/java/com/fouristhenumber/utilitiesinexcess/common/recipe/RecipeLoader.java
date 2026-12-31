@@ -14,6 +14,7 @@ import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagInt;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.RecipeSorter;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.ModItems;
@@ -32,6 +33,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public class RecipeLoader {
 
     public static void run() {
+        registerRecipeClasses();
         loadCompressedBlockRecipes();
         loadInversionRecipes();
         loadBedrockiumRecipes();
@@ -635,6 +637,39 @@ public class RecipeLoader {
             'w',
             new ItemStack(Blocks.wool, 1, OreDictionary.WILDCARD_VALUE));
 
+    }
+
+    private static void registerRecipeClasses() {
+        RecipeSorter.register(
+            "utilitiesinexcess:inverted_ingot",
+            RecipeInvertedIngot.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:stable_tool",
+            RecipeStableTool.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:glove",
+            RecipeGlove.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:peaceful",
+            PeacefulRecipe.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:nbt_preserving",
+            NBTPreservingRecipe.class,
+            RecipeSorter.Category.SHAPELESS,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:paint_roller",
+            RecipePaintRollerToPaint.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
     }
 
     private static void loadGeneratorRecipes() {
