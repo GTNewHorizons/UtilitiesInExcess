@@ -68,6 +68,27 @@ public class BlockSpike extends Block implements IWailaDataProvider {
         return new TileEntitySpike(spikeType);
     }
 
+    public static int getMetaFromFacing(ForgeDirection facing) {
+        return switch (facing) {
+            case UP -> 0;
+            case DOWN -> 1;
+            default -> facing.ordinal();
+        };
+    }
+
+    public static ForgeDirection getFacingFromMeta(int meta) {
+        return switch (meta) {
+            case 1 -> ForgeDirection.DOWN;
+            case 2, 3, 4, 5 -> ForgeDirection.getOrientation(meta);
+            default -> ForgeDirection.UP;
+        };
+    }
+
+    @Override
+    public int onBlockPlaced(World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ, int meta) {
+        return getMetaFromFacing(ForgeDirection.getOrientation(side));
+    }
+
     @Override
     public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
         if (!world.isRemote) {
@@ -98,9 +119,12 @@ public class BlockSpike extends Block implements IWailaDataProvider {
         }
 
         if (collider instanceof EntityLivingBase) {
+            ForgeDirection facing = getFacingFromMeta(world.getBlockMetadata(x, y, z));
             double inset = 0.05;
-            AxisAlignedBB damageBox = AxisAlignedBB
-                .getBoundingBox(x + inset, y, z + inset, x + 1 - inset, y + 1, z + 1 - inset);
+            double insetX = facing.offsetX == 0 ? inset : 0;
+            double insetY = facing.offsetY == 0 ? inset : 0;
+            double insetZ = facing.offsetZ == 0 ? inset : 0;
+            AxisAlignedBB damageBox = fullBox.contract(insetX, insetY, insetZ);
 
             if (damageBox.intersectsWith(mask)) {
                 TileEntity te = world.getTileEntity(x, y, z);

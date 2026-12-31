@@ -1,5 +1,10 @@
 {
   "variants": {
-    "meta=0": { "model": "utilitiesinexcess:blocks/gold_spike"}
+    "meta=0": { "model": "utilitiesinexcess:blocks/gold_spike" },
+    "meta=1": { "model": "utilitiesinexcess:blocks/gold_spike", "x": 180 },
+    "meta=2": { "model": "utilitiesinexcess:blocks/gold_spike", "x": 90 },
+    "meta=3": { "model": "utilitiesinexcess:blocks/gold_spike", "x": 270 },
+    "meta=4": { "model": "utilitiesinexcess:blocks/gold_spike", "x": 90, "y": 270 },
+    "meta=5": { "model": "utilitiesinexcess:blocks/gold_spike", "x": 90, "y": 90 }
   }
 }
