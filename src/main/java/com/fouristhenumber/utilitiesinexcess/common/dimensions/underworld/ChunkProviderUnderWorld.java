@@ -29,6 +29,7 @@ import net.minecraftforge.event.terraingen.PopulateChunkEvent.Post;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent.Pre;
 import net.minecraftforge.event.terraingen.TerrainGen;
 
+import com.fouristhenumber.utilitiesinexcess.common.dimensions.underworld.structure.MapGenUnderworldStructures;
 import com.fouristhenumber.utilitiesinexcess.common.worldgen.util.Box;
 import com.fouristhenumber.utilitiesinexcess.common.worldgen.util.ChunkBlockView;
 import com.fouristhenumber.utilitiesinexcess.config.dimensions.UnderWorldConfig;
@@ -58,6 +59,7 @@ public class ChunkProviderUnderWorld implements IChunkProvider {
     private final NoiseSampler floor, ceiling, feature, difficulty, mushrooms, boulders;
 
     private final MapGenMineshaft mineshaftGenerator = new MapGenMineshaft();
+    private final MapGenUnderworldStructures underworldStructureGenerator = new MapGenUnderworldStructures(this);
     private final WorldGenBigMushroom bigMushroomGen = new WorldGenBigMushroom();
     private final WorldGenBoulders boulderGen = new WorldGenBoulders(
         Arrays.asList(Blocks.air, Blocks.stone, Blocks.cobblestone),
@@ -209,16 +211,19 @@ public class ChunkProviderUnderWorld implements IChunkProvider {
         // Scan the chunk for mineshaft starts
         mineshaftGenerator.func_151539_a(this, world, chunkX, chunkZ, null);
 
+        // Scan the chunk for pyramid starts
+        underworldStructureGenerator.func_151539_a(this, world, chunkX, chunkZ, null);
+
         return chunk;
     }
 
     /// Gets the ceiling block level for the given column (returned value is the lowest non-air terrain block)
-    private int getCeilingLevel(int x, int z) {
+    public int getCeilingLevel(int x, int z) {
         return CEILING.lerp(this.ceiling.sample(x, z));
     }
 
     /// Gets the floor block level for the given column (returned value is the highest non-air terrain block)
-    private int getFloorLevel(int x, int z) {
+    public int getFloorLevel(int x, int z) {
         return FLOOR.lerp(this.floor.sample(x, z));
     }
 
@@ -333,13 +338,21 @@ public class ChunkProviderUnderWorld implements IChunkProvider {
             SpawnerAnimals.performWorldGenSpawning(this.world, biome, blockX + 8, blockZ + 8, 16, 16, this.rng);
         }
 
+        // Build any pyramids
+        underworldStructureGenerator.generateStructuresInChunk(world, rng, chunkX, chunkZ);
+
         MinecraftForge.EVENT_BUS.post(new Post(provider, world, rng, chunkX, chunkZ, false));
     }
 
     /// Checks if the column is far enough from pillars and holes for populated features to spawn
-    private boolean isValidFeatureSpot(int x, int z) {
-        double feature = this.feature.sample(x * 0.025, z * 0.025);
+    public boolean isValidFeatureSpot(int x, int z) {
+        double feature = getFeatureValue(x, z);
         return feature >= -0.5 && feature <= 0.5;
+    }
+
+    /// Gets the feature noise for the column. Pillars are above 0.75 and void holes are at or below -0.7.
+    public double getFeatureValue(int x, int z) {
+        return this.feature.sample(x * 0.025, z * 0.025);
     }
 
     /// Checks what ceatures can spawn on the given block
@@ -353,6 +366,7 @@ public class ChunkProviderUnderWorld implements IChunkProvider {
     @Override
     public void recreateStructures(int chunkX, int chunkZ) {
         mineshaftGenerator.func_151539_a(this, world, chunkX, chunkZ, null);
+        underworldStructureGenerator.func_151539_a(this, world, chunkX, chunkZ, null);
     }
 
     /// Gets the difficulty for this chunk. Domain: [0, 4]. Represents the multiplier for material gains and mob spawns.
