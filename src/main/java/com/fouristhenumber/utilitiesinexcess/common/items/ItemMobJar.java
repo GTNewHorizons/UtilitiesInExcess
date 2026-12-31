@@ -100,7 +100,9 @@ public class ItemMobJar extends Item {
         }
 
         if (!currentStack.getTagCompound()
-            .hasKey("MobData") && target instanceof EntityLiving && !(target instanceof IMob)) {
+            .hasKey("MobData") && target instanceof EntityLiving
+            && !(target instanceof IMob)
+            && target.isEntityAlive()) {
             NBTTagCompound entityData = new NBTTagCompound();
             target.writeToNBT(entityData);
             entityData.setString("id", EntityList.getEntityString(target));
