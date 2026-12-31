@@ -733,6 +733,7 @@ uie.transfer.advanced_filter.plantable.desc=Filters items that are plantable on 
 uie.gui.text.generator.rate=%s RF/t
 uie.gui.text.ender_locus.flux_strength=Flux Strength: %s
 uie.gui.text.energy_node.holding=Holding: %s RF
+uie.gui.text.energy_node.powering.singular=Powering: %s Connection
 uie.gui.text.energy_node.powering=Powering: %s Connections
 uie.gui.text.energy_node.search_location=Search Location:
 uie.gui.text.node.search_location=Search Location: %s
