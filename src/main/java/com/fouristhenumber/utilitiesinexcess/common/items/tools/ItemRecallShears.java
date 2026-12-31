@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -16,7 +17,6 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
-import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.world.BlockEvent;
 
 import com.fouristhenumber.utilitiesinexcess.config.items.invertedtools.RecallShearsConfig;
@@ -34,10 +34,6 @@ public class ItemRecallShears extends ItemShears implements ITranslucentItem {
         setTextureName("utilitiesinexcess:recall_shears");
         setUnlocalizedName("recall_shears");
         if (RecallShearsConfig.INSTANCE.unbreakable) setMaxDamage(0);
-        int harvestLevel = RecallShearsConfig.INSTANCE.toolLevel;
-        setHarvestLevel("pickaxe", harvestLevel);
-        setHarvestLevel("axe", harvestLevel);
-        setHarvestLevel("shovel", harvestLevel);
     }
 
     @Override
@@ -65,24 +61,35 @@ public class ItemRecallShears extends ItemShears implements ITranslucentItem {
             || hardness <= 0
             || miningLevel > RecallShearsConfig.INSTANCE.toolLevel)
             return super.onItemUse(itemStack, player, world, x, y, z, side, clickX, clickY, clickZ);
-        if (!world.isRemote && block.removedByPlayer(world, player, x, y, z, true)) {
-            block.harvestBlock(world, player, x, y, z, meta);
+        if (world.isRemote) {
+            if (RecallShearsConfig.INSTANCE.spawnParticles) {
+                world.spawnParticle("smoke", x + 0.5D, y + 0.5D, z + 0.5D, 0.0D, 0.0D, 0.0D);
+            }
+            return true;
+        }
+        if (!(player instanceof EntityPlayerMP serverPlayer)) return false;
+
+        boolean harvested = serverPlayer.theItemInWorldManager.tryHarvestBlock(x, y, z);
+        if (harvested) {
+            world.notifyBlocksOfNeighborChange(x, y, z, block);
             nbt.setInteger(COOLDOWN_NBT_TAG, RecallShearsConfig.INSTANCE.cooldown);
             itemStack.setTagCompound(nbt);
-            if (!RecallShearsConfig.INSTANCE.unbreakable) itemStack.damageItem(1, player);
-        } else if (RecallShearsConfig.INSTANCE.spawnParticles) {
-            world.spawnParticle("smoke", x + 0.5d, y + 0.5d, z + 0.5d, 0.0D, 0.0D, 0.0D);
         }
-        return super.onItemUse(itemStack, player, world, x, y, z, side, clickX, clickY, clickZ);
+        return true;
+    }
+
+    @Override
+    public int getHarvestLevel(ItemStack stack, String toolClass) {
+        return RecallShearsConfig.INSTANCE.toolLevel;
     }
 
     @Override
     public float getDigSpeed(ItemStack itemstack, Block block, int metadata) {
-        if (ForgeHooks.isToolEffective(itemstack, block, metadata)) {
-            return RecallShearsConfig.INSTANCE.efficiency;
-        } else {
-            return super.getDigSpeed(itemstack, block, metadata);
-        }
+        float shearsSpeed = super.getDigSpeed(itemstack, block, metadata);
+        if (shearsSpeed > 1.0F) return shearsSpeed;
+        return block.getHarvestLevel(metadata) <= RecallShearsConfig.INSTANCE.toolLevel
+            ? RecallShearsConfig.INSTANCE.efficiency
+            : 1.0F;
     }
 
     @Override

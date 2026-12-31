@@ -24,7 +24,8 @@ public enum Mods {
     Angelica("angelica"),
     ChromaticTooltips("chromatictooltips"),
     Controlling("controlling"),
-    NoHotbarNeeded("nohotbarneeded")
+    NoHotbarNeeded("nohotbarneeded"),
+    HungerOverhaul("HungerOverhaul")
     ;
     // spotless:on
 

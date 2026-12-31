@@ -1,6 +1,8 @@
 package com.fouristhenumber.utilitiesinexcess.common.items;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockEnchantmentTable;
+import net.minecraft.client.Minecraft;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityItem;
@@ -52,6 +54,11 @@ public class ItemInversionSigilInactive extends Item {
     }
 
     @Override
+    public boolean hasEffect(ItemStack par1ItemStack, int pass) {
+        return isWithinMidnightWindow(Minecraft.getMinecraft().theWorld.getWorldTime() % 24000);
+    }
+
+    @Override
     public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
         float hitX, float hitY, float hitZ) {
         if (!player.isSneaking()) {
@@ -59,7 +66,7 @@ public class ItemInversionSigilInactive extends Item {
         }
 
         Block clicked = world.getBlock(x, y, z);
-        if (clicked != Blocks.enchanting_table) {
+        if (!(clicked instanceof BlockEnchantmentTable)) {
             return false;
         }
 
@@ -188,7 +195,7 @@ public class ItemInversionSigilInactive extends Item {
                         int bx = mobX + dx;
                         int by = mobY + dy;
                         int bz = mobZ + dz;
-                        if (world.getBlock(bx, by, bz) == Blocks.enchanting_table) {
+                        if (world.getBlock(bx, by, bz) instanceof BlockEnchantmentTable) {
                             tableX = bx;
                             tableY = by;
                             tableZ = bz;

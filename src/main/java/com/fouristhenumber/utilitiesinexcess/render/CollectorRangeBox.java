@@ -3,6 +3,7 @@ package com.fouristhenumber.utilitiesinexcess.render;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
@@ -15,12 +16,13 @@ import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityColle
 
 public class CollectorRangeBox extends TileEntitySpecialRenderer {
 
-    private final Map<Vec3, Integer> lines = new LinkedHashMap<>();
+    private final Map<TileEntity, Map<Vec3, Integer>> linesByCollector = new WeakHashMap<>();
 
     @Override
     public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partialTicks) {
         if (!(te instanceof TileEntityCollector collector)) return;
 
+        Map<Vec3, Integer> lines = linesByCollector.computeIfAbsent(te, k -> new LinkedHashMap<>());
         if (collector.itemPositions != null) {
             for (Vec3 pos : collector.itemPositions) {
                 lines.put(pos, 20);
@@ -98,6 +100,8 @@ public class CollectorRangeBox extends TileEntitySpecialRenderer {
         GL11.glEnable(GL11.GL_TEXTURE_2D);
         GL11.glEnable(GL11.GL_LIGHTING);
         GL11.glPopMatrix();
+
+        if (lines.isEmpty()) linesByCollector.remove(te);
 
         // clear only new item positions
         if (collector.itemPositions != null) collector.itemPositions.clear();

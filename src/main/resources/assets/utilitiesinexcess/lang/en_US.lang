@@ -30,6 +30,7 @@ uie.nei.infopage.ethereal_glass.0=Ethereal Glass makes for the perfect zombie-pr
 uie.nei.infopage.ethereal_glass.2=Dark Ethereal Glass works just like Ethereal Glass, stopping creatures and allowing players who aren't sneaking to pass through, but it also blocks light. How can you see through it? Stop asking so many questions!
 uie.nei.infopage.ethereal_glass.3=Ethereal Glass (Inverted) has the exact opposite functionality of Ethereal Glass. Mobs can phase through, while it is solid to non-sneaking players. Ineffable Glass (Inverted) is a variant block with connected textures.
 uie.nei.infopage.ethereal_glass.5=Dark Ethereal Glass (Inverted) has the exact opposite functionality of Dark Ethereal Glass. Mobs can phase through, while it is solid to non-sneaking players. It still blocks all light.
+uie.nei.infopage.decorative_glass.1=Dark glass has the unique property of being completely transparent and opaque at the same time. Which makes absolutely no sense from a physics perspective, but just roll with it.
 uie.nei.infopage.block_analyzer.1=The block analyzer, when used on a block, retrieves mysterious information about "block ids" and "NBT data". How strange...
 uie.nei.infopage.inverted_ingot.1=Channeling a diamond into an Awakened Inversion Sigil allows you to invert iron into this strange and highly unstable substance. Many powerful tools and items can be made through inversion...
 uie.nei.infopage.inverted_ingot.2=The process of creating inverted ingots is quite dangerous. Firstly, they can only be created in vanilla crafting tables. Once crafted, you have a limited time to use them.
@@ -474,8 +475,6 @@ tile.energy_extraction_pipe.name=Energy Extraction Pipe
 ### Blocks Description
 uie.desc.tile.drum.empty=Empty
 uie.desc.tile.drum.value=%s: %s / %s
-uie.desc.tile.cursed_earth.normal=Spawns mobs aggressively
-uie.desc.tile.cursed_earth.blessed=Spawns passive mobs aggressively
 uie.desc.tile.pure_love.range=Range: %s
 uie.desc.tile.sound_muffler.range=Range: %s blocks
 uie.desc.tile.sound_muffler.volume=Volume: %s%%
@@ -660,6 +659,11 @@ item.pseudo_reversion_sigil.aliases=Division Sigil
 item.inversion_sigil_active.aliases=Division Sigil
 item.inversion_sigil_inactive.aliases=Division Sigil
 item.anti_gravity_shovel.aliases=Erosion Shovel
+item.sating_axe.aliases=Healing Axe
+item.erasure_pickaxe.aliases=Destruction Pickaxe
+item.retrograde_hoe.aliases=Reversing Hoe
+item.liminal_sword.aliases=Etheric Sword
+item.recall_shears.aliases=Precision Shears
 item.mob_jar.aliases=Golden Lasso
 item.fire_battery.aliases=Heating Coil
 item.block_analyzer.aliases=Portable Scanner
@@ -880,7 +884,7 @@ uie.chat.pseudo_reversion_ritual.victory=You've proven yourself, and your sigil 
 
 uie.chat.heavenly_ring_modify=Ring appearance is now %s.
 
-uie.chat.advanced_block_update_detector.toggle=Side %s set to redstone output %s.
+uie.chat.advanced_block_update_detector.toggle=Side %s block update scanning set to %s.
 
 uie.chat.rain_muffler.global_enable=You dull your senses to the sound of the rain
 uie.chat.rain_muffler.global_disable=You become aware of the sound of the rain
