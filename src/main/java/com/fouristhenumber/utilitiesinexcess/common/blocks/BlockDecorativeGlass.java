@@ -51,11 +51,11 @@ public class BlockDecorativeGlass extends BlockGlass {
         };
     }
 
-    // Dark Glass has the blackout curtain effect
+    // Dark Glass and Reinforced Dark Glass have the blackout curtain effect
     @Override
     public int getLightOpacity(IBlockAccess world, int x, int y, int z) {
         int meta = world.getBlockMetadata(x, y, z);
-        return meta == 10 || meta == 11 ? 8 : super.getLightOpacity(world, x, y, z);
+        return meta == 10 || meta == 11 ? 255 : super.getLightOpacity(world, x, y, z);
     }
 
     // Glowing Glass

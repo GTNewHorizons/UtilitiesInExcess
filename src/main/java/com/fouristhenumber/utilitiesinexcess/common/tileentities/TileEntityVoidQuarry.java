@@ -76,7 +76,13 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
 
     public static final double BASE_STEPS_PER_TICK = VoidQuarryConfig.INSTANCE.voidQuarryBaseSpeed;
     // Emptied every 2 ticks + some margin for more/less than one item per block
-    public static final int ITEM_BUFFER_CAPACITY = Math.max(5, (int) Math.ceil(BASE_STEPS_PER_TICK * 5));
+    // Buffer 12 seconds of mining at the current speed
+    private static final int ITEM_BUFFER_TICKS = 240;
+    private static final int MIN_ITEM_BUFFER = 64;
+    private static final int MAX_ITEM_BUFFER = 32_000;
+    private static final int ITEM_BUFFER_SLOTS = 12;
+
+    private int itemBufferCapacity = MIN_ITEM_BUFFER;
 
     // Headroom kept above each fluid tank's soft cap so a single block we already broke can always be stored without
     // loss. One vanilla fluid block is 1000 mB and fortune does not apply to fluids, so one block of overshoot fits.
@@ -112,7 +118,7 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
         .limit(VoidQuarryConfig.INSTANCE.voidQuarryFluidTankAmount)
         .collect(Collectors.toList());
     protected final Object2IntMap<@NotNull ItemStack> itemStorage = new Object2IntOpenCustomHashMap<>(
-        ITEM_BUFFER_CAPACITY,
+        ITEM_BUFFER_SLOTS,
         UIEUtils.ItemStackHashStrategy.instance);
 
     public TileEntityVoidQuarry() {
@@ -942,7 +948,17 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
      * @return True if the item buffer is still below its soft cap and can take another block's drops
      */
     private boolean hasItemHeadroom() {
-        return storedItems < ITEM_BUFFER_CAPACITY;
+        return storedItems < itemBufferCapacity;
+    }
+
+    /**
+     * Recalc & update the item buffer capacity, based upon the mining speed (call when that changes).
+     */
+    private void updateItemBufferCapacity() {
+        double stepsPerTick = BASE_STEPS_PER_TICK
+            * upgradeManager.getValue(VoidQuarryUpgradeManager.TieredVoidQuarryUpgrade.SPEED, 1.0);
+        int capacity = (int) Math.ceil(stepsPerTick * ITEM_BUFFER_TICKS);
+        itemBufferCapacity = Math.min(MAX_ITEM_BUFFER, Math.max(MIN_ITEM_BUFFER, capacity));
     }
 
     /**
@@ -1180,6 +1196,8 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                 }
             }
         }
+
+        updateItemBufferCapacity();
 
         // Unload all the temporarily loaded chunks
         for (ChunkCoordIntPair loadedChunk : loadedAdjacentChunks) {

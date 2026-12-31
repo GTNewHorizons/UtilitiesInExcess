@@ -227,8 +227,34 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
         // Crafting
         if (TransferConfig.INSTANCE.WorldInteractionAutocrafting && block == Blocks.crafting_table) {
 
-            int rightX = -fromDir.offsetZ;
-            int rightZ = fromDir.offsetX;
+            ForgeDirection rightDir;
+            ForgeDirection upDir;
+            switch (fromDir) {
+                case DOWN, UP -> {
+                    rightDir = ForgeDirection.WEST;
+                    upDir = ForgeDirection.NORTH;
+                }
+                case NORTH -> {
+                    rightDir = ForgeDirection.WEST;
+                    upDir = ForgeDirection.UP;
+                }
+                case SOUTH -> {
+                    rightDir = ForgeDirection.EAST;
+                    upDir = ForgeDirection.UP;
+                }
+                case WEST -> {
+                    rightDir = ForgeDirection.NORTH;
+                    upDir = ForgeDirection.UP;
+                }
+                case EAST -> {
+                    rightDir = ForgeDirection.SOUTH;
+                    upDir = ForgeDirection.UP;
+                }
+                default -> {
+                    rightDir = ForgeDirection.EAST;
+                    upDir = ForgeDirection.UP;
+                }
+            }
 
             int centerX = x + fromDir.offsetX;
             int centerY = y + fromDir.offsetY;
@@ -243,9 +269,9 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
             for (int row = 0; row < 3; row++) {
                 for (int col = 0; col < 3; col++) {
 
-                    int offsetX = (col - 1) * rightX;
-                    int offsetY = 1 - row;
-                    int offsetZ = (col - 1) * rightZ;
+                    int offsetX = (col - 1) * rightDir.offsetX + (1 - row) * upDir.offsetX;
+                    int offsetY = (col - 1) * rightDir.offsetY + (1 - row) * upDir.offsetY;
+                    int offsetZ = (col - 1) * rightDir.offsetZ + (1 - row) * upDir.offsetZ;
 
                     int inventoryX = centerX + offsetX;
                     int inventoryY = centerY + offsetY;

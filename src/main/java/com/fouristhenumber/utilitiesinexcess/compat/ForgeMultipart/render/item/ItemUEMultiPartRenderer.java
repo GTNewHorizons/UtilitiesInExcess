@@ -14,6 +14,7 @@ import codechicken.lib.render.CCRenderState;
 import codechicken.lib.render.TextureUtils;
 import codechicken.lib.vec.Vector3;
 import codechicken.microblock.MicroMaterialRegistry;
+import codechicken.multipart.TMultiPart;
 
 public class ItemUEMultiPartRenderer implements IItemRenderer {
 
@@ -55,8 +56,8 @@ public class ItemUEMultiPartRenderer implements IItemRenderer {
 
         int damage = item.getItemDamage();
         if (damage >= 0 && damage < materialBasedPartNames.length) {
-            UiEMultipart part = UiEPartFactory.createUEMultiPart(0, materialId, materialBasedPartNames[damage]);
-            if (part != null) part.render(new Vector3(0, 0, 0), -1);
+            TMultiPart part = UiEPartFactory.createUEMultiPart(0, materialId, materialBasedPartNames[damage]);
+            if (part instanceof UiEMultipart uiePart) uiePart.render(new Vector3(0, 0, 0), -1);
         }
 
         state.drawInstance();

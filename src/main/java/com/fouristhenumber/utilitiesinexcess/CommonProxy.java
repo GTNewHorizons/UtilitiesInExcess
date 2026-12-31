@@ -162,6 +162,10 @@ public class CommonProxy {
                 "com.fouristhenumber.utilitiesinexcess.compat.waila.WailaCompat.callbackRegister");
         }
 
+        if (Mods.HungerOverhaul.isLoaded() && ModBlocks.ENDER_LOTUS.isEnabled()) {
+            FMLInterModComms.sendMessage("HungerOverhaul", "BlacklistDrops", ModBlocks.ENDER_LOTUS.newItemStack());
+        }
+
         if (Mods.ForgeMicroBlock.isLoaded()) {
             FMPItems.init();
             new UiEPartFactory().init();
