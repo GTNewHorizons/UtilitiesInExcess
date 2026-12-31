@@ -54,6 +54,9 @@ public abstract class NetworkLogic {
     // When a part is converted the break block call is made. We need to clear the inventory before that happens.
     public void invalidateInventory() {}
 
+    /** Called when the multipart hosting this logic is removed. */
+    public void onRemoved() {}
+
     // This is used to transfer the TE logic to a part as the host. Also note that this doesn't need to mark
     // the host dirty since FMP does this for us.
     public abstract void initFromOtherLogic(NetworkLogic logic);
