@@ -201,6 +201,9 @@ public class ItemBuildersWand extends Item implements ITranslucentItem {
         ItemStack nowPlacing;
         for (BlockPos pos : blocksToPlace) {
             List<ItemStack> candidates = selection.blockToPlace(player);
+            if (candidates.isEmpty()) {
+                break;
+            }
             if (candidates.size() == 1) {
                 nowPlacing = candidates.get(0);
             } else {
