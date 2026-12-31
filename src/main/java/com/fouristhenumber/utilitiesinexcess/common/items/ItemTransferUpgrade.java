@@ -247,8 +247,7 @@ public class ItemTransferUpgrade extends Item
         }
 
         panel.child(flow);
-        syncManager.addCloseListener(
-            player -> itemInventory.writeInventoryToStack(player, usedSlot, heldStack));
+        syncManager.addCloseListener(player -> itemInventory.writeInventoryToStack(player, usedSlot, heldStack));
 
         return panel;
     }
