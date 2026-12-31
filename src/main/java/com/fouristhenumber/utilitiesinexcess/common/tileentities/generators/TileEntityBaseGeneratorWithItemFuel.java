@@ -99,9 +99,22 @@ public abstract class TileEntityBaseGeneratorWithItemFuel extends TileEntityBase
         if (fuelStack != null && fuelStack.getItem() != null
             && energyStorage.getEnergyStored() < energyStorage.getMaxEnergyStored()
             && isItemValidForSlot(0, fuelStack)) {
-            currentFuelBurnTime = getFuelBurnTime(fuelStack);
+            int fuelBurnTime = Math.max(1, getFuelBurnTime(fuelStack));
             currentRFPerTick = getRFPerTick(fuelStack);
-            fuelStack.stackSize--;
+
+            int fuelCount = 1;
+            if (fuelStack.getItem()
+                .getContainerItem(fuelStack) == null) {
+                int tierBurnLimit = Math.max(1, multiplier);
+                long energyPerFuel = (long) fuelBurnTime * currentRFPerTick;
+                long bufferSpace = energyStorage.getMaxEnergyStored() - energyStorage.getEnergyStored();
+                int bufferFuelLimit = energyPerFuel > 0 ? (int) Math.max(1, bufferSpace / energyPerFuel) : 1;
+                int fuelLimit = Math.min(tierBurnLimit / fuelBurnTime, bufferFuelLimit);
+                fuelCount = Math.clamp(fuelLimit, 1, fuelStack.stackSize);
+            }
+
+            currentFuelBurnTime = fuelBurnTime * fuelCount;
+            fuelStack.stackSize -= fuelCount;
             if (fuelStack.stackSize <= 0) {
                 fuelStack = fuelStack.getItem()
                     .getContainerItem(fuelStack);
