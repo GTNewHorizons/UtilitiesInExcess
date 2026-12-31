@@ -30,7 +30,7 @@ public class FMPRecipeLoader {
 
         RecipeSorter.register(
             "utilitiesinexcess:micro_shape",
-            UIEFMPRecipe.class,
+            HAS_NEI_PAGE ? UIEFMPMaterialRecipe.class : UIEFMPRecipe.class,
             RecipeSorter.Category.SHAPED,
             "after:forge:shapelessore");
 
