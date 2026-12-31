@@ -42,6 +42,7 @@ import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.AdvancedFilterMode
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.TransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.utils.ItemStackInventory;
 import com.fouristhenumber.utilitiesinexcess.utils.ItemStackInventoryContainer;
+import com.fouristhenumber.utilitiesinexcess.utils.filter.FilterNbtUtils;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -109,8 +110,6 @@ public class ItemTransferUpgrade extends Item
         }
 
     }
-
-    public static final int MAX_FILTER_DEPTH = 3;
 
     private static final IIcon[] ICONS = new IIcon[TransferUpgrade.VALUES.length];
 
@@ -213,7 +212,7 @@ public class ItemTransferUpgrade extends Item
 
         ItemStack heldStack = data.getPlayer()
             .getHeldItem();
-        itemInventory = new ItemStackInventory(heldStack, 9, 1);
+        itemInventory = new ItemStackInventory(heldStack, getInventorySize(), 1);
 
         IItemHandler handler = new InvWrapper(itemInventory);
 
@@ -235,7 +234,10 @@ public class ItemTransferUpgrade extends Item
         }
 
         panel.child(flow);
-        syncManager.addCloseListener(itemInventory::writeInventoryToHeldStack);
+        syncManager.addCloseListener(player -> {
+            itemInventory.writeInventoryToHeldStack(player);
+            FilterNbtUtils.trimDepth(player.getHeldItem());
+        });
 
         return panel;
     }
@@ -295,7 +297,7 @@ public class ItemTransferUpgrade extends Item
 
     @Override
     public int getInventorySize() {
-        return 9;
+        return FilterNbtUtils.MAX_FILTER_SLOTS;
     }
 
     @Override
@@ -309,7 +311,7 @@ public class ItemTransferUpgrade extends Item
 
     @SuppressWarnings("unchecked")
     private void addInformationHelper(ItemStack stack, List list, String indent, boolean root, int depth) {
-        if (stack == null || stack.getItem() == null || depth >= MAX_FILTER_DEPTH) return;
+        if (stack == null || stack.getItem() == null || depth >= FilterNbtUtils.MAX_FILTER_DEPTH) return;
         if (TransferUpgrade.getUpgrade(stack) == TransferUpgrade.FILTER) {
             if (stack.hasTagCompound()) {
                 int filterMode = FilterMode.getModesFromStack(stack);
@@ -340,12 +342,9 @@ public class ItemTransferUpgrade extends Item
                                 list.add(indent + "  Item Filter");
                                 addInformationHelper(filteredStack, list, indent + "  ", false, depth + 1);
                             } else if (filteredStack.getItemDamage() == TransferUpgrade.ADV_FILTER.ordinal()) {
-                                int advMode = getAdvFilterMode(filteredStack);
-                                if (advMode >= 0 && advMode < AdvancedFilterMode.values().length) {
-                                    list.add(
-                                        indent + "  AdvancedFilter: "
-                                            + AdvancedFilterMode.values()[advMode].getLabel());
-                                }
+                                list.add(
+                                    indent + "  AdvancedFilter: "
+                                        + AdvancedFilterMode.values()[getAdvFilterMode(filteredStack)].getLabel());
                             }
                         } else {
                             list.add(indent + "  " + filteredStack.getDisplayName());
