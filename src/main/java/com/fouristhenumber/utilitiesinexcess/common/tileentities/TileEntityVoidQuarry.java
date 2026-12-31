@@ -72,6 +72,7 @@ import cofh.api.energy.IEnergyReceiver;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import gregtech.api.util.OptionalBoolean;
 import gregtech.common.ores.OreManager;
+import gregtech.common.ores.UnificationOreAdapter;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
 
