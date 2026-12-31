@@ -75,8 +75,10 @@ public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
                 return false;
             }
 
-            return data.partIndex >= 0 && data.partIndex < multipartTE.jPartList().size()
-                && multipartTE.jPartList().get(data.partIndex) == openedPart;
+            return data.partIndex >= 0 && data.partIndex < multipartTE.jPartList()
+                .size()
+                && multipartTE.jPartList()
+                    .get(data.partIndex) == openedPart;
         });
         return super.createPanel(data, syncManager, settings);
     }
@@ -86,7 +88,8 @@ public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
             return null;
         }
         TileEntity te = data.getTileEntity();
-        if (te instanceof TileMultipart multipartTE && data.partIndex < multipartTE.jPartList().size()) {
+        if (te instanceof TileMultipart multipartTE && data.partIndex < multipartTE.jPartList()
+            .size()) {
             return multipartTE.jPartList()
                 .get(data.partIndex);
         }
