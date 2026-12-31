@@ -115,7 +115,6 @@ public class TileEntitySmartPump extends LoadableTE implements IEnergyReceiver, 
         int metadata = worldObj.getBlockMetadata(worldX, currentY, worldZ);
         FluidStack fluid = null;
 
-
         if (block == Blocks.water) {
             if (metadata == 0) fluid = new FluidStack(FluidRegistry.WATER, 1000);
         } else if (block == Blocks.lava) {
