@@ -825,7 +825,8 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
             ArrayList<ItemStack> gtSilkDrops = null;
             if (fluid == null && upgradeManager.has(VoidQuarryUpgradeManager.VoidQuarryUpgrade.SILK_TOUCH)
                 && Mods.GregTech.isLoaded()
-                && OreManager.isOre(block, meta) != OptionalBoolean.NONE) {
+                && OreManager.isOre(block, meta) != OptionalBoolean.NONE
+                && !UnificationOreAdapter.INSTANCE.supports(block, meta)) {
                 gtSilkDrops = new ArrayList<>(
                     OreManager.mineBlock(worldObj.rand, worldObj, dx, dy, dz, true, 0, true, false));
             }
