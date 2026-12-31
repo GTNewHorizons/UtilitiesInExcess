@@ -36,7 +36,6 @@ import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.ITrans
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.AdvancedFilterMode;
 import com.fouristhenumber.utilitiesinexcess.transfer.upgrade.TransferUpgrade;
 import com.fouristhenumber.utilitiesinexcess.utils.ItemStackInventory;
-import com.fouristhenumber.utilitiesinexcess.utils.filter.FilterNbtUtils;
 import com.fouristhenumber.utilitiesinexcess.utils.filter.ItemFilter;
 import com.fouristhenumber.utilitiesinexcess.utils.filter.MatchMode;
 
@@ -61,7 +60,6 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
         for (int i = 0; i < filters.length; i++) {
             ItemStack stack = filters[i];
             if (stack != null) {
-                FilterNbtUtils.trimDepth(stack);
                 NBTTagCompound itemCompound = new NBTTagCompound();
                 itemCompound.setByte("Slot", (byte) i);
                 stack.writeToNBT(itemCompound);
@@ -85,14 +83,13 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
     public void readFromNBT(NBTTagCompound compound) {
         NBTTagList list = compound.getTagList("Items", 10);
 
-        for (int i = 0; i < Math.min(list.tagCount(), getSizeInventory()); i++) {
+        for (int i = 0; i < list.tagCount(); i++) {
             NBTTagCompound itemTag = list.getCompoundTagAt(i);
 
             int slot = itemTag.getByte("Slot") & 255;
 
             if (slot >= 0 && slot < this.getSizeInventory()) {
                 filters[slot] = ItemStack.loadItemStackFromNBT(itemTag);
-                FilterNbtUtils.trimDepth(filters[slot]);
             }
         }
         parseInventoryToFilter();
@@ -101,7 +98,6 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
     @Override
     public void writeDesc(MCDataOutput output) {
         for (ItemStack filter : this.filters) {
-            FilterNbtUtils.trimDepth(filter);
             output.writeItemStack(filter);
         }
     }
@@ -135,7 +131,6 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
 
     @Override
     public void setInventorySlotContents(int index, ItemStack stack) {
-        FilterNbtUtils.trimDepth(stack);
         filters[index] = stack;
         this.markDirty();
     }
@@ -258,13 +253,12 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
     // On the other hand, metadata and NBT ignoring behaviors are propagated to children, but do not cancel each other
     // out.
     public static void parseFilterItem(ItemFilter logicalFilter, ItemStack filter, int parentMode) {
-        parseFilterItem(logicalFilter, filter, parentMode, 0, ItemStackInventory.MAX_STORED_ENTRIES);
+        parseFilterItem(logicalFilter, filter, parentMode, 0);
     }
 
-    private static int parseFilterItem(ItemFilter logicalFilter, ItemStack filter, int parentMode, int depth,
-        int remainingEntries) {
-        if (filter == null || filter.getItem() == null || depth >= FilterNbtUtils.MAX_FILTER_DEPTH) {
-            return remainingEntries;
+    private static void parseFilterItem(ItemFilter logicalFilter, ItemStack filter, int parentMode, int depth) {
+        if (filter == null || filter.getItem() == null || depth >= ItemTransferUpgrade.MAX_FILTER_DEPTH) {
+            return;
         }
 
         // This next block basically does the following: XOR bit 0, then OR bit 1 and 2.
@@ -277,23 +271,17 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
 
         List<ItemStack> containedItems = getInventoryContentsFromStack(filter);
         if (containedItems == null) {
-            return remainingEntries;
+            return;
         }
         for (ItemStack containedItem : containedItems) {
-            if (remainingEntries == 0) return 0;
-            remainingEntries--;
             if (containedItem.getItem() instanceof ItemTransferUpgrade) {
                 if (TransferUpgrade.getUpgrade(containedItem) == TransferUpgrade.FILTER) {
-                    remainingEntries = parseFilterItem(
-                        logicalFilter,
-                        containedItem,
-                        childMode,
-                        depth + 1,
-                        remainingEntries);
+                    parseFilterItem(logicalFilter, containedItem, childMode, depth + 1);
                 } else if (TransferUpgrade.getUpgrade(containedItem) == TransferUpgrade.ADV_FILTER) {
-                    logicalFilter.addToPredicates(
-                        AdvancedFilterMode.values()[getAdvFilterMode(containedItem)]::matches,
-                        inverted);
+                    int advMode = getAdvFilterMode(containedItem);
+                    if (advMode >= 0 && advMode < AdvancedFilterMode.values().length) {
+                        logicalFilter.addToPredicates(AdvancedFilterMode.values()[advMode]::matches, inverted);
+                    }
                 }
             } else {
                 switch (mode & 0b110) {
@@ -316,7 +304,6 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
                 }
             }
         }
-        return remainingEntries;
     }
 
     public int getValidMask(ForgeDirection fromDirection, ItemStack stack) {

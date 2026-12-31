@@ -11,7 +11,7 @@ import net.minecraft.nbt.NBTTagList;
 
 public class ItemStackInventory implements IInventory {
 
-    public static final int MAX_STORED_ENTRIES = 64;
+    public static final int MAX_STORED_ENTRIES = 9;
 
     private final int size;
     private final ItemStack[] filters;
