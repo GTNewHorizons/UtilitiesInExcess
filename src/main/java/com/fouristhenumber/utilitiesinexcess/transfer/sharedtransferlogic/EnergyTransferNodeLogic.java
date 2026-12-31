@@ -109,10 +109,7 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
         }
 
         if (!init) {
-            if (host.getMeta() == 1) {
-                MAX_CAPACITY = HYPER_CAPACITY;
-                MAX_TRANSFER = HYPER_TRANSFER;
-            }
+            updateEnergyLimits();
             walker.init();
             upgrades.init();
             init = true;
@@ -370,7 +367,8 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
 
     @Override
     public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate) {
-        int acceptedAmount = Math.min(maxReceive, MAX_CAPACITY - containedEnergy);
+        updateEnergyLimits();
+        int acceptedAmount = Math.clamp(maxReceive, 0, MAX_CAPACITY - containedEnergy);
         if (!simulate && acceptedAmount > 0) {
             containedEnergy += acceptedAmount;
             host.markHostDirty();
@@ -395,7 +393,14 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
 
     @Override
     public int getMaxEnergyStored(ForgeDirection from) {
+        updateEnergyLimits();
         return MAX_CAPACITY;
+    }
+
+    private void updateEnergyLimits() {
+        boolean hyper = host.getWorld() != null && host.getMeta() == 1;
+        MAX_CAPACITY = hyper ? HYPER_CAPACITY : CAPACITY;
+        MAX_TRANSFER = hyper ? HYPER_TRANSFER : TRANSFER;
     }
 
     @Override
