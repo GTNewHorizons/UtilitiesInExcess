@@ -166,6 +166,13 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
             .setTag(NBT_CABINET_DATA, data);
     }
 
+    public void clearStoredData() {
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            inventory.setStackInSlot(slot, null);
+        }
+        upgradeInventory.setStackInSlot(0, null);
+    }
+
     public void readFromItemStack(ItemStack stack) {
         if (stack != null && stack.hasTagCompound()
             && stack.getTagCompound()

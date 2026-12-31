@@ -199,6 +199,9 @@ public class BlockFilingCabinet extends BlockContainer {
         TileEntity te = world.getTileEntity(x, y, z);
         if (te instanceof TileEntityFilingCabinet cab && cab.isBeingHarvested() && cab.hasStoredData()) {
             cab.writeToItemStack(stack);
+            if (!world.isRemote) {
+                cab.clearStoredData();
+            }
         }
         drops.add(stack);
         return drops;
