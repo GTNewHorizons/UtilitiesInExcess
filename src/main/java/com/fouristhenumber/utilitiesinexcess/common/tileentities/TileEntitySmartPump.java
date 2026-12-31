@@ -112,13 +112,14 @@ public class TileEntitySmartPump extends LoadableTE implements IEnergyReceiver, 
         int worldZ = getWorkingZ();
 
         Block block = worldObj.getBlock(worldX, currentY, worldZ);
+        int metadata = worldObj.getBlockMetadata(worldX, currentY, worldZ);
         FluidStack fluid = null;
 
-        // Gotta hardcode the vanilla ones ugh
+
         if (block == Blocks.water) {
-            fluid = new FluidStack(FluidRegistry.WATER, 1000);
+            if (metadata == 0) fluid = new FluidStack(FluidRegistry.WATER, 1000);
         } else if (block == Blocks.lava) {
-            fluid = new FluidStack(FluidRegistry.LAVA, 1000);
+            if (metadata == 0) fluid = new FluidStack(FluidRegistry.LAVA, 1000);
         } else if (block instanceof IFluidBlock fluidBlock) {
             fluid = fluidBlock.drain(worldObj, worldX, currentY, worldZ, false);
         }
@@ -133,7 +134,7 @@ public class TileEntitySmartPump extends LoadableTE implements IEnergyReceiver, 
             energyStorage.extractEnergy(BlockConfig.smartPump.smartPumpEnergyUsePerBlock, false);
             tank.fill(fluid, true);
 
-            worldObj.setBlock(worldX, currentY, worldZ, Blocks.stone, 1, 2);
+            worldObj.setBlock(worldX, currentY, worldZ, Blocks.stone, 1, 3);
             currentY--;
 
             if (currentY < 0) {
