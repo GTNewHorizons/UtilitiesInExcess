@@ -20,7 +20,7 @@ public class TileEntityPinkGenerator extends TileEntityBaseGeneratorWithItemFuel
     }
 
     @Override
-    protected int getFuelBurnTime(ItemStack stack) {
+    protected double getFuelBurnTime(ItemStack stack) {
         if (stack == null) return 0;
         if (PinkFuelHelper.pinkFuelItems
             .contains(new PinkFuelHelper.ItemMetaPair(stack.getItem(), stack.getItemDamage()))) {
@@ -36,7 +36,8 @@ public class TileEntityPinkGenerator extends TileEntityBaseGeneratorWithItemFuel
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        return stack != null && PinkFuelHelper.pinkFuelItems
-            .contains(new PinkFuelHelper.ItemMetaPair(stack.getItem(), stack.getItemDamage()));
+        return stack != null && getFuelBurnTime(stack) > 0
+            && PinkFuelHelper.pinkFuelItems
+                .contains(new PinkFuelHelper.ItemMetaPair(stack.getItem(), stack.getItemDamage()));
     }
 }

@@ -19,8 +19,8 @@ public class TileEntityFurnaceGenerator extends TileEntityBaseGeneratorWithItemF
     }
 
     @Override
-    protected int getFuelBurnTime(ItemStack stack) {
-        return (int) (TileEntityFurnace.getItemBurnTime(stack) * furnaceGeneratorFuelUsageRatio);
+    protected double getFuelBurnTime(ItemStack stack) {
+        return TileEntityFurnace.getItemBurnTime(stack) * furnaceGeneratorFuelUsageRatio;
     }
 
     @Override
@@ -30,6 +30,6 @@ public class TileEntityFurnaceGenerator extends TileEntityBaseGeneratorWithItemF
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        return TileEntityFurnace.isItemFuel(stack);
+        return stack != null && getFuelBurnTime(stack) > 0 && TileEntityFurnace.isItemFuel(stack);
     }
 }

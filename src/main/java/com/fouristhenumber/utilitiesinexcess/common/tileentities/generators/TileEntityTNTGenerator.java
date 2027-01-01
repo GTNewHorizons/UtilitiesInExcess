@@ -27,7 +27,7 @@ public class TileEntityTNTGenerator extends TileEntityBaseGeneratorWithItemFuel 
     }
 
     @Override
-    protected int getFuelBurnTime(ItemStack stack) {
+    protected double getFuelBurnTime(ItemStack stack) {
         return 1;
     }
 
@@ -38,7 +38,7 @@ public class TileEntityTNTGenerator extends TileEntityBaseGeneratorWithItemFuel 
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        if (stack == null) return false;
+        if (stack == null || getFuelBurnTime(stack) <= 0) return false;
         Item item = stack.getItem();
         return item == Item.getItemFromBlock(Blocks.tnt) || item == Items.gunpowder;
     }
