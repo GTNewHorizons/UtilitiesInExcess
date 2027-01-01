@@ -84,7 +84,10 @@ public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
     }
 
     private TMultiPart getPart(PartGuiData data) {
-        if (data.partIndex < 0) {
+        EntityPlayer player = data.getPlayer();
+        double maxDistanceSquared = UISettings.DEFAULT_INTERACT_RANGE * UISettings.DEFAULT_INTERACT_RANGE;
+        if (data.partIndex < 0 || !player.worldObj.blockExists(data.getX(), data.getY(), data.getZ())
+            || data.getSquaredDistance(player) > maxDistanceSquared) {
             return null;
         }
         TileEntity te = data.getTileEntity();
