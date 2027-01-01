@@ -93,6 +93,7 @@ public class RecipeUnEnchanting implements IRecipe {
 
     private static ItemStack withEnchantments(ItemStack stack, Map<Integer, Integer> enchantments) {
         ItemStack copy = stack.copy();
+        copy.stackSize = 1;
         if (copy.hasTagCompound()) {
             copy.getTagCompound()
                 .removeTag("ench");
