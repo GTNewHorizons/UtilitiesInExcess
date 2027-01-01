@@ -107,8 +107,7 @@ public class ItemGoldenBag extends Item
             }
         }
 
-        syncManager.addCloseListener(
-            closingPlayer -> saveBagContents(inventoryHandler, usedItem, data, closingPlayer));
+        syncManager.addCloseListener(closingPlayer -> saveBagContents(inventoryHandler, usedItem, data, closingPlayer));
 
         syncManager.registerSlotGroup("golden_bag_items", inventorySize);
 
@@ -169,8 +168,7 @@ public class ItemGoldenBag extends Item
                 'I',
                 index -> new ItemSlot().slot(
                     new ModularSlot(inventoryHandler, index).slotGroup("golden_bag_items")
-                        .changeListener((w, x, y, z) ->
-                            saveBagContents(inventoryHandler, usedItem, data, player))
+                        .changeListener((w, x, y, z) -> saveBagContents(inventoryHandler, usedItem, data, player))
                         // Don't allow placing the bag inside itself
                         .filter(stack -> !(stack.getItem() instanceof ItemGoldenBag))))
             .build();
