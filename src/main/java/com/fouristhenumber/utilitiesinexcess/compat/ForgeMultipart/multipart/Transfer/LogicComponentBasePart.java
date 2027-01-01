@@ -2,20 +2,20 @@ package com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart.Tr
 
 import static com.fouristhenumber.utilitiesinexcess.utils.InventoryUtils.dropStack;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MovingObjectPosition;
-import net.minecraft.world.World;
 
 import com.cleanroommc.modularui.api.IGuiHolder;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.ModularScreen;
 import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
-import com.fouristhenumber.utilitiesinexcess.common.blocks.transfer.BlockNodeBase;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.TileEntityNetworkComponentBase;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.transfer.TileEntityTransferNodeBase;
 import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.LegacyPartMigration;
@@ -74,6 +74,16 @@ public abstract class LogicComponentBasePart extends NetworkComponentBasePart im
     }
 
     @Override
+    public Iterable<ItemStack> getDrops() {
+        List<ItemStack> drops = new ArrayList<>();
+        for (ItemStack stack : super.getDrops()) {
+            drops.add(stack);
+        }
+        drops.addAll(getLogic().getContentsDrops());
+        return drops;
+    }
+
+    @Override
     @SideOnly(Side.CLIENT)
     public ModularScreen createScreen(PartGuiData data, ModularPanel mainPanel) {
         return getLogic().createScreen(data, mainPanel);
@@ -85,15 +95,12 @@ public abstract class LogicComponentBasePart extends NetworkComponentBasePart im
         getLogic().onRemoved();
 
         if (!player.capabilities.isCreativeMode) {
-            logic.dropContents(world(), x(), y(), z());
-            this.dropSelf(world(), x(), y(), z());
+            for (ItemStack stack : getDrops()) {
+                dropStack(world(), x(), y(), z(), stack);
+            }
         }
         this.tile()
             .remPart(this);
-    }
-
-    private void dropSelf(World world, int x, int y, int z) {
-        dropStack(world, x, y, z, new ItemStack(Item.getItemFromBlock(getBlock()), 1, BlockNodeBase.getType(meta)));
     }
 
     @Override

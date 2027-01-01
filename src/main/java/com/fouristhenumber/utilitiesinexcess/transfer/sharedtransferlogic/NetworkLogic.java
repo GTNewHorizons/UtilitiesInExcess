@@ -1,8 +1,10 @@
 package com.fouristhenumber.utilitiesinexcess.transfer.sharedtransferlogic;
 
+import java.util.Collections;
 import java.util.List;
 
 import net.minecraft.inventory.IInventory;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.IBlockAccess;
@@ -50,6 +52,10 @@ public abstract class NetworkLogic {
     // Doesn't need to be abstract because some transfer TE's don't have contents, but we do want it here
     // because then it's easier to access from parts.
     public void dropContents(World world, int x, int y, int z) {}
+
+    public List<ItemStack> getContentsDrops() {
+        return Collections.emptyList();
+    }
 
     // When a part is converted the break block call is made. We need to clear the inventory before that happens.
     public void invalidateInventory() {}
