@@ -17,6 +17,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
+import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -96,8 +97,11 @@ public class BlockCursedEarth extends Block {
 
             Block block = world.getBlock(i, j, k);
 
-            if ((block == Blocks.grass || block == Blocks.dirt) && world.getBlockLightOpacity(i, j + 1, k) <= 2) {
-                world.setBlock(i, j, k, this);
+            if ((block == Blocks.grass || block == Blocks.dirt)) {
+                if ((!blessed && world.getBlockLightOpacity(i, j + 1, k) <= 2)
+                    || blessed && world.getBlockLightOpacity(i, j + 1, k) >= 8) {
+                    world.setBlock(i, j, k, this);
+                }
             } else if (CursedEarthConfig.INSTANCE.volatileReaction) {
                 if ((blessed && block == ModBlocks.CURSED_EARTH.get())
                     || (!blessed && block == ModBlocks.BLESSED_EARTH.get())) {
@@ -177,9 +181,10 @@ public class BlockCursedEarth extends Block {
     }
 
     public boolean shouldBurn(World world, int x, int y, int z) {
-        boolean lit = world.getBlockLightValue(x, y + 1, z) >= 8;
-        if (blessed) return !lit;
-        return lit;
+        if (world.provider.hasNoSky || !world.canBlockSeeTheSky(x, y + 1, z)) return false;
+        boolean lit = world.getSavedLightValue(EnumSkyBlock.Sky, x, y + 1, z) - world.skylightSubtracted >= 8;
+        // Burns if blessed and in moonlight or cursed and in sunlight
+        return blessed ^ lit;
     }
 
     @SideOnly(Side.CLIENT)
