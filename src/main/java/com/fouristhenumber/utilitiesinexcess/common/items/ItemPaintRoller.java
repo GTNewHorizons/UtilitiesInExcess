@@ -233,6 +233,10 @@ public class ItemPaintRoller extends Item
     @Override
     public ModularPanel buildUI(PlayerInventoryGuiData data, PanelSyncManager syncManager, UISettings settings) {
         ItemStack stack = data.getUsedItemStack();
+        EntityPlayer player = data.getPlayer();
+        settings.canInteractWith(
+            currentPlayer -> currentPlayer == player && stack != null && stack.getItem() == this
+                && ItemStack.areItemStacksEqual(data.getUsedItemStack(), stack));
 
         return new PaintRollerColorPickerDialog(
             (newColor, paintStripper) -> PacketHandler.INSTANCE

@@ -6,6 +6,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.xonich.mc.nohotbarneeded.api.ActivatableFromInventoryServerSide;
@@ -74,14 +75,23 @@ public class ItemGoldenBag extends Item
         final ModularPanel panel = ModularPanel.defaultPanel("golden_bag", 176, panelHeight);
         final ItemStack usedItem = data.getUsedItemStack();
         final EntityPlayer player = data.getPlayer();
+        settings.canInteractWith(
+            currentPlayer -> currentPlayer == player && usedItem != null && usedItem.getItem() == this
+                && ItemStack.areItemStacksEqual(data.getUsedItemStack(), usedItem));
 
         int inventorySize = 54;
         ItemStackHandler inventoryHandler = new ItemStackHandler(inventorySize) {
 
             @Override
             protected void onContentsChanged(int slot) {
-                ItemStack usedItem = data.getUsedItemStack();
-                if (usedItem != null) usedItem.setTagCompound(this.serializeNBT());
+                ItemStack currentItem = data.getUsedItemStack();
+                if (usedItem != null && ItemStack.areItemStacksEqual(currentItem, usedItem)) {
+                    NBTTagCompound bagData = this.serializeNBT();
+                    currentItem.setTagCompound(bagData);
+                    if (currentItem != usedItem) {
+                        usedItem.setTagCompound((NBTTagCompound) bagData.copy());
+                    }
+                }
             }
         };
 
