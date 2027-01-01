@@ -14,6 +14,7 @@ import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagInt;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.RecipeSorter;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.ModItems;
@@ -32,6 +33,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public class RecipeLoader {
 
     public static void run() {
+        registerRecipeClasses();
         loadCompressedBlockRecipes();
         loadInversionRecipes();
         loadBedrockiumRecipes();
@@ -635,6 +637,39 @@ public class RecipeLoader {
             'w',
             new ItemStack(Blocks.wool, 1, OreDictionary.WILDCARD_VALUE));
 
+    }
+
+    private static void registerRecipeClasses() {
+        RecipeSorter.register(
+            "utilitiesinexcess:inverted_ingot",
+            RecipeInvertedIngot.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:stable_tool",
+            RecipeStableTool.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:glove",
+            RecipeGlove.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:peaceful",
+            PeacefulRecipe.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:nbt_preserving",
+            NBTPreservingRecipe.class,
+            RecipeSorter.Category.SHAPELESS,
+            "after:forge:shapelessore");
+        RecipeSorter.register(
+            "utilitiesinexcess:paint_roller",
+            RecipePaintRollerToPaint.class,
+            RecipeSorter.Category.SHAPED,
+            "after:forge:shapelessore");
     }
 
     private static void loadGeneratorRecipes() {
@@ -1409,8 +1444,10 @@ public class RecipeLoader {
             ModItems.INVERTED_NUGGET);
 
         // Sating Axe
-        if (RecipeConfig.enableSatingAxeRecipe) addShapedRecipe(
+        if (RecipeConfig.enableSatingAxeRecipe) addStableToolRecipe(
             ModItems.SATING_AXE,
+            Enchantment.efficiency,
+            10,
             "ii",
             "is",
             " s",
@@ -1420,8 +1457,10 @@ public class RecipeLoader {
             Blocks.obsidian);
 
         // Erasure Pickaxe
-        if (RecipeConfig.enableErasurePickaxeRecipe) addShapedRecipe(
+        if (RecipeConfig.enableErasurePickaxeRecipe) addStableToolRecipe(
             ModItems.ERASURE_PICKAXE,
+            Enchantment.efficiency,
+            10,
             "iii",
             " s ",
             " s ",
@@ -1442,8 +1481,10 @@ public class RecipeLoader {
             Blocks.obsidian);
 
         // Anti-Gravity Shovel
-        if (RecipeConfig.enableAntiGravityShovelRecipe) addShapedRecipe(
+        if (RecipeConfig.enableAntiGravityShovelRecipe) addStableToolRecipe(
             ModItems.ANTI_GRAVITY_SHOVEL,
+            Enchantment.efficiency,
+            10,
             "i",
             "s",
             "s",
@@ -2231,5 +2272,11 @@ public class RecipeLoader {
         }
         in.theStack.stackTagCompound.setTag(key, tag);
         return in;
+    }
+
+    private static boolean addStableToolRecipe(ModItems tool, Enchantment enchantment, int level, Object... params) {
+        ItemStack stableOutput = tool.newItemStack();
+        if (enchantment != null) stableOutput.addEnchantment(enchantment, level);
+        return DisableableItemStack.addStableToolRecipe(tool, stableOutput, params);
     }
 }

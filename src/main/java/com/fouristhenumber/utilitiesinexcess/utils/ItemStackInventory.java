@@ -11,6 +11,8 @@ import net.minecraft.nbt.NBTTagList;
 
 public class ItemStackInventory implements IInventory {
 
+    public static final int MAX_STORED_ENTRIES = 9;
+
     private final int size;
     private final ItemStack[] filters;
     private final int stackLimit;
@@ -24,18 +26,22 @@ public class ItemStackInventory implements IInventory {
             stack.setTagCompound(nbt);
         }
 
-        this.size = nbt.hasKey("size") ? nbt.getInteger("size") : size;
+        int storedSize = nbt.hasKey("size") ? nbt.getInteger("size") : size;
+        this.size = Math.clamp(storedSize, 0, Math.max(0, size));
         this.filters = new ItemStack[this.size];
 
         NBTTagList list = nbt.getTagList("Items", 10);
 
-        for (int i = 0; i < list.tagCount(); i++) {
+        for (int i = 0; i < Math.min(list.tagCount(), this.size); i++) {
             NBTTagCompound itemTag = list.getCompoundTagAt(i);
 
             int slot = itemTag.getByte("Slot") & 255;
 
             if (slot >= 0 && slot < this.size) {
                 filters[slot] = ItemStack.loadItemStackFromNBT(itemTag);
+                if (filters[slot] != null && filters[slot].stackSize > stackLimit) {
+                    filters[slot].stackSize = stackLimit;
+                }
             }
         }
     }
@@ -67,7 +73,7 @@ public class ItemStackInventory implements IInventory {
     }
 
     public static List<ItemStack> getInventoryContentsFromStack(ItemStack itemInventory) {
-        if (itemInventory == null || !itemInventory.hasTagCompound()) {
+        if (itemInventory == null || itemInventory.getItem() == null || !itemInventory.hasTagCompound()) {
             return null;
         }
 
@@ -77,14 +83,14 @@ public class ItemStackInventory implements IInventory {
             return null;
         }
 
-        int size = compound.getInteger("size");
-        List<ItemStack> contents = new ArrayList<ItemStack>(size);
-
         NBTTagList itemList = compound.getTagList("Items", 10); // 10 = NBTTagCompound
+        int count = Math.min(itemList.tagCount(), MAX_STORED_ENTRIES);
+        List<ItemStack> contents = new ArrayList<>(count);
 
-        for (int i = 0; i < itemList.tagCount(); i++) {
+        for (int i = 0; i < count; i++) {
             NBTTagCompound itemCompound = itemList.getCompoundTagAt(i);
-            contents.add(ItemStack.loadItemStackFromNBT(itemCompound));
+            ItemStack stack = ItemStack.loadItemStackFromNBT(itemCompound);
+            if (stack != null && stack.getItem() != null) contents.add(stack);
         }
 
         return contents;
@@ -112,6 +118,10 @@ public class ItemStackInventory implements IInventory {
 
     @Override
     public void setInventorySlotContents(int index, ItemStack stack) {
+        if (stack != null) {
+            stack = stack.copy();
+            stack.stackSize = Math.min(stack.stackSize, stackLimit);
+        }
         filters[index] = stack;
         markDirty();
     }
@@ -153,7 +163,7 @@ public class ItemStackInventory implements IInventory {
 
     @Override
     public boolean isItemValidForSlot(int index, ItemStack stack) {
-        return true;
+        return index >= 0 && index < filters.length && (stack == null || filters[index] == null);
     }
 
     public static ItemStack decrStackSizeInItemStackArray(int index, int count, ItemStack[] arr, IInventory inv) {

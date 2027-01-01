@@ -19,7 +19,8 @@ public abstract class UiEMultipart extends TMultiPart implements JIconHitEffects
 
     @Override
     public Iterable<ItemStack> getDrops() {
-        return Collections.singletonList(UiEMultipartMaterialItem.createStack(this));
+        ItemStack stack = UiEMultipartMaterialItem.createStack(this);
+        return stack == null ? Collections.emptyList() : Collections.singletonList(stack);
     }
 
     @Override

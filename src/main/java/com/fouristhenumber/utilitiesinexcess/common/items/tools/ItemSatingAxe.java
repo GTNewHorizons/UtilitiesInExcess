@@ -70,6 +70,7 @@ public class ItemSatingAxe extends ItemAxe implements ITranslucentItem {
     @Override
     public boolean onLeftClickEntity(ItemStack stack, EntityPlayer attacker, Entity e) {
         if (!(e instanceof EntityLivingBase target)) return false;
+        if (!target.isEntityAlive()) return true;
         if (target instanceof EntityZombie z && z.isVillager()) {
             attacker.addExhaustion(3 * 4);
             spawnParticles(target);

@@ -53,6 +53,7 @@ import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.BlockVoidQ
 import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.VoidQuarryUpgradeManager;
 import com.fouristhenumber.utilitiesinexcess.common.events.ItemDropCaptureEvents;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.utils.LoadableTE;
+import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.VoidQuarryConfig;
 import com.fouristhenumber.utilitiesinexcess.network.PacketHandler;
 import com.fouristhenumber.utilitiesinexcess.network.client.GammaRayParticlePacket;
@@ -69,6 +70,9 @@ import com.gtnewhorizon.gtnhlib.util.ItemUtil;
 import cofh.api.energy.EnergyStorage;
 import cofh.api.energy.IEnergyReceiver;
 import cpw.mods.fml.common.network.NetworkRegistry;
+import gregtech.api.util.OptionalBoolean;
+import gregtech.common.ores.OreManager;
+import gregtech.common.ores.UnificationOreAdapter;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
 
@@ -76,7 +80,13 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
 
     public static final double BASE_STEPS_PER_TICK = VoidQuarryConfig.INSTANCE.voidQuarryBaseSpeed;
     // Emptied every 2 ticks + some margin for more/less than one item per block
-    public static final int ITEM_BUFFER_CAPACITY = Math.max(5, (int) Math.ceil(BASE_STEPS_PER_TICK * 5));
+    // Buffer 12 seconds of mining at the current speed
+    private static final int ITEM_BUFFER_TICKS = 240;
+    private static final int MIN_ITEM_BUFFER = 64;
+    private static final int MAX_ITEM_BUFFER = 32_000;
+    private static final int ITEM_BUFFER_SLOTS = 12;
+
+    private int itemBufferCapacity = MIN_ITEM_BUFFER;
 
     // Headroom kept above each fluid tank's soft cap so a single block we already broke can always be stored without
     // loss. One vanilla fluid block is 1000 mB and fortune does not apply to fluids, so one block of overshoot fits.
@@ -112,7 +122,7 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
         .limit(VoidQuarryConfig.INSTANCE.voidQuarryFluidTankAmount)
         .collect(Collectors.toList());
     protected final Object2IntMap<@NotNull ItemStack> itemStorage = new Object2IntOpenCustomHashMap<>(
-        ITEM_BUFFER_CAPACITY,
+        ITEM_BUFFER_SLOTS,
         UIEUtils.ItemStackHashStrategy.instance);
 
     public TileEntityVoidQuarry() {
@@ -810,6 +820,18 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                 }
             }
 
+            // GregTech-family ores opt out of vanilla silk harvesting. OreManager resolves drops from the
+            // live world at these coordinates, so collect them before tryRemoveCurrentBlock replaces the ore.
+            @Nullable
+            ArrayList<ItemStack> gtSilkDrops = null;
+            if (fluid == null && upgradeManager.has(VoidQuarryUpgradeManager.VoidQuarryUpgrade.SILK_TOUCH)
+                && Mods.GregTech.isLoaded()
+                && OreManager.isOre(block, meta) != OptionalBoolean.NONE
+                && !UnificationOreAdapter.INSTANCE.supports(block, meta)) {
+                gtSilkDrops = new ArrayList<>(
+                    OreManager.mineBlock(worldObj.rand, worldObj, dx, dy, dz, true, 0, true, false));
+            }
+
             ItemDropCaptureEvents.startCapturingDrops(this.worldObj.provider.dimensionId, 16, dx, dy, dz);
             // .drain() usually removes the block, but it might also contain other behaviour that leads to item drops
             if (fluid != null && block instanceof IFluidBlock fluidBlock) {
@@ -834,10 +856,10 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
             // Still running, couldn't harvest as fluid so treat as solid
             EntityPlayer fakePlayer = FakePlayerFactory.getMinecraft((WorldServer) worldObj);
             @Nullable
-            ArrayList<ItemStack> drops = null;
+            ArrayList<ItemStack> drops = gtSilkDrops;
             // Try to silk touch if we have the upgrade
             if (upgradeManager.has(VoidQuarryUpgradeManager.VoidQuarryUpgrade.SILK_TOUCH)) {
-                if (block.canSilkHarvest(worldObj, fakePlayer, dx, dy, dz, meta)) {
+                if (drops == null && block.canSilkHarvest(worldObj, fakePlayer, dx, dy, dz, meta)) {
                     Item item = Item.getItemFromBlock(block);
                     if (item != null) {
                         // Set item damage from meta if the BlockItem has subtypes
@@ -866,9 +888,9 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
 
             // Block probably just has no drops
             return new BlockBreakAndStoreResult(true, true);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
             UtilitiesInExcess.LOG
-                .error("EQ Failed while trying to harvest block {} at {} {} {}.", block.toString(), dx, dy, dz);
+                .error("EQ Failed while trying to harvest block {} at {} {} {}.", block.toString(), dx, dy, dz, e);
             return new BlockBreakAndStoreResult(true, false);
         } finally {
             ItemDropCaptureEvents.stopCapturingFinal();
@@ -942,7 +964,17 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
      * @return True if the item buffer is still below its soft cap and can take another block's drops
      */
     private boolean hasItemHeadroom() {
-        return storedItems < ITEM_BUFFER_CAPACITY;
+        return storedItems < itemBufferCapacity;
+    }
+
+    /**
+     * Recalc & update the item buffer capacity, based upon the mining speed (call when that changes).
+     */
+    private void updateItemBufferCapacity() {
+        double stepsPerTick = BASE_STEPS_PER_TICK
+            * upgradeManager.getValue(VoidQuarryUpgradeManager.TieredVoidQuarryUpgrade.SPEED, 1.0);
+        int capacity = (int) Math.ceil(stepsPerTick * ITEM_BUFFER_TICKS);
+        itemBufferCapacity = Math.min(MAX_ITEM_BUFFER, Math.max(MIN_ITEM_BUFFER, capacity));
     }
 
     /**
@@ -958,6 +990,9 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     }
 
     private void storeItemToStorage(ItemStack item) {
+        if (item == null || item.getItem() == null || item.stackSize <= 0) {
+            return;
+        }
         int stackSize = item.stackSize;
         // Use an arbitrary size for all items of this type (type, meta, nbt),
         // since we store the amount as the value
@@ -1180,6 +1215,8 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                 }
             }
         }
+
+        updateItemBufferCapacity();
 
         // Unload all the temporarily loaded chunks
         for (ChunkCoordIntPair loadedChunk : loadedAdjacentChunks) {

@@ -35,6 +35,15 @@ public class DisableableItemStack {
         return true;
     }
 
+    public static boolean addStableToolRecipe(Object outputObject, ItemStack stableOutput, Object... params) {
+        if (!isEnabled(outputObject) || stableOutput == null || stableOutput.getItem() == null) return false;
+        ItemStack output = getItem(outputObject);
+        if (output == null) return false;
+        for (Object o : params) if (!isEnabled(o)) return false;
+        GameRegistry.addRecipe(new RecipeStableTool(output, stableOutput, parseParams(params)));
+        return true;
+    }
+
     public static boolean addShapelessRecipe(Object outputObject, Object... params) {
         if (!isEnabled(outputObject)) return false;
         ItemStack output = getItem(outputObject);
