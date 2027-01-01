@@ -629,8 +629,9 @@ public class ItemInversionSigilActive extends Item {
     public ItemStack getContainerItem(ItemStack itemStack) {
         if (InversionConfig.INSTANCE.awakenedInversionDurability == 0) return itemStack;
 
-        NBTTagCompound tag = (NBTTagCompound) itemStack.getTagCompound()
-            .copy();
+        NBTTagCompound old = itemStack.getTagCompound();
+        if (old == null) return null;
+        NBTTagCompound tag = (NBTTagCompound) old.copy();
         int uses = tag.getInteger(DURABILITY_NBT_KEY);
         if (uses <= 1) return new ItemStack(ModItems.INVERSION_SIGIL_INACTIVE.get(), 1);
 
