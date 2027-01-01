@@ -90,7 +90,9 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
             currentRFPerTick = 0;
             if (consumeFuel()) {
                 int fuelBurnTicks = Math.max(1, currentFuelBurnTime);
-                currentFuelEnergyRemaining = (long) fuelBurnTicks * currentRFPerTick;
+                if (currentFuelEnergyRemaining <= 0) {
+                    currentFuelEnergyRemaining = (long) fuelBurnTicks * currentRFPerTick;
+                }
                 burnTime = (int) (((long) fuelBurnTicks + multiplier - 1) / multiplier);
                 dirty = true;
             }
