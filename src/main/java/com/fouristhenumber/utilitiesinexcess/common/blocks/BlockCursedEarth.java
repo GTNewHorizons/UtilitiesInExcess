@@ -11,9 +11,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EnumCreatureType;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
@@ -54,12 +52,6 @@ public class BlockCursedEarth extends Block {
         this.setHardness(0.5F);
         this.setResistance(100.0F);
         this.setTickRandomly(true);
-    }
-
-    @Override
-    public boolean canSilkHarvest(World world, EntityPlayer player, int x, int y, int z, int metadata) {
-        ItemStack tool = player.getCurrentEquippedItem();
-        return tool != null && tool.getItem() instanceof ItemSpade;
     }
 
     @Override
