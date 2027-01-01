@@ -26,7 +26,7 @@ public abstract class TileEntityBaseGeneratorWithItemFuel extends TileEntityBase
     protected abstract int getRFPerTick(ItemStack stack);
 
     /** Override to define burn time for a given fuel stack. */
-    protected abstract int getFuelBurnTime(ItemStack stack);
+    protected abstract double getFuelBurnTime(ItemStack stack);
 
     @Override
     protected String getGUIName() {
@@ -96,19 +96,37 @@ public abstract class TileEntityBaseGeneratorWithItemFuel extends TileEntityBase
 
     @Override
     protected boolean consumeFuel() {
-        if (fuelStack != null && fuelStack.getItem() != null
-            && energyStorage.getEnergyStored() < energyStorage.getMaxEnergyStored()
-            && isItemValidForSlot(0, fuelStack)) {
-            currentFuelBurnTime = getFuelBurnTime(fuelStack);
-            currentRFPerTick = getRFPerTick(fuelStack);
-            fuelStack.stackSize--;
-            if (fuelStack.stackSize <= 0) {
-                fuelStack = fuelStack.getItem()
-                    .getContainerItem(fuelStack);
-            }
-            return true;
+        if (fuelStack == null || fuelStack.stackSize <= 0 || fuelStack.getItem() == null) {
+            return false;
         }
-        return false;
+        double fuelBurnTime = getFuelBurnTime(fuelStack);
+        if (fuelBurnTime <= 0 || energyStorage.getEnergyStored() >= energyStorage.getMaxEnergyStored()
+            || !isItemValidForSlot(0, fuelStack)) {
+            return false;
+        }
+
+        currentRFPerTick = getRFPerTick(fuelStack);
+
+        int fuelCount = 1;
+        if (fuelStack.getItem()
+            .getContainerItem(fuelStack) == null) {
+            int tierBurnLimit = Math.max(1, multiplier);
+            double energyPerFuel = fuelBurnTime * currentRFPerTick;
+            long bufferSpace = energyStorage.getMaxEnergyStored() - energyStorage.getEnergyStored();
+            int bufferFuelLimit = energyPerFuel > 0 ? (int) Math.max(1, bufferSpace / energyPerFuel) : 1;
+            int tierFuelLimit = Math.max(1, (int) (tierBurnLimit / fuelBurnTime));
+            int fuelLimit = Math.min(tierFuelLimit, bufferFuelLimit);
+            fuelCount = Math.max(1, Math.min(fuelLimit, fuelStack.stackSize));
+        }
+
+        currentFuelBurnTime = Math.max(1, (int) Math.ceil(fuelBurnTime * fuelCount));
+        currentFuelEnergyRemaining = Math.round(fuelBurnTime * fuelCount * currentRFPerTick);
+        fuelStack.stackSize -= fuelCount;
+        if (fuelStack.stackSize <= 0) {
+            fuelStack = fuelStack.getItem()
+                .getContainerItem(fuelStack);
+        }
+        return true;
     }
 
     @Override

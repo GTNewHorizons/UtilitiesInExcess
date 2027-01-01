@@ -3,9 +3,6 @@ package com.fouristhenumber.utilitiesinexcess.mixins.early.minecraft;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
-import net.minecraft.entity.monster.IMob;
-import net.minecraft.potion.Potion;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.tileentity.MobSpawnerBaseLogic;
 import net.minecraft.world.World;
 
@@ -40,7 +37,7 @@ public abstract class MixinMobSpawnerBaseLogic_CursedEarthSpawner {
     public int spawnDelay;
 
     @Unique
-    private boolean uie$isCursedEarth;
+    private BlockCursedEarth uie$cursedEarth;
 
     // If the block below is cursed earth, run the
     // spawner instead of depending on player location.
@@ -48,8 +45,8 @@ public abstract class MixinMobSpawnerBaseLogic_CursedEarthSpawner {
     private boolean uie$onIsActivated(boolean original) {
         Block blockBelow = this.getSpawnerWorld()
             .getBlock(this.getSpawnerX(), this.getSpawnerY() - 1, this.getSpawnerZ());
-        uie$isCursedEarth = blockBelow instanceof BlockCursedEarth;
-        return uie$isCursedEarth || original;
+        uie$cursedEarth = blockBelow instanceof BlockCursedEarth earth ? earth : null;
+        return uie$cursedEarth != null || original;
     }
 
     // Dividing the spawn time by 4 if
@@ -62,29 +59,21 @@ public abstract class MixinMobSpawnerBaseLogic_CursedEarthSpawner {
             opcode = Opcodes.PUTFIELD,
             shift = At.Shift.AFTER))
     private void uie$ChangeTime(CallbackInfo ci) {
-        if (uie$isCursedEarth) {
+        if (uie$cursedEarth != null) {
             this.spawnDelay = this.spawnDelay / 4;
         }
     }
 
-    // If the block is cursed earth, make the
-    // creatures persistent and add potion effects.
+    // If the block is cursed earth, make the creatures persistent and apply its effects.
     @ModifyArg(
         method = "func_98265_a",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/World;spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z"))
     private Entity uie$onEntitySpawned(Entity original) {
-        if (!uie$isCursedEarth) return original;
+        if (uie$cursedEarth == null) return original;
         if (original instanceof EntityLiving living) {
-            // Make persistent
-            living.func_110163_bv();
-            if (living instanceof IMob) {
-                living.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 72000, 0));
-                living.addPotionEffect(new PotionEffect(Potion.damageBoost.id, 72000, 0));
-            } else {
-                living.addPotionEffect(new PotionEffect(Potion.regeneration.id, 72000, 0));
-            }
+            uie$cursedEarth.onMobSpawned(living);
         }
         return original;
     }

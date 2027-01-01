@@ -23,7 +23,20 @@ import cpw.mods.fml.common.event.FMLServerStoppingEvent;
     version = Tags.VERSION,
     name = "UtilitiesInExcess",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib@[0.11.23,);after:ForgeMicroblock;after:Waila;after:NotEnoughItems@[2.8.108-GTNH,);after:angelica@[2.1.53,);after:nohotbarneeded@[0.0.6,);")
+    dependencies = "required-after:gtnhlib@[0.11.56,);" + "required-after:modularui2@[2.3.79-1.7.10,);"
+        + "required-after:unimixins@[0.1.23,);"
+        + "required-after:CoFHAPI|energy;"
+        + "after:ForgeMicroblock@[1.7.18,);"
+        + "after:Waila@[1.9.5,);"
+        + "after:Baubles@[2.0.2,);"
+        + "after:NotEnoughItems@[2.8.108-GTNH,);"
+        + "after:angelica@[2.1.53,);"
+        + "after:nohotbarneeded@[0.0.6,);"
+        + "after:postea@[1.3.1,);"
+        + "after:findit@[1.3.0,);"
+        + "after:backhand@[1.5.0,);"
+        + "after:endlessids@[1.6.0,);"
+        + "after:gregtech_nh@[5.09.52.258,);")
 public class UtilitiesInExcess {
 
     public static final String MODID = "utilitiesinexcess";
