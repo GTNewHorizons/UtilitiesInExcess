@@ -2,6 +2,7 @@ package com.fouristhenumber.utilitiesinexcess.common.recipe;
 
 import java.util.Random;
 
+import net.minecraft.init.Items;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
@@ -30,7 +31,7 @@ public class RecipeUnsigil implements IRecipe {
     @Override
     public ItemStack getCraftingResult(InventoryCrafting inv) {
         Random rand = new Random(resultSeed);
-        return new ItemStack(net.minecraft.init.Items.iron_ingot, 1 + rand.nextInt(63));
+        return new ItemStack(Items.iron_ingot, 1 + rand.nextInt(63));
     }
 
     @Override
@@ -40,6 +41,6 @@ public class RecipeUnsigil implements IRecipe {
 
     @Override
     public ItemStack getRecipeOutput() {
-        return new ItemStack(net.minecraft.init.Items.iron_ingot);
+        return new ItemStack(Items.iron_ingot);
     }
 }

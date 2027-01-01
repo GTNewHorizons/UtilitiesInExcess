@@ -1566,10 +1566,10 @@ public class RecipeLoader {
                     ModItems.GLOVE.newItemStack()));
         }
 
-        if (ModItems.INVERSION_SIGIL_INACTIVE.isEnabled()) {
+        if (ModItems.INVERSION_SIGIL_INACTIVE.isEnabled() && RecipeConfig.enableUnsigilRecipe) {
             GameRegistry.addRecipe(new RecipeUnsigil());
         }
-        if (ModItems.INVERSION_SIGIL_ACTIVE.isEnabled()) {
+        if (ModItems.INVERSION_SIGIL_ACTIVE.isEnabled() && RecipeConfig.enableUnEnchantingRecipe) {
             GameRegistry.addRecipe(new RecipeUnEnchanting());
         }
     }
