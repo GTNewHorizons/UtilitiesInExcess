@@ -24,7 +24,7 @@ public class TileEntityEnderGenerator extends TileEntityBaseGeneratorWithItemFue
     }
 
     @Override
-    protected int getFuelBurnTime(ItemStack stack) {
+    protected double getFuelBurnTime(ItemStack stack) {
         if (stack == null) return 0;
         Item item = stack.getItem();
         if (item == Items.ender_pearl) return enderGeneratorEnderPearlBurnTime;
@@ -42,7 +42,7 @@ public class TileEntityEnderGenerator extends TileEntityBaseGeneratorWithItemFue
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        if (stack == null) return false;
+        if (stack == null || getFuelBurnTime(stack) <= 0) return false;
         Item item = stack.getItem();
         return item == Items.ender_eye || item == Items.ender_pearl
             || (ModItems.ENDER_LOTUS_SEED.isEnabled() && item == ModItems.ENDER_LOTUS_SEED.get());
