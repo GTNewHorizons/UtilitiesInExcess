@@ -22,7 +22,7 @@ public class TileEntityFoodGenerator extends TileEntityBaseGeneratorWithItemFuel
     }
 
     @Override
-    protected int getFuelBurnTime(ItemStack stack) {
+    protected double getFuelBurnTime(ItemStack stack) {
         if (stack == null) return 0;
         if (!(stack.getItem() instanceof ItemFood foodItem)) return 0;
         // Obfuscated method is getSaturation
@@ -36,7 +36,7 @@ public class TileEntityFoodGenerator extends TileEntityBaseGeneratorWithItemFuel
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        if (stack == null) return false;
+        if (stack == null || getFuelBurnTime(stack) <= 0) return false;
         return stack.getItem() instanceof ItemFood;
     }
 }

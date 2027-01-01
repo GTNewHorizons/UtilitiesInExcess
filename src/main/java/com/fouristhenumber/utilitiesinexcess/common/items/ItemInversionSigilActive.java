@@ -616,6 +616,11 @@ public class ItemInversionSigilActive extends Item {
     }
 
     @Override
+    public boolean hasContainerItem(ItemStack stack) {
+        return true;
+    }
+
+    @Override
     public boolean doesContainerItemLeaveCraftingGrid(ItemStack par1ItemStack) {
         return false;
     }
@@ -624,15 +629,16 @@ public class ItemInversionSigilActive extends Item {
     public ItemStack getContainerItem(ItemStack itemStack) {
         if (InversionConfig.INSTANCE.awakenedInversionDurability == 0) return itemStack;
 
-        NBTTagCompound tag = itemStack.getTagCompound();
-        if (tag == null) return null;
-
+        NBTTagCompound old = itemStack.getTagCompound();
+        if (old == null) return null;
+        NBTTagCompound tag = (NBTTagCompound) old.copy();
         int uses = tag.getInteger(DURABILITY_NBT_KEY);
-        if (uses == 1) return new ItemStack(ModItems.INVERSION_SIGIL_INACTIVE.get(), 1);
+        if (uses <= 1) return new ItemStack(ModItems.INVERSION_SIGIL_INACTIVE.get(), 1);
 
+        ItemStack remainingSigil = itemStack.copy();
         tag.setInteger(DURABILITY_NBT_KEY, uses - 1);
-
-        return itemStack;
+        remainingSigil.setTagCompound(tag);
+        return remainingSigil;
     }
 
     @Override
