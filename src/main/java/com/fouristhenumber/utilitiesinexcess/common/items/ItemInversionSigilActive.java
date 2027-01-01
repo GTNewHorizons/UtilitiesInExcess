@@ -309,7 +309,8 @@ public class ItemInversionSigilActive extends Item {
         source.siegeTimer = 0;
         World siegeWorld = DimensionManager.getWorld(1);
         if (siegeWorld != null) for (Entity curentity : new ArrayList<>(siegeWorld.loadedEntityList)) {
-            if (curentity instanceof EntityMob && curentity.getEntityData().getBoolean(SIEGE_MOB_TAG)) {
+            if (curentity instanceof EntityMob && curentity.getEntityData()
+                .getBoolean(SIEGE_MOB_TAG)) {
                 curentity.setDead();
             }
         }
@@ -502,7 +503,8 @@ public class ItemInversionSigilActive extends Item {
                 }
 
                 if (mobY != 0) {
-                    mob.getEntityData().setBoolean(SIEGE_MOB_TAG, true);
+                    mob.getEntityData()
+                        .setBoolean(SIEGE_MOB_TAG, true);
                     world.spawnEntityInWorld(mob);
                 }
             }
