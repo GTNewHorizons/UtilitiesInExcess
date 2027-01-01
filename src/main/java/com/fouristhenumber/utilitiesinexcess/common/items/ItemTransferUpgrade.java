@@ -194,9 +194,7 @@ public class ItemTransferUpgrade extends Item
 
     @Override
     public ModularPanel buildUI(PlayerInventoryGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        if (TransferUpgrade.getUpgrade(
-            data.getPlayer()
-                .getHeldItem())
+        if (TransferUpgrade.getUpgrade(data.getUsedItemStack())
             == TransferUpgrade.FILTER) {
             return buildFilterUI(data, syncManager, settings);
         }
