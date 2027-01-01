@@ -46,6 +46,7 @@ public class RecipeUnEnchanting implements IRecipe {
         ItemStack middle = inv.getStackInRowAndColumn(sigilCol, 1);
         ItemStack bottom = inv.getStackInRowAndColumn(sigilCol, 2);
         if (top == null || middle == null || bottom == null) return null;
+        if (top.getItem().hasContainerItem(top)) return null;
 
         if (middle.getItem() != ModItems.INVERSION_SIGIL_ACTIVE.get()) return null;
         if (InversionConfig.INSTANCE.awakenedInversionDurability > 0) {
