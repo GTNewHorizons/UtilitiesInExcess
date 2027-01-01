@@ -19,8 +19,8 @@ public class TileEntityLowTemperatureFurnaceGenerator extends TileEntityBaseGene
     }
 
     @Override
-    protected int getFuelBurnTime(ItemStack stack) {
-        return (int) (TileEntityFurnace.getItemBurnTime(stack) * lowTemperatureFurnaceGeneratorFuelUsageRatio);
+    protected double getFuelBurnTime(ItemStack stack) {
+        return TileEntityFurnace.getItemBurnTime(stack) * lowTemperatureFurnaceGeneratorFuelUsageRatio;
     }
 
     @Override
@@ -30,6 +30,6 @@ public class TileEntityLowTemperatureFurnaceGenerator extends TileEntityBaseGene
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        return TileEntityFurnace.isItemFuel(stack);
+        return stack != null && getFuelBurnTime(stack) > 0 && TileEntityFurnace.isItemFuel(stack);
     }
 }

@@ -70,6 +70,14 @@ public class RecipeConfig {
 
     @Config.RequiresMcRestart
     @Config.DefaultBoolean(true)
+    public static boolean enableUnsigilRecipe;
+
+    @Config.RequiresMcRestart
+    @Config.DefaultBoolean(true)
+    public static boolean enableUnEnchantingRecipe;
+
+    @Config.RequiresMcRestart
+    @Config.DefaultBoolean(true)
     public static boolean enableSatingAxeRecipe;
 
     @Config.RequiresMcRestart
