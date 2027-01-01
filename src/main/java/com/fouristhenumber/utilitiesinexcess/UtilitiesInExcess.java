@@ -28,7 +28,7 @@ import cpw.mods.fml.common.event.FMLServerStoppingEvent;
         + "required-after:CoFHAPI|energy;"
         + "after:ForgeMicroblock@[1.7.18,);"
         + "after:Waila@[1.9.5,);"
-        + "after:Baubles@[2.0.2,):"
+        + "after:Baubles@[2.0.2,);"
         + "after:NotEnoughItems@[2.8.108-GTNH,);"
         + "after:angelica@[2.1.53,);"
         + "after:nohotbarneeded@[0.0.6,);"
