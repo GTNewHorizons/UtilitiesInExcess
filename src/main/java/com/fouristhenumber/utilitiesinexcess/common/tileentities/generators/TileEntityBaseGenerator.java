@@ -29,7 +29,9 @@ import cofh.api.energy.IEnergyReceiver;
 
 public abstract class TileEntityBaseGenerator extends TileEntity implements IEnergyProvider, IGuiHolder<PosGuiData> {
 
+    private final int baseEnergyCapacity;
     protected EnergyStorage energyStorage;
+    private int configuredMultiplier = -1;
     protected int burnTime;
     protected int currentFuelBurnTime;
     protected int currentRFPerTick;
@@ -47,7 +49,23 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
         .build();
 
     public TileEntityBaseGenerator(int capacity) {
+        this.baseEnergyCapacity = capacity;
         this.energyStorage = new EnergyStorage(capacity);
+    }
+
+    protected void updateGeneratorMultiplier() {
+        if (multiplier == -1 && worldObj != null
+            && worldObj.getBlock(xCoord, yCoord, zCoord) instanceof BlockBaseGenerator generator) {
+            multiplier = generator.multiplier;
+        }
+
+        if (multiplier <= 0 || multiplier == configuredMultiplier) return;
+
+        int scaledCapacity = (int) Math.min((long) baseEnergyCapacity * multiplier, Integer.MAX_VALUE);
+        energyStorage.setCapacity(scaledCapacity);
+        energyStorage.setMaxReceive(scaledCapacity);
+        energyStorage.setMaxExtract(scaledCapacity);
+        configuredMultiplier = multiplier;
     }
 
     /**
@@ -67,11 +85,7 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
 
     @Override
     public void updateEntity() {
-        if (multiplier == -1) {
-            if (worldObj.getBlock(xCoord, yCoord, zCoord) instanceof BlockBaseGenerator generator) {
-                multiplier = generator.multiplier;
-            }
-        }
+        updateGeneratorMultiplier();
         if (worldObj.isRemote) return;
         boolean dirty = false;
 
@@ -159,6 +173,11 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
         currentFuelBurnTime = tag.getInteger("currentFuelBurnTime");
         currentRFPerTick = tag.getInteger("CurrentRFPerTick");
         currentFuelEnergyRemaining = tag.getLong("CurrentFuelEnergyRemaining");
+        int savedMultiplier = tag.getInteger("GeneratorMultiplier");
+        if (savedMultiplier == 1 || savedMultiplier == 8 || savedMultiplier == 64) {
+            multiplier = savedMultiplier;
+            updateGeneratorMultiplier();
+        }
         energyStorage.readFromNBT(tag);
     }
 
@@ -169,6 +188,7 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
         tag.setInteger("currentFuelBurnTime", currentFuelBurnTime);
         tag.setInteger("CurrentRFPerTick", currentRFPerTick);
         tag.setLong("CurrentFuelEnergyRemaining", currentFuelEnergyRemaining);
+        tag.setInteger("GeneratorMultiplier", multiplier);
         energyStorage.writeToNBT(tag);
     }
 
