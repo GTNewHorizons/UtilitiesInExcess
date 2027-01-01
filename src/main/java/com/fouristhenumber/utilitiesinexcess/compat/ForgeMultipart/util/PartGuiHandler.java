@@ -12,11 +12,15 @@ import com.cleanroommc.modularui.api.IGuiHolder;
 import com.cleanroommc.modularui.factory.AbstractUIFactory;
 import com.cleanroommc.modularui.factory.GuiManager;
 import com.cleanroommc.modularui.screen.ModularPanel;
+import com.cleanroommc.modularui.screen.ModularScreen;
 import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
+import com.fouristhenumber.utilitiesinexcess.UtilitiesInExcess;
 
 import codechicken.multipart.TMultiPart;
 import codechicken.multipart.TileMultipart;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
 
@@ -60,6 +64,10 @@ public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
     @Override
     public ModularPanel createPanel(PartGuiData data, PanelSyncManager syncManager, UISettings settings) {
         TMultiPart openedPart = getPart(data);
+        IGuiHolder<PartGuiData> guiHolder = castGuiHolder(openedPart);
+        if (guiHolder == null) {
+            return new ModularPanel("invalid_part");
+        }
         double maxDistanceSquared = UISettings.DEFAULT_INTERACT_RANGE * UISettings.DEFAULT_INTERACT_RANGE;
         settings.canInteractWith(player -> {
             if (player != data.getPlayer() || data.getSquaredDistance(player) > maxDistanceSquared) {
@@ -80,7 +88,17 @@ public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
                 && multipartTE.jPartList()
                     .get(data.partIndex) == openedPart;
         });
-        return super.createPanel(data, syncManager, settings);
+        return guiHolder.buildUI(data, syncManager, settings);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public ModularScreen createScreen(PartGuiData data, ModularPanel mainPanel) {
+        IGuiHolder<PartGuiData> guiHolder = castGuiHolder(getPart(data));
+        if (guiHolder == null) {
+            return new ModularScreen(UtilitiesInExcess.MODID, mainPanel);
+        }
+        return guiHolder.createScreen(data, mainPanel);
     }
 
     private TMultiPart getPart(PartGuiData data) {
