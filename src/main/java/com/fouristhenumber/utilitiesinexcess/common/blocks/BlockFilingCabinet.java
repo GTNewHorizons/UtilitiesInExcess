@@ -217,14 +217,10 @@ public class BlockFilingCabinet extends BlockContainer {
 
             ItemStack upgrades = cab.upgradeInventory.getStackInSlot(0);
             if (upgrades != null) {
-                EntityItem entityitem = new EntityItem(
-                    world,
-                    (float) x,
-                    (float) y,
-                    (float) z,
-                    new ItemStack(upgrades.getItem(), upgrades.stackSize, upgrades.getItemDamage()));
-                world.spawnEntityInWorld(entityitem);
+                world.spawnEntityInWorld(
+                    new EntityItem(world, x + 0.5, y + 0.5, z + 0.5, upgrades.copy()));
             }
+            cab.clearStoredData();
         }
 
         super.breakBlock(world, x, y, z, block, meta);
