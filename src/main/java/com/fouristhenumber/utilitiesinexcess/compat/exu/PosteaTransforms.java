@@ -357,6 +357,7 @@ public class PosteaTransforms {
         ItemStackReplacementManager.ignoreMissingMapping("ExtraUtilities:microblocks");
         ItemStackReplacementManager.ignoreMissingMapping("ExtraUtilities:paintbrush");
         ItemStackReplacementManager.ignoreMissingMapping("ExtraUtilities:nodeUpgrade");
+        ItemStackReplacementManager.ignoreMissingMapping("ExtraUtilities:mini-soul");
 
         // Blocks
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:angelBlock");
@@ -415,7 +416,6 @@ public class PosteaTransforms {
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:pipes");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:pipes.1");
         BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:datablock");
-        BlockReplacementManager.ignoreMissingMapping("ExtraUtilities:mini-soul");
     }
 
     private static void simpleItemMapping(String oldId, ModItems target) {
