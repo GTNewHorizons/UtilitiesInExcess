@@ -1,7 +1,9 @@
 package com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -67,6 +69,12 @@ public class VoidQuarryUpgradeManager {
     public void clear() {
         activeUpgrades.clear();
         totalCostMultiplier = 1.0;
+    }
+
+    public List<VoidQuarryUpgrade> getActiveUpgrades() {
+        List<VoidQuarryUpgrade> upgrades = new ArrayList<>(activeUpgrades.values());
+        upgrades.sort((a, b) -> Integer.compare(a.ordinal(), b.ordinal()));
+        return upgrades;
     }
 
     /**

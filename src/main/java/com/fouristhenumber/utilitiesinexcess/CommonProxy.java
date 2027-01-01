@@ -28,6 +28,7 @@ import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.compat.crafttweaker.EnderLocusCraftTweakerSupport;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.ExuWorldConversionWarning;
 import com.fouristhenumber.utilitiesinexcess.compat.exu.PosteaTransforms;
+import com.fouristhenumber.utilitiesinexcess.compat.opencomputers.OpenComputersCompat;
 import com.fouristhenumber.utilitiesinexcess.compat.tinkers.TinkersCompat;
 import com.fouristhenumber.utilitiesinexcess.config.OtherConfig;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.ColoredBlocksConfig;
@@ -218,6 +219,9 @@ public class CommonProxy {
         BUILDERS_KEYBIND_V = SyncedKeybind
             .createFromMC(() -> () -> Minecraft.getMinecraft().gameSettings.keyBindSprint);
         ModTileEntities.init();
+        if (Mods.OpenComputers.isLoaded()) {
+            OpenComputersCompat.init();
+        }
     }
 
     public void postInit(FMLPostInitializationEvent event) {

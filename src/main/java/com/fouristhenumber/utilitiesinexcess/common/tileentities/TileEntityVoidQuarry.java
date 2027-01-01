@@ -51,6 +51,8 @@ import org.joml.Vector4i;
 import com.fouristhenumber.utilitiesinexcess.UtilitiesInExcess;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.BlockVoidQuarryUpgrade;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.VoidQuarryUpgradeManager;
+import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.VoidQuarryUpgradeManager.TieredVoidQuarryUpgrade;
+import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.VoidQuarryUpgradeManager.VoidQuarryUpgrade;
 import com.fouristhenumber.utilitiesinexcess.common.events.ItemDropCaptureEvents;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.utils.LoadableTE;
 import com.fouristhenumber.utilitiesinexcess.compat.Mods;
@@ -136,6 +138,58 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     }
 
     /**
+     * @return Estimated seconds left, 0 when finished, or -1 when no estimate is available.
+     */
+    public int getEstimatedSecondsLeft() {
+        return state == QuarryWorkState.FINISHED ? 0 : estimatedSecondsLeft;
+    }
+
+    public long getBrokenBlocksTotal() {
+        return brokenBlocksTotal;
+    }
+
+    public long getEstimatedTotalBlocks() {
+        return estimatedTotalBlocks;
+    }
+
+    public int getCurrentScanX() {
+        return dx;
+    }
+
+    public int getCurrentScanY() {
+        return dy;
+    }
+
+    public int getCurrentScanZ() {
+        return dz;
+    }
+
+    public @Nullable Area2d getWorkArea() {
+        return workArea;
+    }
+
+    public int getStoredItemCount() {
+        return storedItems;
+    }
+
+    public int getItemBufferCapacity() {
+        return itemBufferCapacity;
+    }
+
+    public List<VoidQuarryUpgrade> getActiveUpgrades() {
+        return upgradeManager.getActiveUpgrades();
+    }
+
+    public boolean hasUpgrade(VoidQuarryUpgrade upgrade) {
+        return upgradeManager.has(upgrade);
+    }
+
+    public int getUpgradeTier(TieredVoidQuarryUpgrade tieredUpgrade) {
+        VoidQuarryUpgrade active = upgradeManager.getActive(tieredUpgrade);
+        return active != null ? active.getTier() : 0;
+    }
+
+    /**
      * Sets the current work state and mirrors it into the block's metadata.
      * All state transitions should go through here rather than assigning the field directly.
      */
@@ -217,6 +271,34 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                 brokenBlocksTotal++;
             }
         }
+    }
+
+    /**
+     * Resets the quarry and restarts it from the markers around it.
+     * Stored items, fluids, and energy are kept.
+     *
+     * @return True if a valid work area was found and started.
+     */
+    public boolean restartQuarry() {
+        if (worldObj == null || worldObj.isRemote) return false;
+        resetQuarry();
+        scanForWorkAreaFromMarkers(null);
+        startQuarry();
+        return workArea != null;
+    }
+
+    /**
+     * Stops the quarry without resetting its current work area or progress.
+     * Stored items, fluids, and energy are kept.
+     *
+     * @return True if the quarry was running or waiting and is now stopped.
+     */
+    public boolean stopQuarry() {
+        if (worldObj == null || worldObj.isRemote) return false;
+        if (state == QuarryWorkState.STOPPED || state == QuarryWorkState.FINISHED) return false;
+        setState(QuarryWorkState.STOPPED);
+        markDirty();
+        return true;
     }
 
     /**
@@ -1151,9 +1233,7 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
             redstonePowered = powered;
             // Was not powered before, is powered now
             if (redstonePowered) {
-                resetQuarry();
-                scanForWorkAreaFromMarkers(null);
-                startQuarry();
+                restartQuarry();
             }
         }
     }
