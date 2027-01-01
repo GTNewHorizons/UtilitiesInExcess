@@ -13,6 +13,8 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
@@ -22,15 +24,20 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 
 import com.fouristhenumber.utilitiesinexcess.ModBlocks;
 import com.fouristhenumber.utilitiesinexcess.UtilitiesInExcess;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.CursedEarthConfig;
+import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
 
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockCursedEarth extends Block {
+
+    private static final String DESPAWN_TIME_KEY = "UIECursedEarthDespawnTime";
 
     public final boolean blessed;
 
@@ -155,8 +162,30 @@ public class BlockCursedEarth extends Block {
         // because many of the overrides check additional conditions like that the block is Blocks.grass
         if (world.checkNoEntityCollision(mob.boundingBox) && world.getCollidingBoundingBoxes(mob, mob.boundingBox)
             .isEmpty() && !world.isAnyLiquid(mob.boundingBox)) {
+            onMobSpawned(mob);
             world.spawnEntityInWorld(mob);
         }
+    }
+
+    /**
+     * Applies this earth's effects to a mob about to be spawned either by the block itself or by a spawner
+     */
+    public void onMobSpawned(EntityLiving mob) {
+        mob.getEntityData()
+            .setLong(
+                DESPAWN_TIME_KEY,
+                mob.worldObj.getTotalWorldTime() + CursedEarthConfig.INSTANCE.cursedEarthDespawnTime);
+        mob.forceSpawn = true;
+        mob.func_110163_bv();
+
+        if (blessed) {
+            mob.addPotionEffect(new PotionEffect(Potion.regeneration.id, 72000, 1));
+            return;
+        }
+
+        mob.addPotionEffect(new PotionEffect(Potion.damageBoost.id, 7200, 1));
+        mob.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 7200, 1));
+        mob.addPotionEffect(new PotionEffect(Potion.resistance.id, 40, 0));
     }
 
     public void tryBurn(World world, int x, int y, int z, Random random) {
@@ -208,4 +237,26 @@ public class BlockCursedEarth extends Block {
         return face == ForgeDirection.UP;
     }
 
+    @SuppressWarnings("unused")
+    @EventBusSubscriber
+    public static class Events {
+
+        @EventBusSubscriber.Condition
+        public static boolean shouldSubscribe() {
+            return CursedEarthConfig.INSTANCE.enableCursedEarth;
+        }
+
+        @SubscribeEvent
+        public static void despawnCursedMobs(LivingUpdateEvent event) {
+            if (event.entityLiving.ticksExisted % 20 != 0 || event.entityLiving.worldObj.isRemote) return;
+            if (!(event.entityLiving instanceof EntityLiving mob)) return;
+            if (!mob.getEntityData()
+                .hasKey(DESPAWN_TIME_KEY)) return;
+
+            if (mob.worldObj.getTotalWorldTime() >= mob.getEntityData()
+                .getLong(DESPAWN_TIME_KEY)) {
+                mob.setDead();
+            }
+        }
+    }
 }
