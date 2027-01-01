@@ -53,6 +53,7 @@ import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.BlockVoidQ
 import com.fouristhenumber.utilitiesinexcess.common.blocks.voidquarry.VoidQuarryUpgradeManager;
 import com.fouristhenumber.utilitiesinexcess.common.events.ItemDropCaptureEvents;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.utils.LoadableTE;
+import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.config.blocks.VoidQuarryConfig;
 import com.fouristhenumber.utilitiesinexcess.network.PacketHandler;
 import com.fouristhenumber.utilitiesinexcess.network.client.GammaRayParticlePacket;
@@ -69,6 +70,9 @@ import com.gtnewhorizon.gtnhlib.util.ItemUtil;
 import cofh.api.energy.EnergyStorage;
 import cofh.api.energy.IEnergyReceiver;
 import cpw.mods.fml.common.network.NetworkRegistry;
+import gregtech.api.util.OptionalBoolean;
+import gregtech.common.ores.OreManager;
+import gregtech.common.ores.UnificationOreAdapter;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
 
@@ -816,6 +820,18 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                 }
             }
 
+            // GregTech-family ores opt out of vanilla silk harvesting. OreManager resolves drops from the
+            // live world at these coordinates, so collect them before tryRemoveCurrentBlock replaces the ore.
+            @Nullable
+            ArrayList<ItemStack> gtSilkDrops = null;
+            if (fluid == null && upgradeManager.has(VoidQuarryUpgradeManager.VoidQuarryUpgrade.SILK_TOUCH)
+                && Mods.GregTech.isLoaded()
+                && OreManager.isOre(block, meta) != OptionalBoolean.NONE
+                && !UnificationOreAdapter.INSTANCE.supports(block, meta)) {
+                gtSilkDrops = new ArrayList<>(
+                    OreManager.mineBlock(worldObj.rand, worldObj, dx, dy, dz, true, 0, true, false));
+            }
+
             ItemDropCaptureEvents.startCapturingDrops(this.worldObj.provider.dimensionId, 16, dx, dy, dz);
             // .drain() usually removes the block, but it might also contain other behaviour that leads to item drops
             if (fluid != null && block instanceof IFluidBlock fluidBlock) {
@@ -840,10 +856,10 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
             // Still running, couldn't harvest as fluid so treat as solid
             EntityPlayer fakePlayer = FakePlayerFactory.getMinecraft((WorldServer) worldObj);
             @Nullable
-            ArrayList<ItemStack> drops = null;
+            ArrayList<ItemStack> drops = gtSilkDrops;
             // Try to silk touch if we have the upgrade
             if (upgradeManager.has(VoidQuarryUpgradeManager.VoidQuarryUpgrade.SILK_TOUCH)) {
-                if (block.canSilkHarvest(worldObj, fakePlayer, dx, dy, dz, meta)) {
+                if (drops == null && block.canSilkHarvest(worldObj, fakePlayer, dx, dy, dz, meta)) {
                     Item item = Item.getItemFromBlock(block);
                     if (item != null) {
                         // Set item damage from meta if the BlockItem has subtypes
@@ -872,9 +888,9 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
 
             // Block probably just has no drops
             return new BlockBreakAndStoreResult(true, true);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
             UtilitiesInExcess.LOG
-                .error("EQ Failed while trying to harvest block {} at {} {} {}.", block.toString(), dx, dy, dz);
+                .error("EQ Failed while trying to harvest block {} at {} {} {}.", block.toString(), dx, dy, dz, e);
             return new BlockBreakAndStoreResult(true, false);
         } finally {
             ItemDropCaptureEvents.stopCapturingFinal();
@@ -974,6 +990,9 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
     }
 
     private void storeItemToStorage(ItemStack item) {
+        if (item == null || item.getItem() == null || item.stackSize <= 0) {
+            return;
+        }
         int stackSize = item.stackSize;
         // Use an arbitrary size for all items of this type (type, meta, nbt),
         // since we store the amount as the value

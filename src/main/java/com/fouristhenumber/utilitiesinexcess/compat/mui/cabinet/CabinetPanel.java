@@ -1,6 +1,7 @@
 package com.fouristhenumber.utilitiesinexcess.compat.mui.cabinet;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
@@ -62,6 +63,7 @@ public class CabinetPanel extends ModularPanel {
         private static final int RIGHT_MOUSE = 1;
         private static final int PICKUP = 0;
         private static final int QUICK_MOVE = 1;
+        private static final int SWAP = 2;
 
         private final TileEntityFilingCabinet tile;
 
@@ -105,10 +107,26 @@ public class CabinetPanel extends ModularPanel {
                 detectAndSendChanges();
                 return null;
             }
+            if (mode == SWAP && slotId >= 0 && slotId < this.inventorySlots.size()) {
+                Slot slot = getSlot(slotId);
+                if (isUpgradeSlot(slot)) return null;
+                if (isCabinetSlot(slot) && mouseButton >= 0 && mouseButton < InventoryPlayer.getHotbarSize()) {
+                    swapWithHotbar(player.inventory, slot, mouseButton);
+                    tile.sortInventory();
+                    detectAndSendChanges();
+                    return null;
+                }
+            }
             ItemStack result = super.slotClick(slotId, mouseButton, mode, player);
             tile.sortInventory();
             detectAndSendChanges();
             return result;
+        }
+
+        // Blocks double click pickup from upgrade slot
+        @Override
+        public boolean func_94530_a(ItemStack stack, Slot slot) {
+            return !isUpgradeSlot(slot) && super.func_94530_a(stack, slot);
         }
 
         /**
@@ -155,6 +173,25 @@ public class CabinetPanel extends ModularPanel {
             } else {
                 player.inventory.setItemStack(taken);
             }
+        }
+
+        private void swapWithHotbar(InventoryPlayer playerInventory, Slot slot, int hotbarIndex) {
+            ItemStack hotbar = playerInventory.getStackInSlot(hotbarIndex);
+            ItemStack stored = slot.getStack();
+            if (stored == null) {
+                if (hotbar != null) {
+                    playerInventory.setInventorySlotContents(hotbarIndex, tile.inventory.insertBulk(hotbar));
+                }
+                return;
+            }
+            if (hotbar != null) {
+                int empty = playerInventory.getFirstEmptyStack();
+                if (empty < 0) return;
+                playerInventory.setInventorySlotContents(empty, hotbar);
+            }
+            playerInventory.setInventorySlotContents(
+                hotbarIndex,
+                tile.inventory.extractItem(slot.getSlotIndex(), stored.getMaxStackSize(), false));
         }
 
         private void insertHeldStack(EntityPlayer player, boolean single) {
