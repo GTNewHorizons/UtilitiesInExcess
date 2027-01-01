@@ -368,7 +368,7 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
     @Override
     public int receiveEnergy(ForgeDirection from, int maxReceive, boolean simulate) {
         updateEnergyLimits();
-        int acceptedAmount = Math.clamp(maxReceive, 0, MAX_CAPACITY - containedEnergy);
+        int acceptedAmount = Math.max(0, Math.min(maxReceive, MAX_CAPACITY - containedEnergy));
         if (!simulate && acceptedAmount > 0) {
             containedEnergy += acceptedAmount;
             host.markHostDirty();

@@ -29,7 +29,7 @@ public abstract class TileEntityNetworkComponentBase extends TileEntity implemen
 
     @Override
     public int getMeta() {
-        return worldObj.getBlockMetadata(this.xCoord, this.yCoord, this.zCoord);
+        return getBlockMetadata();
     }
 
     @Override
