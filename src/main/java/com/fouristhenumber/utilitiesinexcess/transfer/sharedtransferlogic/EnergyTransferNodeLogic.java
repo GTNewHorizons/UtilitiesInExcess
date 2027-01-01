@@ -544,8 +544,7 @@ public class EnergyTransferNodeLogic extends BaseNodeLogic implements IEnergyHan
                     NumberFormatUtil.formatNumber(energySyncer.getIntValue()))
                     + "\n"
                     + StatCollector.translateToLocalFormatted(
-                        connectionsSyncer.getIntValue() == 1 ? "uie.gui.text.energy_node.powering.singular"
-                            : "uie.gui.text.energy_node.powering",
+                        "uie.gui.text.energy_node.powering",
                         NumberFormatUtil.formatNumber(connectionsSyncer.getIntValue()))
                     + "\n"
                     + StatCollector.translateToLocal("uie.gui.text.energy_node.search_location")

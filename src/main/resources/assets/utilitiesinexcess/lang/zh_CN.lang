@@ -726,7 +726,7 @@ uie.transfer.advanced_filter.plantable.desc=筛选可种植在地面或耕地上
 uie.gui.text.generator.rate=%s RF/t
 uie.gui.text.ender_locus.flux_strength=通量强度：%s
 uie.gui.text.energy_node.holding=缓存：%s RF
-uie.gui.text.energy_node.powering=供能中：%s 个连接
+uie.gui.text.energy_node.powering=连接数：%s
 uie.gui.text.energy_node.search_location=搜索位置：
 uie.gui.text.node.search_location=搜索位置：%s
 
