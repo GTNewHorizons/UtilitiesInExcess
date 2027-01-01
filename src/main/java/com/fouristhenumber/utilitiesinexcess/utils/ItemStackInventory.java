@@ -23,7 +23,6 @@ public class ItemStackInventory implements IInventory {
         NBTTagCompound nbt = stack.getTagCompound();
         if (nbt == null) {
             nbt = new NBTTagCompound();
-            stack.setTagCompound(nbt);
         }
 
         int storedSize = nbt.hasKey("size") ? nbt.getInteger("size") : size;
@@ -46,18 +45,21 @@ public class ItemStackInventory implements IInventory {
         }
     }
 
-    public void writeInventoryToHeldStack(EntityPlayer player) {
+    public void writeInventoryToStack(EntityPlayer player, int slot, ItemStack expectedStack) {
         if (!dirty || player.getEntityWorld().isRemote) {
             return;
         }
-        ItemStack heldStack = player.getHeldItem();
-        if (heldStack == null) {
-            return; // This can happen if you don't lock the slot the inventory is from.
+        if (expectedStack == null || slot < 0 || slot >= player.inventory.getSizeInventory()) {
+            return;
         }
-        if (heldStack.stackTagCompound == null) {
-            heldStack.stackTagCompound = new NBTTagCompound();
+        ItemStack currentStack = player.inventory.getStackInSlot(slot);
+        if (!ItemStack.areItemStacksEqual(currentStack, expectedStack)) {
+            return;
         }
-        NBTTagCompound compound = heldStack.stackTagCompound;
+        if (currentStack.stackTagCompound == null) {
+            currentStack.stackTagCompound = new NBTTagCompound();
+        }
+        NBTTagCompound compound = currentStack.stackTagCompound;
         compound.setInteger("size", filters.length);
         NBTTagList itemList = new NBTTagList();
         for (int i = 0; i < filters.length; i++) {
