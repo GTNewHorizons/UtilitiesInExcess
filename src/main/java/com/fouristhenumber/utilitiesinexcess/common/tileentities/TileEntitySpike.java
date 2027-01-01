@@ -3,6 +3,7 @@ package com.fouristhenumber.utilitiesinexcess.common.tileentities;
 import java.util.UUID;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -38,6 +39,10 @@ public class TileEntitySpike extends TileEntity {
 
     public void damageEntity(Entity entity) {
         if (worldObj.isRemote || entity == null || fakeWeapon == null) return;
+
+        if (entity instanceof EntityLivingBase living && living.hurtResistantTime <= living.maxHurtResistantTime - 5) {
+            living.hurtResistantTime = 0;
+        }
 
         FakePlayer fakePlayer = FakePlayerFactory.get(
             (WorldServer) worldObj,
