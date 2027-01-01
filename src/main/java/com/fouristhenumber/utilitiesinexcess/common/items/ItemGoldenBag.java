@@ -76,7 +76,8 @@ public class ItemGoldenBag extends Item
         final ItemStack usedItem = data.getUsedItemStack();
         final EntityPlayer player = data.getPlayer();
         settings.canInteractWith(
-            currentPlayer -> currentPlayer == player && usedItem != null && usedItem.getItem() == this
+            currentPlayer -> currentPlayer == player && usedItem != null
+                && usedItem.getItem() == this
                 && ItemStack.areItemStacksEqual(data.getUsedItemStack(), usedItem));
 
         int inventorySize = 54;

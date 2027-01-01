@@ -235,7 +235,8 @@ public class ItemPaintRoller extends Item
         ItemStack stack = data.getUsedItemStack();
         EntityPlayer player = data.getPlayer();
         settings.canInteractWith(
-            currentPlayer -> currentPlayer == player && stack != null && stack.getItem() == this
+            currentPlayer -> currentPlayer == player && stack != null
+                && stack.getItem() == this
                 && ItemStack.areItemStacksEqual(data.getUsedItemStack(), stack));
 
         return new PaintRollerColorPickerDialog(
