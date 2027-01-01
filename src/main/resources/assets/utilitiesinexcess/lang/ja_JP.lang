@@ -726,7 +726,7 @@ uie.transfer.advanced_filter.plantable.desc=地面や耕地に植えられるア
 uie.gui.text.generator.rate=%s RF/t
 uie.gui.text.ender_locus.flux_strength=フラックス強度: %s
 uie.gui.text.energy_node.holding=蓄電量: %s RF
-uie.gui.text.energy_node.powering=給電中: %s 接続
+uie.gui.text.energy_node.powering=接続数: %s
 uie.gui.text.energy_node.search_location=探索位置:
 uie.gui.text.node.search_location=探索位置: %s
 
