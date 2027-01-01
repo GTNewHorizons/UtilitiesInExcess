@@ -33,6 +33,7 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
     protected int burnTime;
     protected int currentFuelBurnTime;
     protected int currentRFPerTick;
+    protected long currentFuelEnergyRemaining;
     protected boolean isBurning;
     public int multiplier = -1;
 
@@ -78,7 +79,9 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
 
         if (burnTime > 0) {
             burnTime--;
-            energyStorage.receiveEnergy(currentRFPerTick * multiplier, false);
+            int generated = (int) Math.min((long) currentRFPerTick * multiplier, currentFuelEnergyRemaining);
+            energyStorage.receiveEnergy(generated, false);
+            currentFuelEnergyRemaining -= generated;
             isBurning = true;
             dirty = true;
             onBurnTick();
@@ -86,7 +89,11 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
             isBurning = false;
             currentRFPerTick = 0;
             if (consumeFuel()) {
-                burnTime = Math.max(1, currentFuelBurnTime / multiplier);
+                int fuelBurnTicks = Math.max(1, currentFuelBurnTime);
+                if (currentFuelEnergyRemaining <= 0) {
+                    currentFuelEnergyRemaining = (long) fuelBurnTicks * currentRFPerTick;
+                }
+                burnTime = (int) (((long) fuelBurnTicks + multiplier - 1) / multiplier);
                 dirty = true;
             }
         }
@@ -151,6 +158,7 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
         burnTime = tag.getInteger("BurnTime");
         currentFuelBurnTime = tag.getInteger("currentFuelBurnTime");
         currentRFPerTick = tag.getInteger("CurrentRFPerTick");
+        currentFuelEnergyRemaining = tag.getLong("CurrentFuelEnergyRemaining");
         energyStorage.readFromNBT(tag);
     }
 
@@ -160,6 +168,7 @@ public abstract class TileEntityBaseGenerator extends TileEntity implements IEne
         tag.setInteger("BurnTime", burnTime);
         tag.setInteger("currentFuelBurnTime", currentFuelBurnTime);
         tag.setInteger("CurrentRFPerTick", currentRFPerTick);
+        tag.setLong("CurrentFuelEnergyRemaining", currentFuelEnergyRemaining);
         energyStorage.writeToNBT(tag);
     }
 
