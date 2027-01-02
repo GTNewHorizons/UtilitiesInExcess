@@ -84,6 +84,11 @@ public class ItemRecallShears extends ItemShears implements ITranslucentItem {
     }
 
     @Override
+    public boolean canHarvestBlock(Block block, ItemStack stack) {
+        return true;
+    }
+
+    @Override
     public float getDigSpeed(ItemStack itemstack, Block block, int metadata) {
         float shearsSpeed = super.getDigSpeed(itemstack, block, metadata);
         if (shearsSpeed > 1.0F) return shearsSpeed;
