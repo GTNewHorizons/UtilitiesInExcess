@@ -1,5 +1,7 @@
 package com.fouristhenumber.utilitiesinexcess.transfer.sharedtransferlogic;
 
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
@@ -34,13 +36,18 @@ public abstract class BaseNodeLogic extends NetworkLogic implements IUpgradeable
         if (logic instanceof BaseNodeLogic nodeLogic) {
             this.getWalker()
                 .initFromOtherWalker(nodeLogic.getWalker());
-            this.upgrades = nodeLogic.upgrades;
+            this.upgrades = nodeLogic.upgrades.copyFor(this);
         }
-        this.init = true;
+        this.init = false;
     }
 
     public void dropContents(World world, int x, int y, int z) {
         this.upgrades.dropContents(world, x, y, z);
+    }
+
+    @Override
+    public List<ItemStack> getContentsDrops() {
+        return upgrades.getContentsDrops();
     }
 
     @Override

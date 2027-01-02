@@ -4,6 +4,9 @@ import static com.fouristhenumber.utilitiesinexcess.transfer.walk.insertion.Base
 import static com.fouristhenumber.utilitiesinexcess.utils.InventoryUtils.dropStack;
 import static com.fouristhenumber.utilitiesinexcess.utils.InventoryUtils.getInventory;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -145,6 +148,15 @@ public abstract class BaseItemTransferNodeLogic extends BaseNodeLogic implements
             return;
         }
         dropStack(world, x, y, z, buffer);
+    }
+
+    @Override
+    public List<ItemStack> getContentsDrops() {
+        List<ItemStack> drops = new ArrayList<>(super.getContentsDrops());
+        if (buffer != null && buffer.stackSize > 0) {
+            drops.add(buffer);
+        }
+        return drops;
     }
 
     @Override

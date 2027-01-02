@@ -50,7 +50,8 @@ public abstract class BaseFluidTransferNodeLogic extends BaseNodeLogic {
     public void initFromOtherLogic(NetworkLogic logic) {
         super.initFromOtherLogic(logic);
         if (logic instanceof BaseFluidTransferNodeLogic fluidNodeLogic) {
-            this.buffer = fluidNodeLogic.buffer;
+            FluidStack fluid = fluidNodeLogic.buffer.getFluid();
+            this.buffer.setFluid(fluid == null ? null : fluid.copy());
         }
     }
 

@@ -1,5 +1,7 @@
 package com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.multipart.Transfer;
 
+import java.util.Collections;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -158,6 +160,11 @@ public abstract class NetworkComponentBasePart extends UiEMultipart
 
     public ItemStack pickItem(MovingObjectPosition hit) {
         return new ItemStack(Item.getItemFromBlock(getBlock()), 1, meta);
+    }
+
+    @Override
+    public Iterable<ItemStack> getDrops() {
+        return Collections.singletonList(pickItem(null));
     }
 
     public float getStrength(MovingObjectPosition hit, EntityPlayer player) {

@@ -2,7 +2,9 @@ package com.fouristhenumber.utilitiesinexcess.transfer.upgrade;
 
 import static com.fouristhenumber.utilitiesinexcess.utils.InventoryUtils.dropStack;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
@@ -28,11 +30,33 @@ public class UpgradeInventory implements IOnSlotChanged, IInventory {
         host = node;
     }
 
+    public UpgradeInventory copyFor(IUpgradeable newHost) {
+        UpgradeInventory copy = new UpgradeInventory(upgrades.length, newHost);
+        for (int i = 0; i < upgrades.length; i++) {
+            copy.upgrades[i] = upgrades[i] == null ? null : upgrades[i].copy();
+        }
+        return copy;
+    }
+
     public void clearInv() {
         if (upgrades == null) {
             return;
         }
         Arrays.fill(upgrades, null);
+    }
+
+    public void setHost(IUpgradeable host) {
+        this.host = host;
+    }
+
+    public List<ItemStack> getContentsDrops() {
+        List<ItemStack> drops = new ArrayList<>();
+        for (ItemStack stack : upgrades) {
+            if (stack != null && stack.stackSize > 0) {
+                drops.add(stack);
+            }
+        }
+        return drops;
     }
 
     @Override
@@ -166,11 +190,7 @@ public class UpgradeInventory implements IOnSlotChanged, IInventory {
     }
 
     public void dropContents(World world, int x, int y, int z) {
-        for (ItemStack stack : upgrades) {
-            if (stack == null || stack.stackSize <= 0) {
-                continue;
-            }
-
+        for (ItemStack stack : getContentsDrops()) {
             dropStack(world, x, y, z, stack);
         }
     }

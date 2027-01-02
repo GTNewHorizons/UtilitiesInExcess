@@ -51,6 +51,9 @@ public abstract class TileEntityTransferNodeBase extends TileEntityNetworkCompon
 
     @Override
     public ModularPanel buildUI(PosGuiData posGuiData, PanelSyncManager panelSyncManager, UISettings uiSettings) {
+        uiSettings.canInteractWith(
+            player -> !isInvalid() && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this
+                && player.getDistanceSq(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5) <= 64);
         return getLogic().buildUI(posGuiData, panelSyncManager, uiSettings);
     }
 

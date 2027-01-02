@@ -11,9 +11,16 @@ import org.jetbrains.annotations.NotNull;
 import com.cleanroommc.modularui.api.IGuiHolder;
 import com.cleanroommc.modularui.factory.AbstractUIFactory;
 import com.cleanroommc.modularui.factory.GuiManager;
+import com.cleanroommc.modularui.screen.ModularPanel;
+import com.cleanroommc.modularui.screen.ModularScreen;
+import com.cleanroommc.modularui.screen.UISettings;
+import com.cleanroommc.modularui.value.sync.PanelSyncManager;
+import com.fouristhenumber.utilitiesinexcess.UtilitiesInExcess;
 
 import codechicken.multipart.TMultiPart;
 import codechicken.multipart.TileMultipart;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
 
@@ -42,14 +49,9 @@ public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
 
     @Override
     public @NotNull IGuiHolder<PartGuiData> getGuiHolder(PartGuiData data) {
-        TileEntity te = data.getTileEntity();
-        if (te instanceof TileMultipart multipartTE) {
-            IGuiHolder<PartGuiData> guiHolder = castGuiHolder(
-                multipartTE.jPartList()
-                    .get(data.partIndex));
-            if (guiHolder != null) {
-                return guiHolder;
-            }
+        IGuiHolder<PartGuiData> guiHolder = castGuiHolder(getPart(data));
+        if (guiHolder != null) {
+            return guiHolder;
         }
         throw new IllegalStateException(
             String.format(
@@ -57,6 +59,62 @@ public class PartGuiHandler extends AbstractUIFactory<PartGuiData> {
                 data.getX(),
                 data.getY(),
                 data.getZ()));
+    }
+
+    @Override
+    public ModularPanel createPanel(PartGuiData data, PanelSyncManager syncManager, UISettings settings) {
+        TMultiPart openedPart = getPart(data);
+        IGuiHolder<PartGuiData> guiHolder = castGuiHolder(openedPart);
+        if (guiHolder == null) {
+            return new ModularPanel("invalid_part");
+        }
+        double maxDistanceSquared = UISettings.DEFAULT_INTERACT_RANGE * UISettings.DEFAULT_INTERACT_RANGE;
+        settings.canInteractWith(player -> {
+            if (player != data.getPlayer() || data.getSquaredDistance(player) > maxDistanceSquared) {
+                return false;
+            }
+
+            if (!player.worldObj.blockExists(data.getX(), data.getY(), data.getZ())) {
+                return false;
+            }
+
+            TileEntity te = player.worldObj.getTileEntity(data.getX(), data.getY(), data.getZ());
+            if (!(te instanceof TileMultipart multipartTE) || openedPart == null) {
+                return false;
+            }
+
+            return data.partIndex >= 0 && data.partIndex < multipartTE.jPartList()
+                .size()
+                && multipartTE.jPartList()
+                    .get(data.partIndex) == openedPart;
+        });
+        return guiHolder.buildUI(data, syncManager, settings);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public ModularScreen createScreen(PartGuiData data, ModularPanel mainPanel) {
+        IGuiHolder<PartGuiData> guiHolder = castGuiHolder(getPart(data));
+        if (guiHolder == null) {
+            return new ModularScreen(UtilitiesInExcess.MODID, mainPanel);
+        }
+        return guiHolder.createScreen(data, mainPanel);
+    }
+
+    private TMultiPart getPart(PartGuiData data) {
+        EntityPlayer player = data.getPlayer();
+        double maxDistanceSquared = UISettings.DEFAULT_INTERACT_RANGE * UISettings.DEFAULT_INTERACT_RANGE;
+        if (data.partIndex < 0 || !player.worldObj.blockExists(data.getX(), data.getY(), data.getZ())
+            || data.getSquaredDistance(player) > maxDistanceSquared) {
+            return null;
+        }
+        TileEntity te = data.getTileEntity();
+        if (te instanceof TileMultipart multipartTE && data.partIndex < multipartTE.jPartList()
+            .size()) {
+            return multipartTE.jPartList()
+                .get(data.partIndex);
+        }
+        return null;
     }
 
     @Override
