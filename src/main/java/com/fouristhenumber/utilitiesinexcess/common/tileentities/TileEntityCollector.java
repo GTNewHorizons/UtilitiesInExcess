@@ -1,14 +1,15 @@
 package com.fouristhenumber.utilitiesinexcess.common.tileentities;
 
-import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.IdentityHashMap;
-import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
@@ -41,7 +42,7 @@ import com.gtnewhorizon.gtnhlib.capability.item.ItemSink;
 import com.gtnewhorizon.gtnhlib.item.InsertionItemStack;
 import com.gtnewhorizon.gtnhlib.util.ItemUtil;
 
-public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGuiData>, IInventory {
+public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGuiData>, ISidedInventory {
 
     private static final Set<TileEntityCollector> LOADED_COLLECTORS = Collections
         .newSetFromMap(new IdentityHashMap<>());
@@ -52,7 +53,7 @@ public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGui
 
     private boolean showBorder = false;
     public int borderTimer = 0;
-    public List<Vec3> itemPositions = new ArrayList<>();
+    public Map<Integer, Vec3> itemPositions = new HashMap<>();
     private float range = 4f;
 
     public float getRange() {
@@ -123,7 +124,7 @@ public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGui
 
         for (EntityItem item : worldObj.getEntitiesWithinAABB(EntityItem.class, area)) {
 
-            if (item.isDead || !item.onGround) {
+            if (item.isDead) {
                 continue;
             }
 
@@ -131,7 +132,7 @@ public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGui
                 continue;
             }
 
-            itemPositions.add(Vec3.createVectorHelper(item.posX, item.posY + 0.25, item.posZ));
+            itemPositions.put(item.getEntityId(), Vec3.createVectorHelper(item.posX, item.posY + 0.25, item.posZ));
         }
     }
 
@@ -152,10 +153,11 @@ public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGui
             default -> ForgeDirection.getOrientation(worldObj.getBlockMetadata(xCoord, yCoord, zCoord));
         };
         ForgeDirection outputDirection = facing.getOpposite();
-        TileEntity te = worldObj.getTileEntity(
-            xCoord + outputDirection.offsetX,
-            yCoord + outputDirection.offsetY,
-            zCoord + outputDirection.offsetZ);
+        int outputX = xCoord + outputDirection.offsetX;
+        int outputY = yCoord + outputDirection.offsetY;
+        int outputZ = zCoord + outputDirection.offsetZ;
+        if (!worldObj.blockExists(outputX, outputY, outputZ)) return false;
+        TileEntity te = worldObj.getTileEntity(outputX, outputY, outputZ);
         if (!(te instanceof IInventory chest)) {
             return false;
         }
@@ -167,6 +169,7 @@ public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGui
 
         int leftover = sink.store(new InsertionItemStack(stack));
         if (leftover <= 0) {
+            stack.stackSize = 0;
             item.setDead();
             return true;
         }
@@ -339,5 +342,20 @@ public class TileEntityCollector extends TileEntity implements IGuiHolder<PosGui
             && stack.getItem() instanceof ItemTransferUpgrade
             && (TransferUpgrade.getUpgrade(stack) == TransferUpgrade.FILTER
                 || TransferUpgrade.getUpgrade(stack) == TransferUpgrade.ADV_FILTER);
+    }
+
+    @Override
+    public int[] getAccessibleSlotsFromSide(int side) {
+        return new int[] { 0 };
+    }
+
+    @Override
+    public boolean canInsertItem(int slot, ItemStack stack, int side) {
+        return isItemValidForSlot(slot, stack);
+    }
+
+    @Override
+    public boolean canExtractItem(int slot, ItemStack stack, int side) {
+        return false;
     }
 }
