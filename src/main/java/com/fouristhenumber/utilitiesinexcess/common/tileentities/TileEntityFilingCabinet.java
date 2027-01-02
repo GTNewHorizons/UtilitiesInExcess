@@ -268,7 +268,7 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
         ItemStack stored = inventory.getStackInSlot(slot);
         if (stored == null) return null;
 
-        ItemStack extracted = stored.splitStack(count);
+        ItemStack extracted = stored.splitStack(Math.min(count, stored.stackSize));
         inventory.setStackInSlot(slot, stored.stackSize > 0 ? stored : null);
         return extracted;
     }
