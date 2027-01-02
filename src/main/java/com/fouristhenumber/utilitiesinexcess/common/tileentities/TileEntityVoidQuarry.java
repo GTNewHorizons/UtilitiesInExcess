@@ -840,7 +840,33 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
                     fluid = drainedFluid;
                 }
             }
-            boolean couldRemoveBlock = tryRemoveCurrentBlock();
+            // Blocks may need their tile entity to still exist while calculating drops, so resolve solid drops before
+            // replacing the block
+            ArrayList<ItemStack> drops = null;
+            if (fluid == null) {
+                EntityPlayer fakePlayer = FakePlayerFactory.getMinecraft((WorldServer) worldObj);
+                drops = gtSilkDrops;
+                if (upgradeManager.has(VoidQuarryUpgradeManager.VoidQuarryUpgrade.SILK_TOUCH)) {
+                    if (drops == null && block.canSilkHarvest(worldObj, fakePlayer, dx, dy, dz, meta)) {
+                        Item silkItem = Item.getItemFromBlock(block);
+                        if (silkItem != null) {
+                            ItemStack silkDrop = new ItemStack(silkItem, 1, block.damageDropped(meta));
+                            drops = new ArrayList<>(Collections.singleton(silkDrop));
+                        }
+                    }
+                }
+                if (drops == null) {
+                    drops = block.getDrops(
+                        worldObj,
+                        dx,
+                        dy,
+                        dz,
+                        meta,
+                        (int) upgradeManager.getValue(VoidQuarryUpgradeManager.TieredVoidQuarryUpgrade.FORTUNE, 0));
+                }
+            }
+
+            boolean couldRemoveBlock = tryRemoveCurrentBlock(block);
 
             if (!couldRemoveBlock) {
                 // Could not remove block, treat as non failure on storage (but skipped)
@@ -848,35 +874,10 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
             }
 
             if (fluid != null) {
-                return new BlockBreakAndStoreResult(
-                    storeFluid(fluid) && storeItems(ItemDropCaptureEvents.stopCapturingAndCollectDrops()),
-                    true);
-            }
-
-            // Still running, couldn't harvest as fluid so treat as solid
-            EntityPlayer fakePlayer = FakePlayerFactory.getMinecraft((WorldServer) worldObj);
-            @Nullable
-            ArrayList<ItemStack> drops = gtSilkDrops;
-            // Try to silk touch if we have the upgrade
-            if (upgradeManager.has(VoidQuarryUpgradeManager.VoidQuarryUpgrade.SILK_TOUCH)) {
-                if (drops == null && block.canSilkHarvest(worldObj, fakePlayer, dx, dy, dz, meta)) {
-                    Item item = Item.getItemFromBlock(block);
-                    if (item != null) {
-                        // Set item damage from meta if the BlockItem has subtypes
-                        drops = new ArrayList<>(
-                            Collections.singleton(new ItemStack(item, 1, item.getHasSubtypes() ? meta : 0)));
-                    }
-                }
-            }
-            // If not silk or we failed to resolve to reasonable drops, get normal drops (with fortune if applicable)
-            if (drops == null) {
-                drops = block.getDrops(
-                    worldObj,
-                    dx,
-                    dy,
-                    dz,
-                    meta,
-                    (int) upgradeManager.getValue(VoidQuarryUpgradeManager.TieredVoidQuarryUpgrade.FORTUNE, 0));
+                List<ItemStack> capturedDrops = ItemDropCaptureEvents.stopCapturingAndCollectDrops();
+                boolean fluidHeadroom = storeFluid(fluid);
+                boolean itemHeadroom = storeItems(capturedDrops);
+                return new BlockBreakAndStoreResult(fluidHeadroom && itemHeadroom, true);
             }
 
             drops.addAll(ItemDropCaptureEvents.stopCapturingAndCollectDrops());
@@ -901,13 +902,13 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
      * Remove / replace the current block.
      * Does not check for anything, should be called after tryHarvestCurrentBlock() returns true.
      */
-    private boolean tryRemoveCurrentBlock() {
+    private boolean tryRemoveCurrentBlock(Block block) {
         spawnParticle(dx, dy, dz);
-        return worldObj.setBlock(
-            dx,
-            dy,
-            dz,
-            upgradeManager.has(VoidQuarryUpgradeManager.VoidQuarryUpgrade.WORLD_HOLE) ? Blocks.air : REPLACE_BLOCK);
+        Block replacement = upgradeManager.has(VoidQuarryUpgradeManager.VoidQuarryUpgrade.WORLD_HOLE) ? Blocks.air
+            : REPLACE_BLOCK;
+        Block current = worldObj.getBlock(dx, dy, dz);
+        if (current == replacement) return current != block;
+        return worldObj.setBlock(dx, dy, dz, replacement);
     }
 
     /**
