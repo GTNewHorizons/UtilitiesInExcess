@@ -12,6 +12,7 @@ import org.lwjgl.input.Keyboard;
 import com.fouristhenumber.utilitiesinexcess.client.IMCForNEI;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockColored;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockFilingCabinet;
+import com.fouristhenumber.utilitiesinexcess.common.dimensions.underworld.structure.UnderworldStructures;
 import com.fouristhenumber.utilitiesinexcess.common.items.ItemInversionSigilInactive;
 import com.fouristhenumber.utilitiesinexcess.common.items.tools.ItemErasurePickaxe;
 import com.fouristhenumber.utilitiesinexcess.common.items.tools.ItemRetrogradeHoe;
@@ -79,6 +80,7 @@ public class CommonProxy {
         ModItems.init();
         ModOreDictionary.init();
         ModDimensions.init();
+        UnderworldStructures.init();
         ModBiomes.init();
         ColoredSlots.init();
         PartGuiHandler.init();

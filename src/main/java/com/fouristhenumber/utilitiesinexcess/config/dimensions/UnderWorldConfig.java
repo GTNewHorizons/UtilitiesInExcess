@@ -55,4 +55,14 @@ public class UnderWorldConfig {
     @Config.Comment("Enables increased ore rates and aggressive mob spawning in certain regions")
     public boolean enableDifficulty;
 
+    @Config.Order(800)
+    @Config.DefaultBoolean(true)
+    @Config.Comment("Enables pyramids in the underworld")
+    public boolean enablePyramids;
+
+    @Config.Order(900)
+    @Config.DefaultInt(100)
+    @Config.Comment("Base chance is 1 in this many chunks before terrain checks (higher is rarer)")
+    public int pyramidRarity;
+
 }
