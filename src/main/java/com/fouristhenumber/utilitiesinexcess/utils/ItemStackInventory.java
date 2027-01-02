@@ -17,6 +17,7 @@ public class ItemStackInventory implements IInventory {
     private final ItemStack[] filters;
     private final int stackLimit;
     private boolean dirty = false;
+    private boolean allowReplacingFilledSlots;
 
     public ItemStackInventory(ItemStack stack, int size, int stackLimit) {
         this.stackLimit = stackLimit;
@@ -165,7 +166,12 @@ public class ItemStackInventory implements IInventory {
 
     @Override
     public boolean isItemValidForSlot(int index, ItemStack stack) {
-        return index >= 0 && index < filters.length && (stack == null || filters[index] == null);
+        return index >= 0 && index < filters.length
+            && (stack == null || filters[index] == null || allowReplacingFilledSlots);
+    }
+
+    public void setAllowReplacingFilledSlots(boolean allowReplacingFilledSlots) {
+        this.allowReplacingFilledSlots = allowReplacingFilledSlots;
     }
 
     public static ItemStack decrStackSizeInItemStackArray(int index, int count, ItemStack[] arr, IInventory inv) {

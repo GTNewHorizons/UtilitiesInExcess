@@ -31,10 +31,12 @@ import com.cleanroommc.modularui.factory.inventory.InventoryTypes;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.ModularScreen;
 import com.cleanroommc.modularui.screen.UISettings;
+import com.cleanroommc.modularui.utils.MouseData;
 import com.cleanroommc.modularui.utils.item.IItemHandler;
 import com.cleanroommc.modularui.utils.item.InvWrapper;
 import com.cleanroommc.modularui.value.StringValue;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
+import com.cleanroommc.modularui.value.sync.PhantomItemSlotSH;
 import com.cleanroommc.modularui.widgets.ButtonWidget;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.slot.ModularSlot;
@@ -238,7 +240,7 @@ public class ItemTransferUpgrade extends Item
 
         for (int i = 0; i < this.getInventorySize(); i++) {
             flow.child(
-                new PhantomItemSlot().slot(
+                new FilterPhantomItemSlot(itemInventory).slot(
                     new ModularSlot(handler, i).slotGroup(filterGroup)
                         .filter(stack -> fitsFilterDepth(stack, MAX_FILTER_DEPTH - 1) && fitsEntrySize(stack))));
         }
@@ -247,6 +249,31 @@ public class ItemTransferUpgrade extends Item
         syncManager.addCloseListener(player -> itemInventory.writeInventoryToStack(player, usedSlot, heldStack));
 
         return panel;
+    }
+
+    private static class FilterPhantomItemSlot extends PhantomItemSlot {
+
+        private final ItemStackInventory inventory;
+
+        private FilterPhantomItemSlot(ItemStackInventory inventory) {
+            this.inventory = inventory;
+        }
+
+        @Override
+        public PhantomItemSlot slot(ModularSlot slot) {
+            return syncHandler(new PhantomItemSlotSH(slot) {
+
+                @Override
+                protected void phantomClick(MouseData mouseData, ItemStack cursorStack) {
+                    inventory.setAllowReplacingFilledSlots(!mouseData.shift);
+                    try {
+                        super.phantomClick(mouseData, cursorStack);
+                    } finally {
+                        inventory.setAllowReplacingFilledSlots(false);
+                    }
+                }
+            });
+        }
     }
 
     private static boolean fitsFilterDepth(ItemStack stack, int levels) {
@@ -287,8 +314,8 @@ public class ItemTransferUpgrade extends Item
             IKey.str("Frequency:")
                 .asWidget());
 
-        ItemStack heldItem = data.getPlayer()
-            .getHeldItem();
+        int usedSlot = data.getSlotIndex();
+        ItemStack heldItem = data.getUsedItemStack();
 
         String initValue = "";
         if (heldItem != null && heldItem.hasTagCompound()) {
@@ -314,7 +341,7 @@ public class ItemTransferUpgrade extends Item
                     }
 
                     buttonWidget.playClickSound();
-                    PacketHandler.INSTANCE.sendToServer(new PacketSetFrequency(frequencyBox.getText()));
+                    PacketHandler.INSTANCE.sendToServer(new PacketSetFrequency(frequencyBox.getText(), usedSlot));
                     return true;
                 }));
         flow.childPadding(2);
