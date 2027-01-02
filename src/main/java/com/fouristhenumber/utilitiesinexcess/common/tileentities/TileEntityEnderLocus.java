@@ -60,6 +60,7 @@ public class TileEntityEnderLocus extends TileEntity implements ISidedInventory,
 
     private int craftingProgress = 0;
     private boolean crafting = false;
+    private boolean craftingResultUpdatePending = false;
     private int crystals = 0;
 
     private static final int recipeCost = 20_000;
@@ -69,6 +70,11 @@ public class TileEntityEnderLocus extends TileEntity implements ISidedInventory,
     @Override
     public void updateEntity() {
         if (worldObj.isRemote) return;
+
+        if (craftingResultUpdatePending) {
+            craftingResultUpdatePending = false;
+            updateCraftingResult(true);
+        }
 
         // Extremely rare periodic check to catch any weirdness
         if (worldObj.getTotalWorldTime() % 1200 == 0) {
@@ -116,7 +122,7 @@ public class TileEntityEnderLocus extends TileEntity implements ISidedInventory,
     }
 
     private void updateCraftingResult() {
-        updateCraftingResult(true);
+        craftingResultUpdatePending = true;
     }
 
     private void updateCraftingResult(boolean resetProgressOnRecipeChange) {
@@ -287,8 +293,7 @@ public class TileEntityEnderLocus extends TileEntity implements ISidedInventory,
 
     @Override
     public int[] getAccessibleSlotsFromSide(int side) {
-        if (side == 0) return new int[] { 9 };
-        return new int[] { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+        return new int[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
     }
 
     @Override
@@ -298,7 +303,7 @@ public class TileEntityEnderLocus extends TileEntity implements ISidedInventory,
 
     @Override
     public boolean canExtractItem(int slot, ItemStack stack, int side) {
-        return slot == 9 && side == 0;
+        return slot == 9;
     }
 
     @Override
