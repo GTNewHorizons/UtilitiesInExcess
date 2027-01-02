@@ -507,9 +507,12 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
         if (logicalFilter == null) {
             logicalFilter = new ItemFilter();
         }
-        logicalFilter.addToPredicates(
-            AdvancedFilterMode.values()[getAdvFilterMode(advFilter)]::matches,
-            ItemTransferUpgrade.FilterMode.isInverted(advFilter));
+        int advMode = getAdvFilterMode(advFilter);
+        if (advMode >= 0 && advMode < AdvancedFilterMode.values().length) {
+            logicalFilter.addToPredicates(
+                AdvancedFilterMode.values()[advMode]::matches,
+                ItemTransferUpgrade.FilterMode.isInverted(advFilter));
+        }
     }
 
     @Override

@@ -237,9 +237,12 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
                                                                                                      // an advanced
                                                                                                      // filter
                     {
-                        logicalFilter[i].addToPredicates(
-                            AdvancedFilterMode.values()[getAdvFilterMode(filters[i])]::matches,
-                            ItemTransferUpgrade.FilterMode.isInverted(filters[i]));
+                        int advMode = getAdvFilterMode(filters[i]);
+                        if (advMode >= 0 && advMode < AdvancedFilterMode.values().length) {
+                            logicalFilter[i].addToPredicates(
+                                AdvancedFilterMode.values()[advMode]::matches,
+                                ItemTransferUpgrade.FilterMode.isInverted(filters[i]));
+                        }
                     }
                 } else {
                     logicalFilter[i].addToRuleList(filters[i], false, MatchMode.DEFAULT);
