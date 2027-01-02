@@ -184,15 +184,13 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
                 }
 
                 if (buffer == null) {
-                    if (isStackUpgrade) {
-                        buffer = stack.copy();
-                        stack.stackSize = 0;
-                    } else buffer = stack.splitStack(1);
+                    int canTake = isStackUpgrade ? Math.min(stack.stackSize, stack.getMaxStackSize()) : 1;
+                    buffer = stack.splitStack(canTake);
                 } else {
                     if (ItemUtil.areStacksEqual(buffer, stack)) {
-                        int canTake = isStackUpgrade
-                            ? Math.min(stack.stackSize, buffer.getMaxStackSize() - buffer.stackSize)
-                            : 1;
+                        int remainingCapacity = Math.max(0, buffer.getMaxStackSize() - buffer.stackSize);
+                        int canTake = isStackUpgrade ? Math.min(stack.stackSize, remainingCapacity)
+                            : Math.min(1, remainingCapacity);
                         stack.stackSize -= canTake;
                         buffer.stackSize += canTake;
                     }

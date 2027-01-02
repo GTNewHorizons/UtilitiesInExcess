@@ -45,6 +45,10 @@ public class ItemGoldenBag extends Item
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+        if (stack.stackSize > 1) {
+            return stack;
+        }
+
         if (!world.isRemote) {
             GuiFactories.playerInventory()
                 .openFromMainHand(player);
@@ -56,6 +60,11 @@ public class ItemGoldenBag extends Item
     @Optional.Method(modid = "nohotbarneeded")
     @Override
     public void activateFromInventory(EntityPlayerMP playerMP, int slotIdx) {
+        ItemStack stack = playerMP.inventory.getStackInSlot(slotIdx);
+        if (stack == null || stack.stackSize > 1) {
+            return;
+        }
+
         GuiFactories.playerInventory()
             .openFromPlayerInventory(playerMP, slotIdx);
     }
