@@ -13,7 +13,13 @@ public class TileEntityRadicallyReducedChest extends TileEntitySignificantlyShru
 
     @Override
     protected IItemHandler makeHandler() {
-        return new LimitingItemStackHandler(chestContents, 1);
+        return new LimitingItemStackHandler(chestContents, 1) {
+
+            @Override
+            protected void onContentsChanged(int slot) {
+                TileEntityRadicallyReducedChest.this.markDirty();
+            }
+        };
     }
 
     @Override
@@ -37,7 +43,19 @@ public class TileEntityRadicallyReducedChest extends TileEntitySignificantlyShru
     }
 
     @Override
+    public void setInventorySlotContents(int slot, ItemStack stack) {
+        if (slot != 0) return;
+        if (stack != null && stack.stackSize > 1) stack.stackSize = 1;
+        super.setInventorySlotContents(slot, stack);
+    }
+
+    @Override
+    public int getInventoryStackLimit() {
+        return 1;
+    }
+
+    @Override
     public boolean isItemValidForSlot(int index, ItemStack stack) {
-        return chestContents[0] == null;
+        return index == 0 && chestContents[0] == null && stack != null;
     }
 }
