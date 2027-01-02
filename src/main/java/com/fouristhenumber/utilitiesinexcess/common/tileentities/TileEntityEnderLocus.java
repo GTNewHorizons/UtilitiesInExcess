@@ -7,9 +7,9 @@ import java.util.Set;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
+import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.inventory.InventoryCraftResult;
 import net.minecraft.inventory.InventoryCrafting;
-import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -122,7 +122,8 @@ public class TileEntityEnderLocus extends TileEntity implements ISidedInventory,
     private void updateCraftingResult(boolean resetProgressOnRecipeChange) {
         ItemStack stack = EnderLocusRegistry.instance()
             .findRecipe(craftMatrix, false);
-        if (resetProgressOnRecipeChange && (stack == null || stack.getItem() != preview.getItem())) craftingProgress = 0;
+        if (resetProgressOnRecipeChange && (stack == null || stack.getItem() != preview.getItem()))
+            craftingProgress = 0;
         crafting = stack != null && canInsertToOutput(stack);
         preview = stack != null ? stack : fakeItem;
     }
@@ -311,8 +312,7 @@ public class TileEntityEnderLocus extends TileEntity implements ISidedInventory,
                 ItemStack stack = ItemStack.loadItemStackFromNBT(nbttagcompound1);
                 if (slot < 9) {
                     craftMatrix.setInventorySlotContents(slot, stack);
-                }
-                else {
+                } else {
                     craftResult.setInventorySlotContents(0, stack);
                 }
             }
