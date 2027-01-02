@@ -106,7 +106,7 @@ public class BlockVoidQuarry extends BlockContainer {
             float f3 = 0.05F;
 
             while (item.stackSize > 0) {
-                int stackSize = Math.min(item.stackSize, 64);
+                int stackSize = Math.min(item.stackSize, item.getMaxStackSize());
                 item.stackSize -= stackSize;
 
                 EntityItem entityitem = new EntityItem(

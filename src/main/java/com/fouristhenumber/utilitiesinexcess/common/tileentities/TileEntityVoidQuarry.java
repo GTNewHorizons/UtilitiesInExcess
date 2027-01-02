@@ -1077,7 +1077,8 @@ public class TileEntityVoidQuarry extends LoadableTE implements IEnergyReceiver,
 
         if (fluidStorageIsEmpty()) return true;
 
-        for (Map.Entry<ForgeDirection, IFluidHandler> entry : sidedFluidAcceptors.entrySet()) {
+        Map<ForgeDirection, IFluidHandler> fluidAcceptors = new HashMap<>(sidedFluidAcceptors);
+        for (Map.Entry<ForgeDirection, IFluidHandler> entry : fluidAcceptors.entrySet()) {
             if (entry.getValue() != null) {
                 for (FluidTank tank : fluidStorage) {
                     if (tank.getFluidAmount() > 0) {
