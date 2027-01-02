@@ -25,6 +25,7 @@ public enum Mods {
     ChromaticTooltips("chromatictooltips"),
     Controlling("controlling"),
     NoHotbarNeeded("nohotbarneeded"),
+    OpenComputers("OpenComputers"),
     HungerOverhaul("HungerOverhaul")
     ;
     // spotless:on
