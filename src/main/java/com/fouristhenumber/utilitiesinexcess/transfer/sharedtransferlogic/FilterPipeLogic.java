@@ -11,7 +11,6 @@ import static com.fouristhenumber.utilitiesinexcess.utils.ColoredSlots.PURPLE_SL
 import static com.fouristhenumber.utilitiesinexcess.utils.ColoredSlots.YELLOW_SLOT;
 import static com.fouristhenumber.utilitiesinexcess.utils.ItemStackInventory.getInventoryContentsFromStack;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
@@ -128,17 +127,6 @@ public class FilterPipeLogic extends NetworkLogic implements IInventory {
     @Override
     public ItemStack getStackInSlotOnClosing(int index) {
         return filters[index];
-    }
-
-    @Override
-    public List<ItemStack> getContentsDrops() {
-        List<ItemStack> drops = new ArrayList<>();
-        for (ItemStack filter : filters) {
-            if (filter != null && filter.stackSize > 0) {
-                drops.add(filter);
-            }
-        }
-        return drops;
     }
 
     @Override
