@@ -146,18 +146,19 @@ public class ItemPaintRoller extends Item
             lookSide = look.zCoord > 0 ? ForgeDirection.SOUTH : ForgeDirection.NORTH;
         }
 
+        BlockColored.BaseBlock startBase = startBlock instanceof BlockColored colored ? colored.getBase()
+            : BlockColored.baseOf(startBlock, startMeta);
         int blockID = -1;
         BlockColored.BaseBlock newBlock = getNewBlock(paintStripper, startBlock, startMeta);
         for (int i = 0; i < 100; i++) {
             Block block = world
                 .getBlock(x + (lookSide.offsetX * i), y + (lookSide.offsetY * i), z + (lookSide.offsetZ * i));
 
-            if (block != startBlock && !(block instanceof BlockColored bc && bc.getBase()
-                .getBlock() == startBlock)
-                && !(startBlock instanceof BlockColored bc2 && bc2.getBase()
-                    .getBlock() == block)) {
-                return;
-            }
+            int meta = world
+                .getBlockMetadata(x + (lookSide.offsetX * i), y + (lookSide.offsetY * i), z + (lookSide.offsetZ * i));
+            BlockColored.BaseBlock currentBase = block instanceof BlockColored colored ? colored.getBase()
+                : BlockColored.baseOf(block, meta);
+            if (!currentBase.equals(startBase)) return;
 
             int blockIDTemp = -1;
             if (block != newBlock.getBlock()) {
