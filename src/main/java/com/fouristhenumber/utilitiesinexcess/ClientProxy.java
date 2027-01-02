@@ -5,6 +5,7 @@ import static com.fouristhenumber.utilitiesinexcess.UtilitiesInExcess.MODID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.common.MinecraftForge;
 
 import com.fouristhenumber.utilitiesinexcess.client.UIERMRL;
 import com.fouristhenumber.utilitiesinexcess.common.blocks.BlockTrueGreenscreen;
@@ -13,7 +14,6 @@ import com.fouristhenumber.utilitiesinexcess.common.renderers.FireBatteryRendere
 import com.fouristhenumber.utilitiesinexcess.common.renderers.GloveRenderer;
 import com.fouristhenumber.utilitiesinexcess.common.renderers.InvertedIngotRenderer;
 import com.fouristhenumber.utilitiesinexcess.common.renderers.PaintRollerRenderer;
-import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityCollector;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityPortalUnderWorld;
 import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.FMPItems;
 import com.fouristhenumber.utilitiesinexcess.compat.ForgeMultipart.render.item.ItemUEMultiPartRenderer;
@@ -65,8 +65,7 @@ public class ClientProxy extends CommonProxy {
         }
 
         if (ModBlocks.COLLECTOR.isEnabled()) {
-            ClientRegistry.bindTileEntitySpecialRenderer(TileEntityCollector.class, new CollectorRangeBox());
-
+            MinecraftForge.EVENT_BUS.register(new CollectorRangeBox());
         }
 
         if (ModBlocks.TRUE_GREENSCREEN.isEnabled()) {

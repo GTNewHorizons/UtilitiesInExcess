@@ -8,7 +8,6 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
-import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityCollector;
 import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -56,13 +55,6 @@ public class ItemDropCaptureEvents {
     @SubscribeEvent
     public static void entityItemSpawnEvent(EntityJoinWorldEvent event) {
         if (event.world.isRemote || !(event.entity instanceof EntityItem entityItem)) return;
-
-        for (TileEntityCollector collector : TileEntityCollector.getLoadedCollectors()) {
-            if (collector.getWorldObj() == event.world && collector.tryCollect(entityItem)) {
-                event.setCanceled(true);
-                return;
-            }
-        }
 
         if (shouldCaptureDrops && event.world.provider.dimensionId == targetDimensionId
             && capturedItems != null

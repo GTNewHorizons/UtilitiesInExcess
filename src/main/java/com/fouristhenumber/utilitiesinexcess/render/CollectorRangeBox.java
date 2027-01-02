@@ -5,27 +5,57 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Vec3;
+import net.minecraftforge.client.event.RenderWorldLastEvent;
 
 import org.lwjgl.opengl.GL11;
 
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityCollector;
 
-public class CollectorRangeBox extends TileEntitySpecialRenderer {
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-    private final Map<TileEntity, Map<Vec3, Integer>> linesByCollector = new WeakHashMap<>();
+public class CollectorRangeBox {
 
-    @Override
-    public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partialTicks) {
-        if (!(te instanceof TileEntityCollector collector)) return;
+    private static class ItemLine {
 
-        Map<Vec3, Integer> lines = linesByCollector.computeIfAbsent(te, k -> new LinkedHashMap<>());
+        private Vec3 position;
+        private long expiresAt;
+
+        private ItemLine(Vec3 position, long expiresAt) {
+            this.position = position;
+            this.expiresAt = expiresAt;
+        }
+    }
+
+    private final Map<TileEntity, Map<Integer, ItemLine>> linesByCollector = new WeakHashMap<>();
+
+    @SubscribeEvent
+    public void onRenderWorldLast(RenderWorldLastEvent event) {
+        if (Minecraft.getMinecraft().theWorld == null) return;
+        for (Object tile : Minecraft.getMinecraft().theWorld.loadedTileEntityList) {
+            if (tile instanceof TileEntityCollector collector) renderCollector(collector);
+        }
+    }
+
+    private void renderCollector(TileEntityCollector collector) {
+        TileEntity te = collector;
+
+        Map<Integer, ItemLine> lines = linesByCollector.computeIfAbsent(te, k -> new LinkedHashMap<>());
+        long worldTick = collector.getWorldObj()
+            .getTotalWorldTime();
         if (collector.itemPositions != null) {
-            for (Vec3 pos : collector.itemPositions) {
-                lines.put(pos, 20);
+            for (Map.Entry<Integer, Vec3> position : collector.itemPositions.entrySet()) {
+                ItemLine line = lines.get(position.getKey());
+                if (line == null) {
+                    lines.put(position.getKey(), new ItemLine(position.getValue(), worldTick + 20));
+                } else {
+                    line.position = position.getValue();
+                    line.expiresAt = worldTick + 20;
+                }
             }
         }
 
@@ -39,22 +69,30 @@ public class CollectorRangeBox extends TileEntitySpecialRenderer {
         GL11.glEnable(GL11.GL_LINE_SMOOTH);
         GL11.glHint(GL11.GL_LINE_SMOOTH_HINT, GL11.GL_NICEST);
         GL11.glLineWidth(6.0f);
-        GL11.glTranslated(x, y, z);
+        GL11.glTranslated(
+            te.xCoord - RenderManager.renderPosX,
+            te.yCoord - RenderManager.renderPosY,
+            te.zCoord - RenderManager.renderPosZ);
 
         // force fullbright (fun fact this is what night vision does so i didn't realize that this needed to be set
         // UNTIL AFTER IT WORE OFF)
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240f, 240f);
 
         GL11.glBegin(GL11.GL_LINES);
-        Iterator<Map.Entry<Vec3, Integer>> it = lines.entrySet()
+        Iterator<Map.Entry<Integer, ItemLine>> it = lines.entrySet()
             .iterator();
         while (it.hasNext()) {
-            Map.Entry<Vec3, Integer> entry = it.next();
-            Vec3 target = entry.getKey();
-            int life = entry.getValue();
+            ItemLine line = it.next()
+                .getValue();
+            Vec3 target = line.position;
+            long ticksRemaining = line.expiresAt - worldTick;
+            if (ticksRemaining <= 0) {
+                it.remove();
+                continue;
+            }
 
-            float alpha = Math.max(0f, life / 20.0f);
-            GL11.glColor4f(1.0f, 0f, 0f, alpha);
+            float alpha = Math.min(1.0f, ticksRemaining / 20.0f);
+            GL11.glColor4f(0.65f, 0.2f, 1.0f, alpha);
 
             double dx = target.xCoord - (te.xCoord);
             double dy = target.yCoord - (te.yCoord);
@@ -63,8 +101,6 @@ public class CollectorRangeBox extends TileEntitySpecialRenderer {
             GL11.glVertex3d(.5, .5, .5);
             GL11.glVertex3d(dx, dy, dz);
 
-            entry.setValue(life - 1);
-            if (life <= 0) it.remove();
         }
         GL11.glEnd();
 
