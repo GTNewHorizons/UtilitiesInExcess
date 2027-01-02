@@ -20,6 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import com.fouristhenumber.utilitiesinexcess.compat.Mods;
 import com.fouristhenumber.utilitiesinexcess.config.items.BuildersWandsConfig;
 import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
+import com.gtnewhorizon.gtnhlib.util.ItemUtil;
 
 import gregtech.api.items.MetaGeneratedTool;
 import gregtech.common.tools.ToolTrowel;
@@ -78,7 +79,13 @@ public class BuildersSelection {
         if (player.capabilities.isCreativeMode) return BuildersWandsConfig.INSTANCE.buildersWandCreativeBuildLimit;
 
         int count = 0;
+        List<ItemStack> counted = new ArrayList<>();
         for (ItemStack block : blockToPlace(player)) {
+            if (counted.stream()
+                .anyMatch(other -> ItemUtil.areStacksEqual(other, block))) {
+                continue;
+            }
+            counted.add(block);
             count += BuildersWandUtils.countItemInInventory(player, block);
         }
         return Math.min(count, wandLimit);
