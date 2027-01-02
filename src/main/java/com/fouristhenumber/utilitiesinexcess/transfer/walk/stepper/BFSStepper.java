@@ -75,6 +75,7 @@ public class BFSStepper extends StepStrategy {
         visitedLocations.clear();
         visitedLocations
             .add(CoordinatePacker.pack(walkingComponent.getX(), walkingComponent.getY(), walkingComponent.getZ()));
+        fromDirection = ForgeDirection.UNKNOWN;
         return walkerPos.set(walkingComponent.getX(), walkingComponent.getY(), walkingComponent.getZ());
     }
 }
