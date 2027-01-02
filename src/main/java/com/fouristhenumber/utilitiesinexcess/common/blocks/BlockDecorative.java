@@ -67,7 +67,7 @@ public class BlockDecorative extends Block {
 
     @Override
     public boolean canHarvestBlock(EntityPlayer player, int meta) {
-        if (meta == 3 || meta == 5 || meta == 10) return true;
+        if (meta == 3 || meta == 6 || meta == 10) return true;
         return super.canHarvestBlock(player, meta);
     }
 
