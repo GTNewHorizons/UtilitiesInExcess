@@ -13,6 +13,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockBeacon;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -59,6 +60,7 @@ public class ItemInversionSigilActive extends Item {
 
     public static final String DURABILITY_NBT_KEY = "RemainingUses";
     private static final int BEACON_SEARCH_RADIUS = 6;
+    private static final String SIEGE_MOB_TAG = "uiePseudoReversionSiegeMob";
     private static final int[][] LIGHTNING_POSITIONS = { { 0, 0 }, { -5, 0 }, { 5, 0 }, { 0, -5 }, { 0, 5 } };
 
     private static HashSet<ItemStackBaseCompare> CHEST_NORTH_CONTENTS = new HashSet<>();
@@ -216,12 +218,12 @@ public class ItemInversionSigilActive extends Item {
             // Every next part of a spiral should have an alternated block
             previousBlock = block;
 
-            if (clockwise && checkSpiralPart(world, partX, partY, partZ, rotateClockwise(direction), block)) {
+            if (clockwise && checkSpiralPart(world, partX, partY, partZ, rotateClockwise(direction), block, true)) {
                 counterClockwise = false;
                 continue;
             }
             if (counterClockwise
-                && checkSpiralPart(world, partX, partY, partZ, rotateCounterClockwise(direction), block)) {
+                && checkSpiralPart(world, partX, partY, partZ, rotateCounterClockwise(direction), block, false)) {
                 clockwise = false;
                 continue;
             }
@@ -232,7 +234,8 @@ public class ItemInversionSigilActive extends Item {
         return true;
     }
 
-    private static boolean checkSpiralPart(World world, int x, int y, int z, ForgeDirection direction, Block block) {
+    private static boolean checkSpiralPart(World world, int x, int y, int z, ForgeDirection direction, Block block,
+        boolean clockwise) {
         int[] SPIRAL_SEGMENT_LENGTHS = { 3, 5, 7, 8 };
 
         for (int segmentLength : SPIRAL_SEGMENT_LENGTHS) {
@@ -247,7 +250,7 @@ public class ItemInversionSigilActive extends Item {
                 }
             }
 
-            direction = rotateClockwise(direction);
+            direction = clockwise ? rotateClockwise(direction) : rotateCounterClockwise(direction);
         }
 
         return true;
@@ -304,8 +307,10 @@ public class ItemInversionSigilActive extends Item {
         source.siege = false;
         source.siegeMobsKilled = 0;
         source.siegeTimer = 0;
-        for (Entity curentity : player.getEntityWorld().loadedEntityList) {
-            if (curentity instanceof EntityMob) {
+        World siegeWorld = DimensionManager.getWorld(1);
+        if (siegeWorld != null) for (Entity curentity : new ArrayList<>(siegeWorld.loadedEntityList)) {
+            if (curentity instanceof EntityMob && curentity.getEntityData()
+                .getBoolean(SIEGE_MOB_TAG)) {
                 curentity.setDead();
             }
         }
@@ -373,7 +378,7 @@ public class ItemInversionSigilActive extends Item {
         }
 
         Block clicked = world.getBlock(x, y, z);
-        if (clicked != Blocks.beacon) {
+        if (!(clicked instanceof BlockBeacon)) {
             return false;
         }
 
@@ -439,7 +444,7 @@ public class ItemInversionSigilActive extends Item {
     private static boolean isValidRitualBeacon(World world, int beaconX, int beaconY, int beaconZ) {
         boolean dimensionOk = (world.provider.dimensionId == 1);
 
-        return dimensionOk && world.getBlock(beaconX, beaconY, beaconZ) == Blocks.beacon
+        return dimensionOk && world.getBlock(beaconX, beaconY, beaconZ) instanceof BlockBeacon
             && checkSpiral(world, beaconX, beaconY, beaconZ)
             && checkChestInDirection(NORTH, beaconX, beaconY, beaconZ, world)
             && checkChestInDirection(EAST, beaconX, beaconY, beaconZ, world)
@@ -498,6 +503,8 @@ public class ItemInversionSigilActive extends Item {
                 }
 
                 if (mobY != 0) {
+                    mob.getEntityData()
+                        .setBoolean(SIEGE_MOB_TAG, true);
                     world.spawnEntityInWorld(mob);
                 }
             }
@@ -537,7 +544,7 @@ public class ItemInversionSigilActive extends Item {
                 endSiege(false, deadplayer);
                 return;
             }
-            if (event.source == null || !(event.source.getSourceOfDamage() instanceof EntityPlayer player)) {
+            if (event.source == null || !(event.source.getEntity() instanceof EntityPlayer player)) {
                 return;
             }
             EntitySiegeProperty source = getProperties(player);
@@ -616,6 +623,11 @@ public class ItemInversionSigilActive extends Item {
     }
 
     @Override
+    public boolean hasContainerItem(ItemStack stack) {
+        return true;
+    }
+
+    @Override
     public boolean doesContainerItemLeaveCraftingGrid(ItemStack par1ItemStack) {
         return false;
     }
@@ -624,15 +636,16 @@ public class ItemInversionSigilActive extends Item {
     public ItemStack getContainerItem(ItemStack itemStack) {
         if (InversionConfig.INSTANCE.awakenedInversionDurability == 0) return itemStack;
 
-        NBTTagCompound tag = itemStack.getTagCompound();
-        if (tag == null) return null;
-
+        NBTTagCompound old = itemStack.getTagCompound();
+        if (old == null) return null;
+        NBTTagCompound tag = (NBTTagCompound) old.copy();
         int uses = tag.getInteger(DURABILITY_NBT_KEY);
-        if (uses == 1) return new ItemStack(ModItems.INVERSION_SIGIL_INACTIVE.get(), 1);
+        if (uses <= 1) return new ItemStack(ModItems.INVERSION_SIGIL_INACTIVE.get(), 1);
 
+        ItemStack remainingSigil = itemStack.copy();
         tag.setInteger(DURABILITY_NBT_KEY, uses - 1);
-
-        return itemStack;
+        remainingSigil.setTagCompound(tag);
+        return remainingSigil;
     }
 
     @Override

@@ -166,6 +166,17 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
             .setTag(NBT_CABINET_DATA, data);
     }
 
+    public void clearStoredData() {
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            if (inventory.getStackInSlot(slot) != null) {
+                inventory.setStackInSlot(slot, null);
+            }
+        }
+        if (upgradeInventory.getStackInSlot(0) != null) {
+            upgradeInventory.setStackInSlot(0, null);
+        }
+    }
+
     public void readFromItemStack(ItemStack stack) {
         if (stack != null && stack.hasTagCompound()
             && stack.getTagCompound()
@@ -183,6 +194,9 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
 
     @Override
     public ModularPanel buildUI(PosGuiData data, PanelSyncManager syncManager, UISettings settings) {
+        settings.canInteractWith(
+            player -> !isInvalid() && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this
+                && player.getDistanceSq(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5) <= 64);
         return new CabinetPanel(this, syncManager, settings);
     }
 
@@ -264,7 +278,13 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
 
     @Override
     public ItemStack decrStackSize(int slot, int count) {
-        return isInsertSlot(slot) ? null : inventory.extractItem(slot, count, false);
+        if (isInsertSlot(slot) || count <= 0) return null;
+        ItemStack stored = inventory.getStackInSlot(slot);
+        if (stored == null) return null;
+
+        ItemStack extracted = stored.splitStack(Math.min(count, stored.stackSize));
+        inventory.setStackInSlot(slot, stored.stackSize > 0 ? stored : null);
+        return extracted;
     }
 
     @Override
@@ -289,7 +309,8 @@ public abstract class TileEntityFilingCabinet extends TileEntity implements IGui
 
     @Override
     public boolean isUseableByPlayer(EntityPlayer player) {
-        return true;
+        return !isInvalid() && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this
+            && player.getDistanceSq(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5) <= 64;
     }
 
     @Override

@@ -20,7 +20,7 @@ public class TileEntityNetherStarGenerator extends TileEntityBaseGeneratorWithIt
     }
 
     @Override
-    protected int getFuelBurnTime(ItemStack stack) {
+    protected double getFuelBurnTime(ItemStack stack) {
         if (stack == null) return 0;
         Item item = stack.getItem();
         if (item == Items.nether_star) return netherStarGeneratorFuelBurnTime;
@@ -34,7 +34,7 @@ public class TileEntityNetherStarGenerator extends TileEntityBaseGeneratorWithIt
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        if (stack == null) return false;
+        if (stack == null || getFuelBurnTime(stack) <= 0) return false;
         return stack.getItem() == Items.nether_star;
     }
 }
