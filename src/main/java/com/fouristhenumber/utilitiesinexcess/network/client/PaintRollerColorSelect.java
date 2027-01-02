@@ -58,8 +58,10 @@ public class PaintRollerColorSelect implements IMessage {
         public IMessage onMessage(PaintRollerColorSelect message, MessageContext ctx) {
             if (ctx.side == Side.CLIENT) return null;
 
-            ItemStack stack = ctx.getServerHandler().playerEntity.inventory.getStackInSlot(message.slot);
-            if (!(stack.getItem() instanceof ItemPaintRoller)) return null;
+            var inventory = ctx.getServerHandler().playerEntity.inventory;
+            if (message.slot < 0 || message.slot >= inventory.getSizeInventory()) return null;
+            ItemStack stack = inventory.getStackInSlot(message.slot);
+            if (stack == null || !(stack.getItem() instanceof ItemPaintRoller)) return null;
 
             ItemPaintRoller.setStackColor(stack, message.getColor(), message.getPaintStripper());
 

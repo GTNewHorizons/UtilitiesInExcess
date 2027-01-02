@@ -29,7 +29,9 @@ public class ItemFireBattery extends ItemEnergyContainer implements IFuelHandler
         setUnlocalizedName("fire_battery");
         setTextureName("utilitiesinexcess:fire_battery");
         setMaxStackSize(1);
-        GameRegistry.registerFuelHandler(this);
+        if (FireBatteryConfig.INSTANCE.enableFireBattery) {
+            GameRegistry.registerFuelHandler(this);
+        }
     }
 
     @Override
@@ -57,7 +59,7 @@ public class ItemFireBattery extends ItemEnergyContainer implements IFuelHandler
 
     @Override
     public int getBurnTime(ItemStack fuel) {
-        if (fuel == null) return 0;
+        if (fuel == null || fuel.getItem() != this) return 0;
         return extractEnergy(fuel, FireBatteryConfig.INSTANCE.fireBatteryRFUsage, true)
             / FireBatteryConfig.INSTANCE.fireBatteryBurnTime;
     }
