@@ -6,6 +6,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.xonich.mc.nohotbarneeded.api.ActivatableFromInventoryServerSide;
@@ -83,14 +84,17 @@ public class ItemGoldenBag extends Item
         final ModularPanel panel = ModularPanel.defaultPanel("golden_bag", 176, panelHeight);
         final ItemStack usedItem = data.getUsedItemStack();
         final EntityPlayer player = data.getPlayer();
+        settings.canInteractWith(
+            currentPlayer -> currentPlayer == player && usedItem != null
+                && usedItem.getItem() == this
+                && ItemStack.areItemStacksEqual(data.getUsedItemStack(), usedItem));
 
         int inventorySize = 54;
         ItemStackHandler inventoryHandler = new ItemStackHandler(inventorySize) {
 
             @Override
             protected void onContentsChanged(int slot) {
-                ItemStack usedItem = data.getUsedItemStack();
-                if (usedItem != null) usedItem.setTagCompound(this.serializeNBT());
+                saveBagContents(this, usedItem, data, player);
             }
         };
 
@@ -112,6 +116,8 @@ public class ItemGoldenBag extends Item
             }
         }
 
+        syncManager.addCloseListener(closingPlayer -> saveBagContents(inventoryHandler, usedItem, data, closingPlayer));
+
         syncManager.registerSlotGroup("golden_bag_items", inventorySize);
 
         panel.child(
@@ -123,10 +129,34 @@ public class ItemGoldenBag extends Item
                     IKey.lang("item.golden_bag.name")
                         .asWidget()
                         .left(0))
-                .child(buildBagSlotGroup(inventoryHandler).marginTop(3))
+                .child(buildBagSlotGroup(inventoryHandler, usedItem, data, player).marginTop(3))
                 .child(buildPlayerInventorySlotGroup(playerInventory).marginTop(12))
                 .child(buildPlayerHotbarSlotGroup(playerInventory).marginTop(4)));
         return panel;
+    }
+
+    private static void saveBagContents(ItemStackHandler inventoryHandler, ItemStack usedItem,
+        PlayerInventoryGuiData data, EntityPlayer player) {
+        ItemStack currentItem = data.getUsedItemStack();
+        if (player.worldObj.isRemote || usedItem == null || !ItemStack.areItemStacksEqual(currentItem, usedItem)) {
+            return;
+        }
+
+        NBTTagCompound bagData = inventoryHandler.serializeNBT();
+        preserveDisplayTag(bagData, currentItem);
+        currentItem.setTagCompound(bagData);
+        if (currentItem != usedItem) {
+            NBTTagCompound usedItemData = (NBTTagCompound) bagData.copy();
+            preserveDisplayTag(usedItemData, usedItem);
+            usedItem.setTagCompound(usedItemData);
+        }
+    }
+
+    private static void preserveDisplayTag(NBTTagCompound bagData, ItemStack stack) {
+        NBTTagCompound oldTag = stack.getTagCompound();
+        if (oldTag != null && oldTag.hasKey("display")) {
+            bagData.setTag("display", oldTag.getTag("display"));
+        }
     }
 
     @Override
@@ -134,7 +164,8 @@ public class ItemGoldenBag extends Item
         return new ModularScreen(UtilitiesInExcess.MODID, mainPanel);
     }
 
-    private static SlotGroupWidget buildBagSlotGroup(ItemStackHandler inventoryHandler) {
+    private static SlotGroupWidget buildBagSlotGroup(ItemStackHandler inventoryHandler, ItemStack usedItem,
+        PlayerInventoryGuiData data, EntityPlayer player) {
         return SlotGroupWidget.builder()
             .row("IIIIIIIII")
             .row("IIIIIIIII")
@@ -146,6 +177,7 @@ public class ItemGoldenBag extends Item
                 'I',
                 index -> new ItemSlot().slot(
                     new ModularSlot(inventoryHandler, index).slotGroup("golden_bag_items")
+                        .changeListener((w, x, y, z) -> saveBagContents(inventoryHandler, usedItem, data, player))
                         // Don't allow placing the bag inside itself
                         .filter(stack -> !(stack.getItem() instanceof ItemGoldenBag))))
             .build();

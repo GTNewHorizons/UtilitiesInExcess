@@ -40,4 +40,9 @@ public class CursedEarthConfig {
     @Config.DefaultInt(40)
     @Config.RangeInt(min = 0, max = 100)
     public int blessedEarthSpawnRate;
+
+    @Config.Comment("Time until mobs spawned by cursed/blessed earth despawn, in ticks. Default is 3 minutes.")
+    @Config.DefaultInt(3600)
+    @Config.RangeInt(min = 0, max = 72000)
+    public int cursedEarthDespawnTime;
 }

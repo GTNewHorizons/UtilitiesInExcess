@@ -143,6 +143,7 @@ public class ItemTransferNodeLogic extends BaseItemTransferNodeLogic {
                 }
             }
 
+            stackInSlot = stackInSlot.copy();
             int amountMoved = addToOwnInventory(stackInSlot);
             if (amountMoved == 0) {
                 continue;
