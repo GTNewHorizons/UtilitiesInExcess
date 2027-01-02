@@ -71,6 +71,6 @@ public class TileEntityPotionGenerator extends TileEntityBaseGeneratorWithItemFu
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
         if (stack == null || getFuelBurnTime(stack) <= 0) return false;
-        return stack.getItem() instanceof ItemPotion;
+        return stack.getItem() instanceof ItemPotion && stack.getItemDamage() != 0;
     }
 }

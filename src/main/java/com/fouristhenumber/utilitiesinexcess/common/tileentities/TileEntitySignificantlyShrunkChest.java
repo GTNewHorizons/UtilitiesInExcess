@@ -33,7 +33,14 @@ public class TileEntitySignificantlyShrunkChest extends TileEntityMarginallyMaxi
                 .marginTop(5));
 
         IItemHandler itemHandler = makeHandler();
-        ModularSlot slot = new ModularSlot(itemHandler, 0).slotGroup(slotGroup);
+        ModularSlot slot = new ModularSlot(itemHandler, 0) {
+
+            @Override
+            public void onSlotChanged() {
+                super.onSlotChanged();
+                TileEntitySignificantlyShrunkChest.this.markDirty();
+            }
+        }.slotGroup(slotGroup);
 
         // Add item slot
         panel.child(

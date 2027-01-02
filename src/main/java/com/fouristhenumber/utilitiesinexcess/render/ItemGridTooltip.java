@@ -89,15 +89,10 @@ public final class ItemGridTooltip {
         List<ItemStack> stacks, int columns, int rows) {
         FontRenderer font = event.font;
 
-        int cells = columns * rows;
-        boolean overflow = stacks.size() > cells;
-        int filledCells = stacks.isEmpty() ? 0 : (overflow ? cells : stacks.size());
-        int usedRows = filledCells == 0 ? 0 : (int) Math.ceil((double) filledCells / columns);
-        int usedCols = usedRows > 1 ? columns : filledCells;
-        int gridWidth = usedCols * CELL;
-        int gridHeight = usedRows * CELL;
+        int gridHeight = gridHeight(stacks.size(), columns, rows);
+        boolean hasGrid = gridHeight > 0;
 
-        int width = gridWidth;
+        int width = gridWidth(stacks.size(), columns);
         for (String line : header) {
             width = Math.max(width, font.getStringWidth(line));
         }
@@ -105,7 +100,7 @@ public final class ItemGridTooltip {
             width = Math.max(width, font.getStringWidth(line));
         }
 
-        int height = layoutHeight(header, footer, gridHeight, usedRows > 0);
+        int height = layoutHeight(header, footer, gridHeight, hasGrid);
 
         int x = event.x + 12;
         int y = event.y - 12;
@@ -124,11 +119,11 @@ public final class ItemGridTooltip {
             cy += TEXT_PITCH;
         }
 
-        if (usedRows > 0) {
+        if (hasGrid) {
             if (!header.isEmpty()) {
                 cy += BLOCK_GAP;
             }
-            drawGrid(font, stacks, x, cy, columns, cells, overflow);
+            drawGrid(font, stacks, x, cy, columns, rows);
             cy += gridHeight;
         }
 
@@ -161,8 +156,19 @@ public final class ItemGridTooltip {
         return Math.max(height, 8);
     }
 
-    private static void drawGrid(FontRenderer font, List<ItemStack> stacks, int gridX, int gridY, int columns,
-        int cells, boolean overflow) {
+    public static int gridWidth(int stackCount, int columns) {
+        return Math.min(stackCount, columns) * CELL;
+    }
+
+    public static int gridHeight(int stackCount, int columns, int rows) {
+        int usedRows = (int) Math.ceil((double) stackCount / columns);
+        return Math.min(usedRows, rows) * CELL;
+    }
+
+    public static void drawGrid(FontRenderer font, List<ItemStack> stacks, int gridX, int gridY, int columns,
+        int rows) {
+        int cells = columns * rows;
+        boolean overflow = stacks.size() > cells;
         int iconCells = overflow ? cells - 1 : Math.min(stacks.size(), cells);
         for (int i = 0; i < iconCells; i++) {
             int cellX = gridX + (i % columns) * CELL;

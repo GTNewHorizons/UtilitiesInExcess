@@ -14,6 +14,7 @@ import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityEnder
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntitySmartPump;
 import com.fouristhenumber.utilitiesinexcess.common.tileentities.TileEntityTradingPost;
 import com.fouristhenumber.utilitiesinexcess.compat.tinkers.TinkersCompat;
+import com.fouristhenumber.utilitiesinexcess.config.blocks.CursedEarthConfig;
 import com.fouristhenumber.utilitiesinexcess.config.items.invertedtools.ErasurePickaxeConfig;
 import com.fouristhenumber.utilitiesinexcess.config.items.invertedtools.LiminalSwordConfig;
 import com.fouristhenumber.utilitiesinexcess.transfer.sharedtransferlogic.BaseFluidTransferNodeLogic;
@@ -39,6 +40,9 @@ public final class NEIInfoTokens {
         VALUES.put("liminal_sword_hearts", () -> formatNumber(LiminalSwordConfig.INSTANCE.magicDamage / 2D));
         VALUES.put("smart_pump_radius", () -> formatNumber(TileEntitySmartPump.CHUNK_RADIUS));
         VALUES.put("ender_locus_range", () -> formatNumber(TileEntityEnderLocus.CRYSTAL_RANGE));
+        VALUES.put(
+            "cursed_earth_lifetime_minutes",
+            () -> formatNumber(CursedEarthConfig.INSTANCE.cursedEarthDespawnTime / (60D * 20D)));
         VALUES.put("endspark_bonus", () -> formatNumber(BlockEndspark.ENCHANT_POWER_BONUS));
         VALUES.put("trading_post_range", () -> formatNumber(TileEntityTradingPost.TRADE_RANGE));
         VALUES.put("magic_wood_modifiers", () -> formatNumber(TinkersCompat.FULL_MAGIC_WOOD_MODIFIERS));
