@@ -111,12 +111,12 @@ public class CollectorRangeBox {
                 GL11.glLineWidth(3.0f);
                 GL11.glBegin(GL11.GL_LINES);
 
-                double[][] edges = { { -r, -r, -r }, { r + 1, -r, -r }, { -r, -r, -r }, { -r, r + 1, -r }, { -r, -r, -r },
-                    { -r, -r, r + 1 }, { r + 1, r + 1, r + 1 }, { -r, r + 1, r + 1 }, { r + 1, r + 1, r + 1 },
-                    { r + 1, -r, r + 1 }, { r + 1, r + 1, r + 1 }, { r + 1, r + 1, -r }, { r + 1, -r, -r },
-                    { r + 1, r + 1, -r }, { r + 1, -r, -r }, { r + 1, -r, r + 1 }, { -r, r + 1, -r }, { -r, r + 1, r + 1 },
-                    { -r, r + 1, -r }, { r + 1, r + 1, -r }, { -r, -r, r + 1 }, { r + 1, -r, r + 1 }, { -r, -r, r + 1 },
-                    { -r, r + 1, r + 1 } };
+                double[][] edges = { { -r, -r, -r }, { r + 1, -r, -r }, { -r, -r, -r }, { -r, r + 1, -r },
+                    { -r, -r, -r }, { -r, -r, r + 1 }, { r + 1, r + 1, r + 1 }, { -r, r + 1, r + 1 },
+                    { r + 1, r + 1, r + 1 }, { r + 1, -r, r + 1 }, { r + 1, r + 1, r + 1 }, { r + 1, r + 1, -r },
+                    { r + 1, -r, -r }, { r + 1, r + 1, -r }, { r + 1, -r, -r }, { r + 1, -r, r + 1 }, { -r, r + 1, -r },
+                    { -r, r + 1, r + 1 }, { -r, r + 1, -r }, { r + 1, r + 1, -r }, { -r, -r, r + 1 },
+                    { r + 1, -r, r + 1 }, { -r, -r, r + 1 }, { -r, r + 1, r + 1 } };
 
                 long time = System.currentTimeMillis();
                 for (int i = 0; i < edges.length; i += 2) {
