@@ -7,9 +7,9 @@ import java.util.Set;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
-import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.InventoryCraftResult;
 import net.minecraft.inventory.InventoryCrafting;
+import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -48,7 +48,7 @@ import com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil;
 import codechicken.nei.NEIClientConfig;
 import codechicken.nei.recipe.GuiCraftingRecipe;
 
-public class TileEntityEnderLocus extends TileEntity implements IInventory, IGuiHolder<PosGuiData> {
+public class TileEntityEnderLocus extends TileEntity implements ISidedInventory, IGuiHolder<PosGuiData> {
 
     private final InventoryCrafting craftMatrix = new InventoryCrafting(new ContainerDummy(), 3, 3);
     private final InventoryCraftResult craftResult = new InventoryCraftResult();
@@ -116,9 +116,13 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
     }
 
     private void updateCraftingResult() {
+        updateCraftingResult(true);
+    }
+
+    private void updateCraftingResult(boolean resetProgressOnRecipeChange) {
         ItemStack stack = EnderLocusRegistry.instance()
             .findRecipe(craftMatrix, false);
-        if (stack == null || stack.getItem() != preview.getItem()) craftingProgress = 0;
+        if (resetProgressOnRecipeChange && (stack == null || stack.getItem() != preview.getItem())) craftingProgress = 0;
         crafting = stack != null && canInsertToOutput(stack);
         preview = stack != null ? stack : fakeItem;
     }
@@ -220,14 +224,19 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
 
     @Override
     public ItemStack decrStackSize(int index, int count) {
-        ItemStack stack;
-        if (index < 9) {
-            stack = craftMatrix.decrStackSize(index, count);
+        if (index < 0 || index >= getSizeInventory() || count <= 0) return null;
+        ItemStack stack = getStackInSlot(index);
+        if (stack == null) return null;
+        ItemStack removed;
+        if (count >= stack.stackSize) {
+            removed = stack;
+            setInventorySlotContents(index, null);
         } else {
-            stack = craftResult.decrStackSize(0, count);
+            removed = stack.splitStack(count);
+            markDirty();
+            updateCraftingResult();
         }
-        markDirty();
-        return stack;
+        return removed;
     }
 
     @Override
@@ -237,12 +246,14 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
 
     @Override
     public void setInventorySlotContents(int index, ItemStack stack) {
+        if (index < 0 || index >= getSizeInventory()) return;
         if (index < 9) {
             craftMatrix.setInventorySlotContents(index, stack);
         } else {
             craftResult.setInventorySlotContents(0, stack);
         }
         markDirty();
+        updateCraftingResult();
     }
 
     @Override
@@ -270,7 +281,23 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
 
     @Override
     public boolean isItemValidForSlot(int index, ItemStack stack) {
-        return true;
+        return index >= 0 && index < 9;
+    }
+
+    @Override
+    public int[] getAccessibleSlotsFromSide(int side) {
+        if (side == 0) return new int[] { 9 };
+        return new int[] { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+    }
+
+    @Override
+    public boolean canInsertItem(int slot, ItemStack stack, int side) {
+        return slot >= 0 && slot < 9 && isItemValidForSlot(slot, stack);
+    }
+
+    @Override
+    public boolean canExtractItem(int slot, ItemStack stack, int side) {
+        return slot == 9 && side == 0;
     }
 
     @Override
@@ -281,12 +308,18 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
             NBTTagCompound nbttagcompound1 = nbttaglist.getCompoundTagAt(index);
             int slot = nbttagcompound1.getByte("Slot") & 255;
             if (slot < getSizeInventory()) {
-                setInventorySlotContents(slot, ItemStack.loadItemStackFromNBT(nbttagcompound1));
+                ItemStack stack = ItemStack.loadItemStackFromNBT(nbttagcompound1);
+                if (slot < 9) {
+                    craftMatrix.setInventorySlotContents(slot, stack);
+                }
+                else {
+                    craftResult.setInventorySlotContents(0, stack);
+                }
             }
         }
         craftingProgress = tag.getInteger("craftingProgress");
-        crafting = tag.getBoolean("crafting");
         crystals = tag.getInteger("crystals");
+        updateCraftingResult(false);
     }
 
     @Override
@@ -304,7 +337,6 @@ public class TileEntityEnderLocus extends TileEntity implements IInventory, IGui
         }
         tag.setTag("Items", nbttaglist);
         tag.setInteger("craftingProgress", craftingProgress);
-        tag.setBoolean("crafting", crafting);
         tag.setInteger("crystals", crystals);
     }
 
