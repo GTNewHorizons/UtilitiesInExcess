@@ -105,12 +105,14 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
     public List<Vector2i> boundaryForArbitraryLoop(@Nullable EntityPlayer player) {
         ArrayList<StackEntry> stack = new ArrayList<>();
         stack.add(new StackEntry(new LinkedHashMap<>(), this));
-        StackEntry lastVisited;
+        StackEntry lastVisited = stack.getFirst();
         Set<TileEntityVoidMarker> markerChain = null;
+        int searchSteps = 0;
 
-        searchStack: do {
+        searchStack: while (!stack.isEmpty() && searchSteps < 10) {
             StackEntry entry = stack.remove(stack.size() - 1);
             lastVisited = entry;
+            searchSteps++;
 
             if (entry.current.operationMode != MarkerOperationMode.ARBITRARY_LOOP) {
                 // Set to arbitrary loop mode to avoid automatic linking to more than 2 directions
@@ -168,7 +170,7 @@ public class TileEntityVoidMarker extends TileEntity implements IFacingTE {
                     }
                 }
             }
-        } while (!stack.isEmpty());
+        }
 
         if (markerChain != null) {
             ArrayList<Vector2i> pointChain = new ArrayList<>(markerChain.size());
